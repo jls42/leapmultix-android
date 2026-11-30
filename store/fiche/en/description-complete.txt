@@ -6,10 +6,10 @@ SIX GAME MODES
 • Challenge: a race against the clock.
 • Adventure: ten levels to open one after the other, earning stars.
 • Chrono: ten right answers as fast as you can; missed calculations go to a review list.
-• Arcade: six mini-games.
+• Arcade: seven mini-games.
 
-SIX ARCADE MINI-GAMES
-MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop and MultiGoal. The question is the same, shown at the top of the screen; the move changes with each game: aim, run through a maze, find a pair, steer a snake, tap the right spot, shoot at the goal.
+SEVEN ARCADE MINI-GAMES
+MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal and MultiTurbo. The question is the same, shown at the top of the screen; the move changes with each game: aim, run through a maze, find a pair, steer a snake, tap the right spot, shoot at the goal, drive in the right lane.
 
 FOR CHILDREN
 • Five characters to play: the fox, the panda, the unicorn, the dragon and the astronaut, some of them unlocked with coins earned by playing.
