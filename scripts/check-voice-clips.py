@@ -25,15 +25,20 @@ def language_gaps(site, opus, lang, entry):
     folder = site / lang / version
     if not manifest.is_file() or not folder.is_dir():
         return [f"voix {lang} : manifeste Opus ou dossier des clips introuvable ({version})"]
+    return folder_gaps(manifest, folder, f"voix {lang}", version)
+
+
+def folder_gaps(manifest, folder, voice, version):
+    """Écarts entre les clips d'un dossier et ceux que le manifeste Opus de la version attend."""
     expected = set(json.loads(manifest.read_text(encoding="utf-8"))["clips"])
     files = list(folder.iterdir())
     clips = {path.stem for path in files if path.suffix == ".ogg"}
     others = [path.name for path in files if path.suffix != ".ogg"]
-    print(f"voix {lang} ({version}) : {len(clips)} clips en Opus, {len(expected)} attendus")
+    print(f"{voice} ({version}) : {len(clips)} clips en Opus, {len(expected)} attendus")
     if clips == expected and not others:
         return []
     return [
-        f"voix {lang} : {len(expected - clips)} clips absents, {len(clips - expected)} en trop, "
+        f"{voice} : {len(expected - clips)} clips absents, {len(clips - expected)} en trop, "
         f"{len(others)} fichiers qui ne sont pas des clips"
     ]
 

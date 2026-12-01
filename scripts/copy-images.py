@@ -22,42 +22,46 @@ SOURCE_ROOT = "assets/images/"
 SOURCE_TYPES = (".png", ".jpg", ".jpeg")
 
 
-def main() -> int:
-    generated, listing, destination = (Path(arg) for arg in sys.argv[1:4])
-    sources = {
+def branch_sources(listing):
+    """Sources d'images de la branche (chemins sous assets/images/), lues dans la liste."""
+    # Chemin donné par scripts/bundle-www.sh sur le poste de construction, jamais par un tiers
+    lines = listing.read_text(encoding="utf-8").splitlines()  # NOSONAR
+    return {
         line[len(SOURCE_ROOT):]
-        for line in listing.read_text(encoding="utf-8").splitlines()
+        for line in lines
         if line.startswith(SOURCE_ROOT) and line.lower().endswith(SOURCE_TYPES)
     }
-    image_map = json.loads((generated / "image-map.json").read_text(encoding="utf-8"))
 
+
+def sort_entries(image_map, generated, sources):
+    """Images gardées, variantes qui leur manquent, variantes d'images retirées du jeu."""
     kept = {}
-    removed_files = 0
-    removed_bytes = 0
     missing = []
+    removed = []
     for key, entry in image_map.items():
         variants = [generated / path for path in entry["resolutions"].values()]
-        if entry["original"] not in sources:
-            present = [path for path in variants if path.is_file()]
-            removed_files += len(present)
-            removed_bytes += sum(path.stat().st_size for path in present)
-            continue
-        missing += [str(path) for path in variants if not path.is_file()]
-        kept[key] = entry
+        if entry["original"] in sources:
+            missing += [str(path) for path in variants if not path.is_file()]
+            kept[key] = entry
+        else:
+            removed += [path for path in variants if path.is_file()]
+    return kept, missing, removed
 
-    without_variant = sorted(sources - {entry["original"] for entry in kept.values()})
-    if missing or without_variant:
-        for path in missing[:10]:
-            print(f"variante absente : {path}", file=sys.stderr)
-        for source in without_variant[:10]:
-            print(f"aucune variante pour : {SOURCE_ROOT}{source}", file=sys.stderr)
-        print(
-            f"{len(missing)} variantes absentes, {len(without_variant)} images sans variante : "
-            "refaire les images générées du jeu (npm run assets:generate)",
-            file=sys.stderr,
-        )
-        return 1
 
+def report_gaps(missing, without_variant):
+    for path in missing[:10]:
+        print(f"variante absente : {path}", file=sys.stderr)
+    for source in without_variant[:10]:
+        print(f"aucune variante pour : {SOURCE_ROOT}{source}", file=sys.stderr)
+    print(
+        f"{len(missing)} variantes absentes, {len(without_variant)} images sans variante : "
+        "refaire les images générées du jeu (npm run assets:generate)",
+        file=sys.stderr,
+    )
+
+
+def copy_variants(kept, generated, destination):
+    """Copie les variantes des images gardées et réécrit leur carte ; rend leur nombre."""
     copied = 0
     for entry in kept.values():
         for path in entry["resolutions"].values():
@@ -68,9 +72,24 @@ def main() -> int:
     (destination / "image-map.json").write_text(
         json.dumps(kept, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    return copied
+
+
+def main() -> int:
+    generated, listing, destination = (Path(arg) for arg in sys.argv[1:4])
+    sources = branch_sources(listing)
+    image_map = json.loads((generated / "image-map.json").read_text(encoding="utf-8"))
+    kept, missing, removed = sort_entries(image_map, generated, sources)
+    without_variant = sorted(sources - {entry["original"] for entry in kept.values()})
+    if missing or without_variant:
+        report_gaps(missing, without_variant)
+        return 1
+
+    copied = copy_variants(kept, generated, destination)
+    removed_bytes = sum(path.stat().st_size for path in removed)
     print(
         f"images générées : {len(kept)} images, {copied} variantes copiées ; "
-        f"{removed_files} variantes d'images retirées du jeu laissées de côté "
+        f"{len(removed)} variantes d'images retirées du jeu laissées de côté "
         f"({removed_bytes / 2**20:.0f} Mo)"
     )
     return 0

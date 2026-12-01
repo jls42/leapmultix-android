@@ -31,7 +31,7 @@ jobs:
           cache: npm
 
       - name: Dépendances npm
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Java 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p www
           printf '<!doctype html><title>LeapMultix</title>\n' > www/index.html
-          npx cap sync android
+          node_modules/.bin/cap sync android
           for pack in images_pack voix_pack; do
             mkdir -p "android/$pack/src/main/assets/public"
             printf 'essai\n' > "android/$pack/src/main/assets/public/essai.txt"

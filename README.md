@@ -1,5 +1,23 @@
 # LeapMultix pour Android
 
+![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
+![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+
+[![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
 Le jeu web [LeapMultix](https://github.com/jls42/leapmultix) emballé par Capacitor dans une
 appli Android (`org.jls42.leapmultix`). Ce dépôt se clone à côté de celui du jeu
 (`LEAPMULTIX_REPO` sinon). La publication sur Google Play est en cours (test fermé) ; le lien
@@ -43,7 +61,8 @@ DEVICE=<id> scripts/build-aab.sh   # un autre téléphone que le premier de « a
    (`scripts/copy-images.py` : celles d'images retirées du jeu, que le dossier de travail garde,
    n'entrent pas dans l'appli), sans les images d'une fête lointaine, et avec la voix
    enregistrée en Opus (« Une appli plus légère que le site », plus bas).
-2. `npx cap sync android` : copie `www/` dans l'appli.
+2. `node_modules/.bin/cap sync android` (la CLI de Capacitor installée par `npm ci`) : copie
+   `www/` dans l'appli.
 3. `scripts/pack-assets.sh` : déplace les images et la voix dans deux packs d'éléments livrés
    à l'installation (`images_pack`, `voix_pack`, Play Asset Delivery).
 4. `./gradlew --no-daemon bundleDebug` : l'AAB de débogage.
@@ -186,7 +205,8 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
   « Enregistrer sous » d'Android et écrit dans le fichier choisi, sans autorisation à demander.
   La reprise d'un fichier passe par le sélecteur de fichiers de Capacitor. Avec un site d'avant
   ce plugin, la section est cachée (même script) : le bouton n'y ferait rien. Les profils sont
-  aussi gardés par la sauvegarde d'Android (`allowBackup`, dite dans la politique de l'appli).
+  aussi gardés par la sauvegarde d'Android (`allowBackup`, dite dans la politique de l'appli ;
+  ce qu'elle emporte est écrit dans `res/xml/backup_rules.xml` et `data_extraction_rules.xml`).
 - **Voix du téléphone** (plugin `LeapMultixSpeech`, `SpeechPlugin.java`) : la page de l'appli
   n'a pas la synthèse vocale d'un navigateur, alors la « voix de l'appareil » du jeu est ici la
   synthèse vocale d'Android. Le jeu s'en sert quand le joueur décoche « Voix enregistrée », ou

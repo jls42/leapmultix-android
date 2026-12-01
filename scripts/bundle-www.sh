@@ -23,10 +23,10 @@ python3 -I "$(dirname "$0")/copy-images.py" "$REPO/assets/generated-images" "$LI
 # Tout ce que la liste hors ligne nomme, PNG compris (pris dans l'arbre de la branche)
 git -C "$REPO" show "$BRANCH:sw.js" | grep -oE "^  '/[^']+'" | tr -d " '" | sed 's#^/##' > "$LIST"
 while read -r f; do
-  [ -e "$WWW/$f" ] && continue
+  [[ -e "$WWW/$f" ]] && continue
   mkdir -p "$WWW/$(dirname "$f")"
   if git -C "$REPO" cat-file -e "$BRANCH:$f" 2>/dev/null; then git -C "$REPO" show "$BRANCH:$f" > "$WWW/$f";
-  elif [ -e "$REPO/$f" ]; then cp "$REPO/$f" "$WWW/$f";
+  elif [[ -e "$REPO/$f" ]]; then cp "$REPO/$f" "$WWW/$f";
   else echo "absent : $f"; fi
 done < "$LIST"
 du -sh "$WWW"; du -sh "$WWW"/* | sort -h | tail -6
@@ -81,12 +81,12 @@ node "$(dirname "$0")/drop-seasons.mjs" "$WWW"
 # n'est pas joignable depuis l'appli). Ce dépôt est privé : SANS_VOIX=1 construit l'appli sans
 # voix enregistrée (un choix dit, jamais deviné : un dépôt introuvable arrête la construction).
 VOICES=${LEAPMULTIX_VOICES:-"$REPO/../leapmultix-voices"}
-if [ "${SANS_VOIX:-}" = 1 ]; then
+if [[ "${SANS_VOIX:-}" = 1 ]]; then
   echo "SANS_VOIX=1 : aucune voix enregistrée embarquée"
   du -sh "$WWW"
   exit 0
 fi
-if [ ! -d "$VOICES/clips" ]; then
+if [[ ! -d "$VOICES/clips" ]]; then
   echo "Dépôt des voix introuvable : $VOICES" >&2
   echo "Il est privé. Pour construire l'appli sans voix enregistrée : SANS_VOIX=1 (README)." >&2
   exit 1
@@ -105,7 +105,7 @@ done
 (cd "$REPO" && node scripts/voice/opus.mjs --out "$VOICES" --check --site "$WWW")
 # Les liens deviennent des copies : l'APK ne garde pas de lien symbolique
 for link in "$WWW"/voice/*/*; do
-  [ -L "$link" ] || continue
+  [[ -L "$link" ]] || continue
   src=$(readlink -f "$link"); rm "$link"; cp -r "$src" "$link"
 done
 # Contrôle : plus aucun MP3, et pour chaque langue exactement les clips du manifeste Opus de la

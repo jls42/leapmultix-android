@@ -12,6 +12,11 @@ buildscript {
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
+    // Versions verrouillées (buildscript-gradle.lockfile) : l'outil de construction d'Android et
+    // ce qu'il entraîne ne changent pas d'une construction à l'autre
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
 }
 
 apply from: "variables.gradle"

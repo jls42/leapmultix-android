@@ -35,14 +35,26 @@ const label = id => NAMES.get(id) ?? id;
 const utc = (year, [month, day]) => Date.UTC(year, month - 1, day);
 const french = time => new Date(time).toLocaleDateString('fr-FR', { timeZone: 'UTC' });
 
+/** Options qui prennent une valeur, et le nom sous lequel elle se range */
+const VALUED = new Map([
+  ['--absent', 'absent'],
+  ['--today', 'today'],
+]);
+
+/** La valeur qui suit une option, retirée de la liste */
+function valueOf(arg, rest) {
+  if (!rest.length) throw new Stop(`${arg} : valeur attendue`);
+  return rest.shift();
+}
+
 function parseArgs(argv, env) {
   const options = { www: null, absent: env.FETES_ABSENTES ?? DEFAULT_ABSENT, today: null };
   const rest = [...argv];
   while (rest.length) {
     const arg = rest.shift();
-    if (arg === '--absent' || arg === '--today') {
-      if (!rest.length) throw new Stop(`${arg} : valeur attendue`);
-      options[arg.slice(2)] = rest.shift();
+    const name = VALUED.get(arg);
+    if (name) {
+      Object.assign(options, { [name]: valueOf(arg, rest) });
     } else if (arg.startsWith('--') || options.www) {
       throw new Stop(`argument inattendu : ${arg}`);
     } else {
@@ -60,7 +72,7 @@ function parseToday(text) {
     return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   }
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
-  const time = match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : NaN;
+  const time = match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : Number.NaN;
   if (Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== text) {
     throw new Stop(`--today : date AAAA-MM-JJ attendue, reçu « ${text} »`);
   }
@@ -261,8 +273,10 @@ export async function main(argv, { env = process.env, log = console.log } = {}) 
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
-  main(process.argv.slice(2)).catch(error => {
+  try {
+    await main(process.argv.slice(2));
+  } catch (error) {
     console.error(error instanceof Stop ? `fêtes : ${error.message}` : error);
     process.exitCode = 1;
-  });
+  }
 }

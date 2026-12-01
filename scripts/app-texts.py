@@ -170,6 +170,34 @@ LEGAL_NOTE = """<div class="legal-section">
               """
 
 
+def read(path):
+    # Chemins donnés par scripts/bundle-www.sh sur le poste de construction, jamais par un tiers
+    return path.read_text(encoding="utf-8")  # NOSONAR
+
+
+def write(path, text):
+    # Même raison que read() : le fichier écrit est dans le www/ que le script de construction donne
+    path.write_text(text, encoding="utf-8")  # NOSONAR
+
+
+def cut_blocks(text, opening, closing, limit=None):
+    """Retire les blocs `opening`…`closing` (les premiers `limit`, tous sans limite) et les blancs
+    qui les précèdent ; rend le texte et le nombre de blocs retirés."""
+    kept = []
+    count = 0
+    at = 0
+    while limit is None or count < limit:
+        start = text.find(opening, at)
+        end = text.find(closing, start + len(opening)) if start >= 0 else -1
+        if end < 0:
+            break
+        kept.append(text[at:start].rstrip())
+        at = end + len(closing)
+        count += 1
+    kept.append(text[at:])
+    return "".join(kept), count
+
+
 def once(pattern, replacement, text, what):
     """Remplace `pattern` qui doit se trouver une seule fois dans `text`."""
     result, count = re.subn(pattern, lambda _: replacement, text, flags=re.S)
@@ -183,7 +211,7 @@ def article(policy, lang):
     found = re.search(rf'<article class="legal-body" lang="{lang}">(.*?)</article>', policy, re.S)
     if not found:
         sys.exit(f"app-texts : politique de l'appli sans article « {lang} »")
-    body = re.sub(r"\s*<h1>.*?</h1>", "", found.group(1), count=1, flags=re.S)
+    body, _ = cut_blocks(found.group(1), "<h1>", "</h1>", limit=1)
     # Mêmes blocs que les autres écrans juridiques du jeu : une section par titre
     head, *sections = re.split(r"(?=<h2>)", body)
     blocks = "".join(
@@ -230,8 +258,7 @@ def hide_players_backup(page):
 
 
 def drop_search_engine_data(page):
-    page, count = re.subn(r'\s*<script type="application/ld\+json">.*?</script>', "", page,
-                          flags=re.S)
+    page, count = cut_blocks(page, '<script type="application/ld+json">', "</script>")
     if count < 1:
         sys.exit("app-texts : aucune donnée JSON-LD trouvée dans index.html")
     return page
@@ -259,25 +286,43 @@ def voice_off_hints(texts, lang, phone_voice):
             texts[key] = texts[key].replace(old, new)
 
 
+def replace_texts(texts, lang, phone_voice):
+    """Met les textes de l'appli à la place de ceux du site ; chaque clé doit déjà exister."""
+    for key, answer in {**app_texts(lang, phone_voice), **MESSAGES[lang]}.items():
+        if key not in texts:
+            sys.exit(f"app-texts : clé {key} absente de {lang}.json")
+        texts[key] = answer
+
+
+def keys_matching(texts, word, allowed=()):
+    """Clés dont le texte contient encore `word`, hors celles où c'est voulu."""
+    return [key for key, text in texts.items()
+            if isinstance(text, str) and word.search(text) and key not in allowed]
+
+
+def check_wording(texts, lang, phone_voice):
+    left = keys_matching(texts, BROWSER_WORD, BROWSER_ALLOWED)
+    if left:
+        sys.exit(f"app-texts : {lang}.json parle encore du navigateur ({', '.join(left)})")
+    left = keys_matching(texts, DEVICE_VOICE)
+    if left and not phone_voice:
+        sys.exit(f"app-texts : {lang}.json promet encore la voix de l'appareil "
+                 f"({', '.join(left)})")
+
+
 def translated_texts(www, phone_voice):
     for lang in TEXTS:
         path = www / "assets" / "translations" / f"{lang}.json"
-        texts = json.loads(path.read_text(encoding="utf-8"))
-        for key, answer in {**app_texts(lang, phone_voice), **MESSAGES[lang]}.items():
-            if key not in texts:
-                sys.exit(f"app-texts : clé {key} absente de {lang}.json")
-            texts[key] = answer
+        texts = json.loads(read(path))
+        replace_texts(texts, lang, phone_voice)
         voice_off_hints(texts, lang, phone_voice)
-        left = [key for key, text in texts.items()
-                if isinstance(text, str) and BROWSER_WORD.search(text) and key not in BROWSER_ALLOWED]
-        if left:
-            sys.exit(f"app-texts : {lang}.json parle encore du navigateur ({', '.join(left)})")
-        left = [key for key, text in texts.items()
-                if isinstance(text, str) and DEVICE_VOICE.search(text)]
-        if left and not phone_voice:
-            sys.exit(f"app-texts : {lang}.json promet encore la voix de l'appareil "
-                     f"({', '.join(left)})")
-        path.write_text(json.dumps(texts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        check_wording(texts, lang, phone_voice)
+        write(path, json.dumps(texts, ensure_ascii=False, indent=2) + "\n")
+
+
+def between_tags(text):
+    """Remplacement qui garde la balise ouvrante et la fermante, et met `text` entre les deux."""
+    return lambda found: found.group(1) + text + found.group(3)
 
 
 def texts_in_page(page, phone_voice):
@@ -285,8 +330,7 @@ def texts_in_page(page, phone_voice):
     for key, text in app_texts("fr", phone_voice).items():
         # La balise fermante est celle de la balise ouvrante (« </span\n> » compris)
         pattern = rf'(<(p|li|span)\b[^>]*data-translate="{key}"[^>]*>).*?(</\2\s*>)'
-        page, count = re.subn(pattern, lambda found: found.group(1) + text + found.group(3), page,
-                              flags=re.S)
+        page, count = re.subn(pattern, between_tags(text), page, flags=re.S)
         if count != 1:
             sys.exit(f"app-texts : texte « {key} » trouvé {count} fois dans la page, attendu 1")
     return page
@@ -294,13 +338,13 @@ def texts_in_page(page, phone_voice):
 
 def main():
     www, policy_path = Path(sys.argv[1]), Path(sys.argv[2])
-    policy = policy_path.read_text(encoding="utf-8")
+    policy = read(policy_path)
     index = www / "index.html"
-    page = index.read_text(encoding="utf-8")
+    page = read(index)
     page = privacy_screen(page, policy)
     page = legal_screen(page)
     # Un site qui sait demander la voix du téléphone à l'appli : ses textes sur la voix restent
-    phone_voice = "LeapMultixSpeech" in (www / "js/speech.js").read_text(encoding="utf-8")
+    phone_voice = "LeapMultixSpeech" in read(www / "js/speech.js")
     page = texts_in_page(page, phone_voice)
     voice_off = r"Décochée, le jeu lit avec la voix de\s+l'appareil\."
     if phone_voice:
@@ -309,7 +353,7 @@ def main():
     else:
         page = once(voice_off, VOICE_OFF["fr"][1], page, "explication de « Voix enregistrée »")
     # Un site d'avant le plugin ne sait que télécharger : son bouton ne ferait rien dans l'appli
-    if "LeapMultixFiles" not in (www / "js/components/playerTools.js").read_text(encoding="utf-8"):
+    if "LeapMultixFiles" not in read(www / "js/components/playerTools.js"):
         page = hide_players_backup(page)
     page = drop_search_engine_data(page)
     for word in ("Plausible Analytics, hébergé", "première visite en ligne", "iOS et Android",
@@ -318,7 +362,7 @@ def main():
             sys.exit(f"app-texts : « {word} » encore écrit dans la page de l'appli")
     if DEVICE_VOICE.search(page) and not phone_voice:
         sys.exit("app-texts : la page de l'appli promet encore la voix de l'appareil")
-    index.write_text(page, encoding="utf-8")
+    write(index, page)
     translated_texts(www, phone_voice)
 
 
