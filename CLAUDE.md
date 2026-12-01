@@ -1,8 +1,8 @@
 # Guide du dépôt LeapMultix pour Android
 
 Le jeu web LeapMultix emballé par Capacitor 8 dans une appli Android (`org.jls42.leapmultix`),
-publiée sur Google Play. Ce dépôt ne contient pas le jeu : il le prend dans le dépôt voisin et
-l'emballe. Ce guide reste court ; le détail de chaque réglage est dans `README.md`, à lire avant
+publiée sur Google Play sous la forme d'un AAB (Android App Bundle, le fichier que Google Play
+reçoit). Ce dépôt ne contient pas le jeu : il le prend dans le dépôt voisin et l'emballe. Ce guide reste court ; le détail de chaque réglage est dans `README.md`, à lire avant
 de toucher à un script ou à la configuration Android.
 
 ## Dépôts voisins
@@ -55,7 +55,8 @@ shellcheck scripts/*.sh                   # comme la CI
 - Aucun secret, aucune clé, aucun mot de passe, aucun chemin ni nom du poste de travail, aucune
   adresse e-mail autre que celle du contact, aucun identifiant d'appareil, dans les fichiers
   comme dans les messages de commit et les PR.
-- **Avant chaque push** : `gitleaks git --log-opts="origin/main..HEAD"`, puis relire le diff à la
+- **Avant chaque push** : `gitleaks git --log-opts="origin/main..HEAD"` (HEAD : le dernier
+  commit de la branche, donc tout ce qui n'est pas encore poussé), puis relire le diff à la
   recherche de chemins personnels. Un fichier créé par un outil (`__pycache__`, journaux) ne se
   commite pas.
 - **La clé d'envoi et ses mots de passe sont au propriétaire** : ne jamais lire
@@ -68,9 +69,9 @@ shellcheck scripts/*.sh                   # comme la CI
 ## Commits et PR
 
 - Jamais de commit sur `main` : une branche (`feat/…`, `fix/…`), poussée, puis une PR fusionnée
-  en squash quand la CI est verte (`mergeStateStatus` CLEAN).
-- Conventional Commits, en français, à l'impératif ; aucun outil d'IA nommé dans un commit ni
-  dans une PR ; pas de ligne d'attribution.
+  en squash quand la CI est verte (`mergeStateStatus` CLEAN : « prête à fusionner »).
+- Conventional Commits, en français, à l'impératif ; aucun outil d'IA (intelligence
+  artificielle) nommé dans un commit ni dans une PR ; pas de ligne d'attribution.
 - Le titre de la PR devient le message du commit sur `main` : le tenir à jour quand le lot change.
 - Un changement de `.github/`, de `CLAUDE.md` ou de `.claude/` attend l'accord du propriétaire.
 - Un changement qui dépend d'une version du jeu se fusionne après elle, et le dit dans la PR.
