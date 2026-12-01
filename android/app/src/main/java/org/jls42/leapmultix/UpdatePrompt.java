@@ -65,32 +65,33 @@ final class UpdatePrompt {
     private void onInfo(AppUpdateInfo info) {
         // La réponse de Google Play peut arriver après la fermeture de l'appli
         if (activity.isFinishing() || activity.isDestroyed()) return;
-        int status = info.installStatus();
-        if (status == InstallStatus.DOWNLOADED) {
+        if (info.installStatus() == InstallStatus.DOWNLOADED) {
             // Téléchargée lors d'un lancement précédent : Google Play l'installe et relance l'appli
             manager.completeUpdate();
             return;
         }
-        // Déjà acceptée, encore en route : pas de seconde invite
-        if (inProgress(status)) return;
-        if (info.updateAvailability() != UpdateAvailability.UPDATE_AVAILABLE) return;
         AppUpdateOptions options = AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build();
-        if (!info.isUpdateTypeAllowed(options)) return;
-        int version = info.availableVersionCode();
-        if (
-            declinedRecently(
-                prefs.getInt(DECLINED_VERSION, 0),
-                prefs.getLong(DECLINED_AT, 0),
-                version,
-                System.currentTimeMillis()
-            )
-        ) return;
-        offeredVersion = version;
+        if (!canOffer(info, options)) return;
+        offeredVersion = info.availableVersionCode();
         try {
             manager.startUpdateFlowForResult(info, launcher, options);
         } catch (IllegalStateException | ActivityNotFoundException error) {
             // La fenêtre de Google Play ne peut pas s'ouvrir : pas d'invite cette fois
         }
+    }
+
+    /** Une version à proposer : il en existe une, pas déjà en route, et pas refusée il y a peu */
+    private boolean canOffer(AppUpdateInfo info, AppUpdateOptions options) {
+        // Déjà acceptée, encore en route : pas de seconde invite
+        if (inProgress(info.installStatus())) return false;
+        if (info.updateAvailability() != UpdateAvailability.UPDATE_AVAILABLE) return false;
+        if (!info.isUpdateTypeAllowed(options)) return false;
+        return !declinedRecently(
+            prefs.getInt(DECLINED_VERSION, 0),
+            prefs.getLong(DECLINED_AT, 0),
+            info.availableVersionCode(),
+            System.currentTimeMillis()
+        );
     }
 
     /** Mise à jour acceptée dont le téléchargement ou l'installation est en cours */

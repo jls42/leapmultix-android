@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sauvegarde d'Android à partir d'Android 12 : la copie dans le compte Google de
+     l'utilisateur (cloud-backup) et le passage direct d'un téléphone à un autre
+     (device-transfer) emportent la même chose que backup_rules.xml : les profils des joueurs,
+     leur progression et les réglages de l'appli. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="root" path="." />
+        <include domain="file" path="." />
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="root" path="." />
+        <include domain="file" path="." />
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

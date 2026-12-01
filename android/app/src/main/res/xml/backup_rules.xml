@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sauvegarde d'Android jusqu'à Android 11 : ce que l'appli laisse copier dans le compte
+     Google de l'utilisateur. Tout ce que le jeu enregistre, c'est-à-dire les profils des
+     joueurs et leur progression (stockage de la WebView, sous la racine de l'appli) et les
+     réglages de l'appli. Rien de secret n'y est rangé : ni compte, ni mot de passe, ni jeton. -->
+<full-backup-content>
+    <include domain="root" path="." />
+    <include domain="file" path="." />
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
+</full-backup-content>

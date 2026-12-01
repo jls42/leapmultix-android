@@ -64,6 +64,17 @@ android {
     }
 }
 
+// Versions verrouillées (android/gradle.lockfile) : tout ce que l'appli compile et embarque,
+// bibliothèques indirectes comprises, est écrit dans ce fichier, et une construction s'arrête si
+// une autre version se présente. Après un changement de version (variables.gradle, Capacitor,
+// outil de construction) : ./gradlew --no-daemon :app:dependencies --write-locks
+dependencyLocking {
+    lockFile = rootProject.file('gradle.lockfile')
+}
+configurations.matching { it.name ==~ /(debug|release)(Compile|Runtime)Classpath/ }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
+}
+
 repositories {
     flatDir{
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
