@@ -17,16 +17,16 @@ export ANDROID_HOME=$HOME/Android/Sdk
 AAB=$APP/android/app/build/outputs/bundle/release/app-release.aab
 cd "$APP"
 # Une appli publiée embarque toujours la voix enregistrée
-if [ "${SANS_VOIX:-}" = 1 ]; then
+if [[ "${SANS_VOIX:-}" = 1 ]]; then
   echo "SANS_VOIX=1 refusé : un AAB de publication embarque la voix enregistrée" >&2
   exit 1
 fi
 echo "=== site ($BRANCH) $(date +%H:%M:%S)"
-[ "${SKIP_SITE:-}" = 1 ] || bash scripts/bundle-www.sh "$BRANCH" | tail -4
+[[ "${SKIP_SITE:-}" = 1 ]] || bash scripts/bundle-www.sh "$BRANCH" | tail -4
 echo "=== cap sync $(date +%H:%M:%S)"
-[ "${SKIP_SITE:-}" = 1 ] || npx cap sync android 2>&1 | tail -3
+[[ "${SKIP_SITE:-}" = 1 ]] || node_modules/.bin/cap sync android 2>&1 | tail -3
 echo "=== packs $(date +%H:%M:%S)"
-[ "${SKIP_SITE:-}" = 1 ] || bash scripts/pack-assets.sh
+[[ "${SKIP_SITE:-}" = 1 ]] || bash scripts/pack-assets.sh
 echo "=== AAB de publication $(date +%H:%M:%S)"
 rm -f "$AAB"
 if ! (cd android && ./gradlew --no-daemon --quiet -Dorg.gradle.jvmargs=-Xmx4g \
@@ -38,15 +38,18 @@ fi
 ls -l "$AAB"
 
 echo "=== contrôles $(date +%H:%M:%S)"
-manifest() { "$JAVA_HOME/bin/java" -jar "$BT" dump manifest --bundle="$AAB" --xpath="$1"; }
+manifest() { # <chemin XPath dans le manifeste de l'AAB>
+  local xpath=$1
+  "$JAVA_HOME/bin/java" -jar "$BT" dump manifest --bundle="$AAB" --xpath="$xpath"
+}
 SITE=$(grep -oE "const VERSION = 'v[0-9]+'" www/sw.js | grep -oE '[0-9]+')
 EXPECTED=$((SITE * 100 + REVISION))
 CODE=$(manifest /manifest/@android:versionCode)
 NAME=$(manifest /manifest/@android:versionName)
 echo "versionCode $CODE, versionName $NAME (site v$SITE)"
-[ "$CODE" = "$EXPECTED" ] || { echo "versionCode $CODE, attendu $EXPECTED" >&2; exit 1; }
+[[ "$CODE" = "$EXPECTED" ]] || { echo "versionCode $CODE, attendu $EXPECTED" >&2; exit 1; }
 DEBUGGABLE=$(manifest /manifest/application/@android:debuggable)
-[ -z "$DEBUGGABLE" ] || [ "$DEBUGGABLE" = false ] || { echo "AAB débogable" >&2; exit 1; }
+[[ -z "$DEBUGGABLE" ]] || [[ "$DEBUGGABLE" = false ]] || { echo "AAB débogable" >&2; exit 1; }
 echo "non débogable"
 # Taille de chaque module (fichiers décompressés) : base, images_pack, voix_pack
 unzip -l "$AAB" | awk 'NF == 4 && $4 ~ "/" { split($4, p, "/"); size[p[1]] += $1 }
@@ -58,13 +61,13 @@ for lang in fr en es; do
   CLIPS=$(unzip -Z1 "$AAB" | grep -cE "^voix/assets/public/voice/$lang/[^/]+/[^/]+\.ogg$" || true)
   SITE_CLIPS=$(find "www/voice/$lang" -name '*.ogg' 2>/dev/null | wc -l)
   echo "voix $lang : $CLIPS clips en Opus ($SITE_CLIPS dans www/)"
-  if [ "$CLIPS" -lt 1000 ] || [ "$CLIPS" != "$SITE_CLIPS" ]; then
+  if [[ "$CLIPS" -lt 1000 ]] || [[ "$CLIPS" != "$SITE_CLIPS" ]]; then
     echo "Voix enregistrée absente ou incomplète ($lang)" >&2
     exit 1
   fi
 done
 MP3=$(unzip -Z1 "$AAB" | grep -cE "^voix/assets/public/voice/.*\.mp3$" || true)
-if [ "$MP3" != 0 ]; then
+if [[ "$MP3" != 0 ]]; then
   echo "$MP3 clips de voix en MP3 dans l'AAB : l'appli n'embarque que l'Opus" >&2
   exit 1
 fi

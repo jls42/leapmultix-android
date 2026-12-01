@@ -16,11 +16,11 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 export ANDROID_HOME=$HOME/Android/Sdk
 cd "$APP"
 echo "=== site ($BRANCH) $(date +%H:%M:%S)"
-[ "${SKIP_SITE:-}" = 1 ] || bash scripts/bundle-www.sh "$BRANCH" | tail -4
+[[ "${SKIP_SITE:-}" = 1 ]] || bash scripts/bundle-www.sh "$BRANCH" | tail -4
 echo "=== cap sync $(date +%H:%M:%S)"
-[ "${SKIP_SITE:-}" = 1 ] || npx cap sync android 2>&1 | tail -3
+[[ "${SKIP_SITE:-}" = 1 ]] || node_modules/.bin/cap sync android 2>&1 | tail -3
 echo "=== packs $(date +%H:%M:%S)"
-[ "${SKIP_SITE:-}" = 1 ] || bash scripts/pack-assets.sh
+[[ "${SKIP_SITE:-}" = 1 ]] || bash scripts/pack-assets.sh
 echo "=== AAB $(date +%H:%M:%S)"
 (cd android && ./gradlew --no-daemon --quiet -Dorg.gradle.jvmargs=-Xmx4g bundleDebug 2>&1 | grep -v "^20..-..-..T" | tail -15)
 AAB=$APP/android/app/build/outputs/bundle/debug/app-debug.aab
