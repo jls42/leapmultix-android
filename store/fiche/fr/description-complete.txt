@@ -6,10 +6,10 @@ SIX MODES DE JEU
 • Défi : une course contre la montre.
 • Aventure : dix niveaux à ouvrir l'un après l'autre, contre des étoiles.
 • Chrono : dix bonnes réponses le plus vite possible ; les calculs ratés vont dans une liste à revoir.
-• Arcade : six mini-jeux.
+• Arcade : sept mini-jeux.
 
-SIX MINI-JEUX D'ARCADE
-MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop et MultiGoal. La question est la même, affichée en haut de l'écran ; le geste change à chaque jeu : viser, parcourir un labyrinthe, retrouver une paire, guider un serpent, taper au bon endroit, tirer au but.
+SEPT MINI-JEUX D'ARCADE
+MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal et MultiTurbo. La question est la même, affichée en haut de l'écran ; le geste change à chaque jeu : viser, parcourir un labyrinthe, retrouver une paire, guider un serpent, taper au bon endroit, tirer au but, conduire dans la bonne voie.
 
 POUR LES ENFANTS
 • Cinq personnages à incarner : le renard, le panda, la licorne, le dragon et l'astronaute, dont certains à débloquer avec les pièces gagnées en jouant.

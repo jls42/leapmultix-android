@@ -31,12 +31,12 @@ Licence : [AGPL-3.0-or-later](LICENSE), comme le jeu.
 <p align="center">
   <img src="store/fiche/captures/fr/telephone/01-accueil.jpg" width="23%" alt="L'accueil : choix de l'opération et du mode de jeu" />
   <img src="store/fiche/captures/fr/telephone/02-quiz-erreur.jpg" width="23%" alt="Le Quiz explique le calcul après une erreur" />
-  <img src="store/fiche/captures/fr/telephone/06-multipop.jpg" width="23%" alt="MultiPop : toucher le monstre qui porte la bonne réponse" />
+  <img src="store/fiche/captures/fr/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo : conduire le kart dans la voie de la bonne réponse" />
   <img src="store/fiche/captures/fr/telephone/03-aventure-menu.jpg" width="23%" alt="L'Aventure : dix niveaux à ouvrir l'un après l'autre" />
 </p>
 <p align="center">
-  <img src="store/fiche/captures/fr/telephone/04-arcade-menu.jpg" width="23%" alt="Le menu Arcade et ses six mini-jeux" />
-  <img src="store/fiche/captures/fr/telephone/07-multigoal.jpg" width="23%" alt="MultiGoal : tirer dans la cible de la bonne réponse" />
+  <img src="store/fiche/captures/fr/telephone/04-arcade-menu.jpg" width="23%" alt="Le menu Arcade et ses sept mini-jeux" />
+  <img src="store/fiche/captures/fr/telephone/06-multipop.jpg" width="23%" alt="MultiPop : toucher le monstre qui porte la bonne réponse" />
   <img src="store/fiche/captures/fr/telephone/09-decouverte-table.jpg" width="23%" alt="La Découverte : une table et ses calculs" />
   <img src="store/fiche/captures/fr/telephone/10-defi-question.jpg" width="23%" alt="Le Défi : une course contre la montre" />
 </p>
