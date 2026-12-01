@@ -88,7 +88,7 @@ if [[ "${SANS_VOIX:-}" = 1 ]]; then
 fi
 if [[ ! -d "$VOICES/clips" ]]; then
   echo "Dépôt des voix introuvable : $VOICES" >&2
-  echo "Il est privé. Pour construire l'appli sans voix enregistrée : SANS_VOIX=1 (README)." >&2
+  echo "Il est privé. Pour construire l'appli sans voix enregistrée : SANS_VOIX=1 (DEVELOPPEMENT.md)." >&2
   exit 1
 fi
 VOICE_META_EMPTY='<meta name="leapmultix-voice-base" content="" />'

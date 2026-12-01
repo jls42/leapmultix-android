@@ -1,0 +1,102 @@
+<details>
+<summary>このドキュメントは他の言語でもご覧いただけます</summary>
+
+- [Français](./README.md)
+- [English](./README.en.md)
+- [Español](./README.es.md)
+- [Português](./README.pt.md)
+- [Deutsch](./README.de.md)
+- [中文](./README.zh.md)
+- [हिन्दी](./README.hi.md)
+- [العربية](./README.ar.md)
+- [Italiano](./README.it.md)
+- [Svenska](./README.sv.md)
+- [Polski](./README.pl.md)
+- [Nederlands](./README.nl.md)
+- [Română](./README.ro.md)
+- [日本語](./README.ja.md)
+- [한국어](./README.ko.md)
+
+</details>
+
+# Android 向け LeapMultix
+
+![継続的インテグレーション](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
+![ライセンス：AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+
+[![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
+[![Codacy バッジ](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![品質ゲートの状態](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+[![信頼性評価](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![セキュリティ評価](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![保守性評価](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![技術的負債](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+[![バグ](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![脆弱性](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![コードの問題箇所](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![重複行数（%）](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![コード行数](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+[LeapMultix](https://github.com/jls42/leapmultix) の Android アプリです。6～12歳の子ども向けの暗算ゲームで、
+九九、足し算、引き算、割り算を学べます。
+6つのゲームモードと7つのアーケードミニゲームを楽しめます。
+
+このリポジトリにはゲーム本体は含まれていません。ゲームのリポジトリからウェブ版を取得し、Capacitor を使って
+Android アプリ（`org.jls42.leapmultix`）にパッケージ化します。Google Play での公開手続きは進行中
+（クローズドテスト）です。一般公開時にストア掲載ページへのリンクをここに追加します。それまでは、
+同じゲームをブラウザーで遊べます：[leapmultix.jls42.org](https://leapmultix.jls42.org)。
+
+## アプリの特長
+
+- **インターネットなしでゲーム全体を楽しめます**：ページ、画像、録音音声はすべて
+  アプリに含まれています。
+- 問題を読み上げる**録音音声**を、フランス語、英語、スペイン語で用意しています。
+- **広告、アカウント、アクセス解析はありません**：アプリ自体がサーバーに接続することは
+  ありません。更新のみ Google Play を通じて行われます。
+- **スマートフォンとタブレットに対応**し、縦向きでも横向きでも使えます。
+
+## プレビュー
+
+<p align="center">
+  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="ホーム画面：計算の種類とゲームモードを選択" />
+  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="クイズでは間違えた後に計算の解説を表示" />
+  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo：正しい答えのレーンへカートを操作" />
+  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="アドベンチャー：順番に解放する10のレベル" />
+</p>
+<p align="center">
+  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="アーケードメニューと7つのミニゲーム" />
+  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop：正しい答えを持つモンスターをタップ" />
+  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="発見モード：計算表と計算式" />
+  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="チャレンジ：時間との勝負" />
+</p>
+
+これらは、アプリの内容を撮影した Google Play 掲載ページ用のスクリーンショットです。
+フランス語、英語、スペイン語で、スマートフォンと7インチ・10インチのタブレット向けに用意しています：
+[`store/fiche/captures/`](store/fiche/captures)。掲載ページの文章も同じ場所に言語別で
+用意しています：[`store/fiche/`](store/fiche)。
+
+## アプリのビルド
+
+JDK 21、Android SDK、bundletool、Node.js、Python 3 が必要です。また、このリポジトリと
+同じ親ディレクトリにゲームのリポジトリをクローンし、画像を生成しておく必要があります（ゲームのリポジトリ内の `npm run assets:generate`）。
+
+```bash
+git clone https://github.com/jls42/leapmultix.git
+git clone https://github.com/jls42/leapmultix-android.git
+cd leapmultix-android
+npm ci
+SANS_VOIX=1 scripts/build-aab.sh main
+```
+
+スクリプトはゲームの `main` ブランチからテスト用アプリをビルドし、
+接続されたスマートフォンにインストールします。録音音声のクリップは非公開リポジトリにあります。`SANS_VOIX=1` は
+録音音声を含めずにアプリをビルドし、その場合はスマートフォンの音声でゲームを読み上げます。
+
+各手順、Android の設定、Google Play での公開については、
+[DEVELOPPEMENT.md](DEVELOPPEMENT.md)（フランス語）に記載しています。
+
+## ライセンス
+
+ゲームと同じく、[AGPL-3.0-or-later](LICENSE) です。

@@ -1,0 +1,102 @@
+<details>
+<summary>Questo documento è disponibile anche in altre lingue</summary>
+
+- [Français](./README.md)
+- [English](./README.en.md)
+- [Español](./README.es.md)
+- [Português](./README.pt.md)
+- [Deutsch](./README.de.md)
+- [中文](./README.zh.md)
+- [हिन्दी](./README.hi.md)
+- [العربية](./README.ar.md)
+- [Italiano](./README.it.md)
+- [Svenska](./README.sv.md)
+- [Polski](./README.pl.md)
+- [Nederlands](./README.nl.md)
+- [Română](./README.ro.md)
+- [日本語](./README.ja.md)
+- [한국어](./README.ko.md)
+
+</details>
+
+# LeapMultix per Android
+
+![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
+![Licenza: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+
+[![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
+[![Badge Codacy](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Stato del Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+[![Valutazione dell'affidabilità](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Valutazione della sicurezza](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Valutazione della manutenibilità](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Debito tecnico](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+[![Bug](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Vulnerabilità](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Righe duplicate (%)](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+[![Righe di codice](https://sonarcloud.io/api/project_badges/measure?project=jls42_leapmultix-android&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_leapmultix-android)
+
+L'app Android di [LeapMultix](https://github.com/jls42/leapmultix), un gioco di calcolo mentale
+per bambini dai 6 ai 12 anni: tabelline, addizione, sottrazione e divisione,
+sei modalità di gioco e sette minigiochi Arcade.
+
+Questo repository non contiene il gioco. Prende il gioco web dal suo repository e lo integra con Capacitor
+in un'app Android (`org.jls42.leapmultix`). La pubblicazione su Google Play è in corso
+(test chiuso); il link alla scheda verrà aggiunto qui quando sarà disponibile al pubblico. Nel frattempo, allo
+stesso gioco si può giocare in un browser: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+## Cosa offre l'app
+
+- **Tutto il gioco, senza Internet**: le pagine, le immagini e la voce registrata sono
+  nell'app.
+- **Una voce registrata** in francese, inglese e spagnolo, che legge le domande.
+- **Nessuna pubblicità, nessun account, nessuna misurazione del pubblico**: l'app non contatta alcun server
+  autonomamente. Solo gli aggiornamenti passano da Google Play.
+- **Telefono e tablet**, in verticale o in orizzontale.
+
+## Anteprima
+
+<p align="center">
+  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="La schermata iniziale: scelta dell'operazione e della modalità di gioco" />
+  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="Il Quiz spiega il calcolo dopo un errore" />
+  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: guidare il kart nella corsia della risposta corretta" />
+  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="L'Avventura: dieci livelli da sbloccare uno dopo l'altro" />
+</p>
+<p align="center">
+  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="Il menu Arcade e i suoi sette minigiochi" />
+  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop: toccare il mostro che mostra la risposta corretta" />
+  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="La Scoperta: una tabellina e i suoi calcoli" />
+  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="La Sfida: una corsa contro il tempo" />
+</p>
+
+Queste sono le schermate della scheda Google Play, acquisite dai contenuti dell'app. Sono disponibili
+in francese, inglese e spagnolo, per telefono e per tablet da 7 e 10 pollici:
+[`store/fiche/captures/`](store/fiche/captures). I testi della scheda si trovano accanto, suddivisi per
+lingua: [`store/fiche/`](store/fiche).
+
+## Compilare l'app
+
+Servono JDK 21, SDK Android, bundletool, Node.js e Python 3, e il repository del gioco clonato
+accanto a questo, con le sue immagini generate (`npm run assets:generate` nel repository del gioco).
+
+```bash
+git clone https://github.com/jls42/leapmultix.git
+git clone https://github.com/jls42/leapmultix-android.git
+cd leapmultix-android
+npm ci
+SANS_VOIX=1 scripts/build-aab.sh main
+```
+
+Lo script compila l'app di prova a partire dal branch `main` del gioco e la installa sul
+telefono collegato. Le clip della voce registrata si trovano in un repository privato: `SANS_VOIX=1`
+compila l'app senza di esse, e il gioco legge quindi con la voce del telefono.
+
+Ogni passaggio, le impostazioni di Android e la pubblicazione su Google Play sono descritti in
+[DEVELOPPEMENT.md](DEVELOPPEMENT.md) (in francese).
+
+## Licenza
+
+[AGPL-3.0-or-later](LICENSE), come il gioco.
