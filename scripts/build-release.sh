@@ -73,7 +73,7 @@ if [[ "$MP3" != 0 ]]; then
 fi
 # Signature : jarsigner et keytool la lisent sans mot de passe
 if "$JAVA_HOME/bin/jarsigner" -verify "$AAB" | grep -q 'jar is unsigned'; then
-  echo "AAB NON SIGNÉ, pas prêt pour le Play Store : clé d'envoi absente (README, « Publier »)" >&2
+  echo "AAB NON SIGNÉ, pas prêt pour le Play Store : clé d'envoi absente (DEVELOPPEMENT.md, « Publier »)" >&2
   exit 2
 fi
 CERT=$("$JAVA_HOME/bin/keytool" -printcert -jarfile "$AAB")

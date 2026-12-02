@@ -2,8 +2,10 @@
 
 Le jeu web LeapMultix emballé par Capacitor 8 dans une appli Android (`org.jls42.leapmultix`),
 publiée sur Google Play sous la forme d'un AAB (Android App Bundle, le fichier que Google Play
-reçoit). Ce dépôt ne contient pas le jeu : il le prend dans le dépôt voisin et l'emballe. Ce guide reste court ; le détail de chaque réglage est dans `README.md`, à lire avant
-de toucher à un script ou à la configuration Android.
+reçoit). Ce dépôt ne contient pas le jeu : il le prend dans le dépôt voisin et l'emballe. Ce
+guide reste court ; le détail de chaque réglage est dans `DEVELOPPEMENT.md`, à lire avant de
+toucher à un script ou à la configuration Android. `README.md` présente l'appli aux visiteurs
+et se traduit en quatorze langues (`README.<langue>.md`).
 
 ## Dépôts voisins
 
@@ -111,6 +113,6 @@ une autre voix dans l'appli, c'est environ 180 Mo de plus par voix.
 
 ## Publication
 
-Marche à suivre dans `README.md` (« Publier sur le Play Store »). Le tout premier envoi d'une
+Marche à suivre dans `DEVELOPPEMENT.md` (« Publier sur le Play Store »). Le tout premier envoi d'une
 appli se fait à la main dans la Play Console ; l'envoi à Google pour examen est toujours un
 geste du propriétaire.

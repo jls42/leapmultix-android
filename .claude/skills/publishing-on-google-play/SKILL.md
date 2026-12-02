@@ -14,7 +14,7 @@ description: >-
 
 # Publier sur Google Play
 
-Le détail de chaque script est dans `README.md` (« Publier sur le Play Store », « Outils »,
+Le détail de chaque script est dans `DEVELOPPEMENT.md` (« Publier sur le Play Store », « Outils »,
 « Réglages ») : le lire d'abord. Ce skill donne l'ordre, les contrôles, ce qui revient au
 propriétaire et les pièges de la Play Console.
 
@@ -32,7 +32,7 @@ propriétaire et les pièges de la Play Console.
   l'appli), la liste des testeurs, l'empreinte du certificat, l'état d'avancement et les
   décisions en attente vont dans `CLAUDE.local.md`, jamais dans un fichier suivi ni dans une PR.
 - **Un numéro de version envoyé est consommé**, même si la version est retirée. Le numéro vient
-  du site embarqué (`README.md`) : une correction après envoi demande une nouvelle version du
+  du site embarqué (`DEVELOPPEMENT.md`) : une correction après envoi demande une nouvelle version du
   site, ou `REVISION=1`.
 - **Rien d'autre que le jeu dans l'appli**, pas de monétisation, pas de mesure d'audience.
 - **Ne jamais cliquer** dans la console : « Acheter des traductions », « Importer un fichier »
@@ -108,7 +108,7 @@ ce qui porte une marque d'origine (des images générées gardent un manifeste C
   (un retour à la ligne se glisse facilement). L'anglais est celui du jeu (américain).
 - **Langues** : fr-FR par défaut, en-US, es-ES. Une langue ajoutée montre les visuels de la
   langue par défaut tant qu'on ne lui en donne pas : lui téléverser les siens.
-- **Captures** : `store/fiche/captures/<langue>/<telephone|tablette-7|tablette-10>/`, douze
+- **Captures** : `store/fiche/captures/<langue>/<telephone|tablette-7|tablette-10>/`, treize
   par dossier, huit sur la fiche (c'est le maximum), prises sur le `www/` de l'appli dans la
   langue de la fiche, hors fête. Téléphone 1080 × 1920 : la console doit l'afficher « 9:16 »,
   le format qu'elle demande pour mettre un jeu en avant. Tablettes 1200 × 1920 et 1600 × 2560.
@@ -152,7 +152,7 @@ pendant 14 jours avant de demander la production (relire la règle en cours dans
 Google). Une fois la version acceptée, le lien d'inscription s'affiche dans l'onglet des
 testeurs : le propriétaire l'envoie avec sa consigne. Tenir la liste datée des retours, lire le
 rapport de pré-lancement. À l'ouverture au public : le lien de la fiche dans `README.md` (phrase
-« sera ajouté ici ») et dans le dépôt du jeu.
+« sera ajouté ici »), dans ses quatorze traductions et dans le dépôt du jeu.
 
 ## La Play Console pilotée par Chrome
 
