@@ -31,6 +31,20 @@ def named_in_code(www: Path) -> set[str]:
     return named
 
 
+def offline_originals(listing: Path) -> list[tuple[str, str]]:
+    """Les PNG de assets/images/ de la liste hors ligne : (chemin, nom sans extension)."""
+    # Chemin donné par scripts/bundle-www.sh sur le poste de construction, jamais par un tiers
+    lines = listing.read_text(encoding="utf-8").splitlines()  # NOSONAR
+    matches = ((line, ORIGINAL.match(line)) for line in lines)
+    return [(line, match.group(1)) for line, match in matches if match]
+
+
+def all_variants_present(entry: dict | None, generated: Path) -> bool:
+    """Vrai si la carte annonce des variantes pour cette image et qu'elles sont toutes là."""
+    files = (entry or {}).get("resolutions") or {}
+    return bool(files) and all((generated / name).is_file() for name in files.values())
+
+
 def main() -> None:
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -38,12 +52,8 @@ def main() -> None:
     generated = www / "assets/generated-images"
     variants = json.loads((generated / "image-map.json").read_text(encoding="utf-8"))
     named = named_in_code(www)
-    for line in listing.read_text(encoding="utf-8").splitlines():
-        match = ORIGINAL.match(line)
-        if not match or line in named:
-            continue
-        files = (variants.get(match.group(1)) or {}).get("resolutions") or {}
-        if files and all((generated / name).is_file() for name in files.values()):
+    for line, base in offline_originals(listing):
+        if line not in named and all_variants_present(variants.get(base), generated):
             print(line)
 
 
