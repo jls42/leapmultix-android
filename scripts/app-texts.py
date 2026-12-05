@@ -31,7 +31,7 @@ from pathlib import Path
 
 TEXTS = {
     "fr": {
-        "faq_a3": "Oui : tout le jeu est dans l'appli. Les 6 modes, les 6 jeux d'arcade, les "
+        "faq_a3": "Oui : tout le jeu est dans l'appli. Les 6 modes, les 7 jeux d'arcade, les "
         "bruitages, la voix enregistrée et les vidéos fonctionnent sans Internet. La "
         "progression est sauvegardée sur l'appareil.",
         "faq_a6": "Oui. La progression de votre enfant reste sur votre appareil, sans compte ni "
@@ -54,7 +54,7 @@ TEXTS = {
         "désinstallée, ou sur un autre appareil.",
     },
     "en": {
-        "faq_a3": "Yes: the whole game is inside the app. The 6 modes, the 6 arcade games, the "
+        "faq_a3": "Yes: the whole game is inside the app. The 6 modes, the 7 arcade games, the "
         "sound effects, the recorded voice and the videos work without the internet. Progress "
         "is saved on the device.",
         "faq_a6": "Yes. Your child's progress stays on your device, with no account or email "
@@ -74,7 +74,7 @@ TEXTS = {
         "file too: you can bring them back if the app is uninstalled, or on another device.",
     },
     "es": {
-        "faq_a3": "Sí: todo el juego está en la aplicación. Los 6 modos, los 6 juegos de arcade, "
+        "faq_a3": "Sí: todo el juego está en la aplicación. Los 6 modos, los 7 juegos de arcade, "
         "los efectos de sonido, la voz grabada y los vídeos funcionan sin internet. El progreso "
         "se guarda en el dispositivo.",
         "faq_a6": "Sí. Los progresos se quedan en tu dispositivo, sin cuenta ni correo "
@@ -286,11 +286,20 @@ def voice_off_hints(texts, lang, phone_voice):
             texts[key] = texts[key].replace(old, new)
 
 
+# Un nombre écrit seul (« 7 jeux »), pas les chiffres d'une adresse (« jls42 »)
+NUMBER = re.compile(r"\b\d+\b")
+
+
 def replace_texts(texts, lang, phone_voice):
     """Met les textes de l'appli à la place de ceux du site ; chaque clé doit déjà exister."""
     for key, answer in {**app_texts(lang, phone_voice), **MESSAGES[lang]}.items():
         if key not in texts:
             sys.exit(f"app-texts : clé {key} absente de {lang}.json")
+        # Un texte de l'appli redit les nombres du site (modes, jeux d'arcade) : un jeu ajouté
+        # au site doit l'être ici aussi, sinon la construction s'arrête
+        if NUMBER.findall(answer) != NUMBER.findall(texts[key]):
+            sys.exit(f"app-texts : {key} ({lang}) ne donne pas les mêmes nombres que le site "
+                     f"({NUMBER.findall(answer)} ici, {NUMBER.findall(texts[key])} sur le site)")
         texts[key] = answer
 
 
