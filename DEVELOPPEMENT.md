@@ -43,21 +43,21 @@ l'allègent, sans rien changer au site :
   après chaque nouvelle phrase enregistrée. La construction ne convertit rien : elle prend les
   clips prêts, et s'arrête si l'un manque ou a changé (`scripts/check-voice-clips.py` compare
   ensuite le site embarqué au manifeste des clips).
-- **Une fête lointaine n'est pas embarquée.** Les images de chaque fête (personnages costumés,
-  fonds, logos) pèsent une soixantaine de Mo. `scripts/drop-seasons.mjs` retire celles des
-  fêtes de la liste `FETES_ABSENTES` (« halloween » sans elle) et écrit dans `index.html`
-  quelles fêtes manquent : le jeu ne demande alors aucune de leurs images, et garde ses
-  couleurs et ses dessins ordinaires si l'appli n'a pas été mise à jour à temps.
-  - **Pour ne pas l'oublier** : une fête de la liste qui est en cours, ou qui commence dans
-    183 jours au plus, est embarquée quand même, et le journal de la construction le dit.
-    Halloween (24 octobre) manque donc à une appli construite avant le 24 avril, et revient
-    de lui-même dans toute appli construite ensuite.
-  - `FETES_ABSENTES=halloween,lunarnewyear scripts/build-aab.sh main` retire deux fêtes ;
-    `FETES_ABSENTES= scripts/build-aab.sh main` (liste vide) les embarque toutes. Les
-    identifiants sont ceux de `js/core/seasons.js` du jeu ; un identifiant inconnu arrête la
-    construction.
-  - Publier une version de l'appli dans les six mois qui précèdent une fête suffit à la
-    faire revenir chez les joueurs.
+- **Une seule fête à la fois.** Les images de chaque fête (personnages costumés, fonds,
+  logos) pèsent environ 70 Mo. `scripts/drop-seasons.mjs` ne garde que celles de la fête en
+  cours et des fêtes qui commencent dans 14 jours au plus, et écrit dans `index.html` quelles
+  fêtes manquent : le jeu ne demande alors aucune de leurs images, et garde ses couleurs et
+  ses dessins ordinaires pendant une fête que l'appli n'a pas.
+  - **Une version par fête.** Le journal de la construction donne la date de la fête
+    suivante et le premier jour où une construction l'embarque (ligne « PROCHAINE
+    VERSION ») : publier cette version avant le début de la fête, examen de Google compris.
+    Sans elle, le jeu reste en dessin classique pendant cette fête.
+  - Du 13 au 26 décembre, une construction embarque Noël et le Nouvel An, qui se suivent
+    sans un jour d'écart : la version pèse alors une fête de plus.
+  - `FETES_PROCHES_JOURS=30 scripts/build-aab.sh main` allonge le délai ;
+    `FETES_ABSENTES= scripts/build-aab.sh main` (liste vide) embarque toutes les fêtes, et
+    `FETES_ABSENTES=halloween` ne retire que celle-là (hors de ce délai). Les identifiants
+    sont ceux de `js/core/seasons.js` du jeu ; un identifiant inconnu arrête la construction.
 
 ## Construire sans la voix enregistrée
 
