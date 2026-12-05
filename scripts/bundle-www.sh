@@ -2,9 +2,11 @@
 # Prépare www/ de l'appli Android d'essai : le site de la branche donnée (git archive, sans
 # toucher au dossier de travail), sans les sources PNG en haute définition ; puis, depuis le
 # dossier de travail (non versionné), les variantes WebP des images de cette branche et leur carte.
-# Les fichiers de la liste hors ligne (sw.js) sont tous ajoutés, PNG compris.
-# Deux allègements propres à l'appli : les images d'une fête lointaine ne sont pas embarquées
-# (scripts/drop-seasons.mjs, FETES_ABSENTES), et la voix enregistrée est en Opus, pas en MP3.
+# Les fichiers de la liste hors ligne (sw.js) sont ajoutés, sauf les PNG que l'appli ne lit jamais.
+# Allègements propres à l'appli, sans perte à l'écran ni à l'oreille : les images d'une fête
+# lointaine ne sont pas embarquées (scripts/drop-seasons.mjs, FETES_ABSENTES), la voix
+# enregistrée est en Opus, pas en MP3, les vidéos que le jeu ne lit pas sur Android et les PNG
+# d'origine remplacés par leurs variantes WebP restent hors de l'appli.
 set -euo pipefail
 # Le dépôt du jeu, à côté de celui-ci (LEAPMULTIX_REPO pour un autre emplacement)
 REPO=${LEAPMULTIX_REPO:-$(cd "$(dirname "$0")/../../leapmultix" && pwd)}
@@ -16,19 +18,49 @@ mkdir -p "$WWW"
 git -C "$REPO" archive "$BRANCH" index.html parents.html modes.html pwa.html offline.html sw.js \
   manifest.json favicon.ico favicon.png js css img assets \
   | tar -x -C "$WWW" --exclude='assets/voice/*' --exclude='assets/images/*' --exclude='img/*.png'
+# Vidéos : sur Android, le jeu essaie la version de 480 px (mobile/), puis celle de 720 px, et
+# la grande (960 px) seulement si les deux échouent ; les WebM ne sont proposés que hors mobile
+# (buildSourceQueue de js/VideoManager.js). Les WebM et les grandes vidéos ne sont donc pas
+# embarqués (44 Mo). Une grande vidéo reste si l'une de ses deux petites versions manque, et la
+# construction s'arrête si le jeu ne nomme plus ces deux versions.
+VIDEOS="$WWW/assets/videos"
+for version in '_mobile.mp4' '_720.mp4'; do
+  grep -qF "$version" "$WWW/js/VideoManager.js" || { echo "VideoManager.js ne nomme plus la version $version des vidéos" >&2; exit 1; }
+done
+find "$VIDEOS" -name '*.webm' -delete
+for big in "$VIDEOS"/*.mp4; do
+  [[ "$big" == *_720.mp4 ]] && continue
+  name=$(basename "$big" .mp4)
+  if [[ -s "$VIDEOS/mobile/${name}_mobile.mp4" && -s "$VIDEOS/${name}_720.mp4" ]]; then
+    rm "$big"
+  else
+    echo "grande vidéo gardée (une petite version manque) : $name"
+  fi
+done
 # Images générées : toutes les variantes WebP (pas de perte de qualité) des images que la branche
 # a encore, et leur carte. Le dossier de travail garde les variantes d'images retirées du jeu.
 git -C "$REPO" ls-tree -r --name-only "$BRANCH" -- assets/images > "$LIST"
 python3 -I "$(dirname "$0")/copy-images.py" "$REPO/assets/generated-images" "$LIST" "$WWW/assets/generated-images"
-# Tout ce que la liste hors ligne nomme, PNG compris (pris dans l'arbre de la branche)
+# Tout ce que la liste hors ligne nomme (pris dans l'arbre de la branche), sauf les PNG d'origine
+# dont les variantes WebP sont embarquées et que le code ne nomme pas : le jeu et son service
+# worker ne demandent que les variantes (38 Mo de moins ; scripts/unused-pngs.py)
 git -C "$REPO" show "$BRANCH:sw.js" | grep -oE "^  '/[^']+'" | tr -d " '" | sed 's#^/##' > "$LIST"
+UNUSED=$(mktemp)
+python3 -I "$(dirname "$0")/unused-pngs.py" "$WWW" "$LIST" > "$UNUSED"
+echo "PNG d'origine non embarqués : $(wc -l < "$UNUSED") ; gardés : $(grep -E '^assets/images/.+\.png$' "$LIST" | grep -cvxFf "$UNUSED" || true)"
 while read -r f; do
   [[ -e "$WWW/$f" ]] && continue
+  grep -qxF "$f" "$UNUSED" && continue
   mkdir -p "$WWW/$(dirname "$f")"
   if git -C "$REPO" cat-file -e "$BRANCH:$f" 2>/dev/null; then git -C "$REPO" show "$BRANCH:$f" > "$WWW/$f";
   elif [[ -e "$REPO/$f" ]]; then cp "$REPO/$f" "$WWW/$f";
   else echo "absent : $f"; fi
 done < "$LIST"
+# Un PNG gardé (nommé par le code, ou sans toutes ses variantes) doit être là : le contrôle des
+# fêtes (drop-seasons.mjs) laisse passer l'absence d'un PNG dont la carte annonce les variantes
+while read -r f; do
+  [[ -e "$WWW/$f" ]] || { echo "PNG que l'appli lit, absent du site préparé : $f" >&2; exit 1; }
+done < <(grep -E '^assets/images/.+\.png$' "$LIST" | grep -vxFf "$UNUSED" || true)
 du -sh "$WWW"; du -sh "$WWW"/* | sort -h | tail -6
 grep -m1 "const VERSION" "$WWW/sw.js"
 

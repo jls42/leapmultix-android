@@ -165,13 +165,29 @@ function pruneImageMap(www, absentIds) {
   return Object.keys(map).length - kept.length;
 }
 
+const ORIGINAL_IMAGE = /^assets\/images\/(.+)\.png$/;
+
+/**
+ * Un PNG d'origine peut manquer quand la carte annonce ses variantes : le service worker garde
+ * alors les variantes, jamais le PNG (scripts/unused-pngs.py ne l'embarque pas). Le contrôle
+ * des variantes, plus bas, vérifie qu'elles sont bien là.
+ */
+function replacedByVariants(file, entries) {
+  const base = ORIGINAL_IMAGE.exec(file)?.[1];
+  return Boolean(base && variantsOf(entries.get(base) ?? {}).length);
+}
+
 /** Contrôles de fin : chacun rend la liste de ce qui ne va pas */
 function finalProblems(www, absentIds) {
   const files = listFiles(www);
   const left = files.filter(file => absentIds.some(id => isOf(id, file)));
-  const offline = precachePaths(www).filter(file => !fs.existsSync(path.join(www, file)));
+  const { map } = readImageMap(www);
+  const entries = new Map(Object.entries(map));
+  const offline = precachePaths(www).filter(
+    file => !fs.existsSync(path.join(www, file)) && !replacedByVariants(file, entries)
+  );
   const images = path.join(www, 'assets', 'generated-images');
-  const variants = Object.values(readImageMap(www).map)
+  const variants = Object.values(map)
     .flatMap(variantsOf)
     .filter(variant => !fs.existsSync(path.join(images, variant)));
   return [
