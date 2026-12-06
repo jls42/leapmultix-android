@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.LocaleList;
 import android.util.Log;
 import android.webkit.WebResourceResponse;
+import com.google.android.play.core.splitcompat.SplitCompat;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -32,7 +33,8 @@ import org.json.JSONObject;
  * téléphone ne l'a pas reçue, Android rend la ressource sans langue (res/raw/, aucun clip) :
  * c'est le champ « lang » de l'index lu qui dit si la voix est là, jamais le fait d'avoir
  * trouvé une ressource. Un clip absent répond 404, et le jeu lit la phrase avec la voix de
- * l'appareil.
+ * l'appareil ; si c'est toute la langue qui manque, elle est demandée à Google Play
+ * (VoiceLanguages) et servie dès son arrivée.
  */
 final class VoiceClips {
 
@@ -56,6 +58,7 @@ final class VoiceClips {
     private final Context app;
     private final String host;
     private final Map<String, Voice> voices = new HashMap<>();
+    private final VoiceLanguages languages;
 
     /**
      * @param app contexte de l'application
@@ -64,6 +67,17 @@ final class VoiceClips {
     VoiceClips(Context app, String host) {
         this.app = app;
         this.host = host;
+        this.languages = new VoiceLanguages(app, this::forget);
+    }
+
+    /** Pour la confirmation que Google Play peut exiger avant un téléchargement */
+    VoiceLanguages languages() {
+        return languages;
+    }
+
+    /** Une langue vient d'arriver : la prochaine demande relit ce que le téléphone a */
+    private synchronized void forget() {
+        voices.clear();
     }
 
     /**
@@ -81,7 +95,11 @@ final class VoiceClips {
 
     private byte[] read(VoiceClipPath path) {
         Voice voice = voiceOf(path.lang);
-        if (voice == null || !voice.version.equals(path.version)) return null;
+        if (voice == null) {
+            languages.want(path.lang);
+            return null;
+        }
+        if (!voice.version.equals(path.version)) return null;
         long[] place = voice.places.get(path.clip);
         if (place == null) return null;
         try (
@@ -119,7 +137,10 @@ final class VoiceClips {
         if (known != null) return known;
         Configuration config = new Configuration(app.getResources().getConfiguration());
         config.setLocales(new LocaleList(Locale.forLanguageTag(lang)));
-        Resources resources = app.createConfigurationContext(config).getResources();
+        Context localized = app.createConfigurationContext(config);
+        // Une langue arrivée depuis le lancement n'est visible qu'après ce branchement
+        SplitCompat.install(localized);
+        Resources resources = localized.getResources();
         try (InputStream in = resources.openRawResource(R.raw.voix_index)) {
             Voice voice = parseIndex(resources, lang, readText(in));
             if (voice != null) voices.put(lang, voice);

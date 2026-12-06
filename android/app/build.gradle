@@ -91,6 +91,9 @@ dependencies {
     // Invite de mise à jour au lancement (UpdatePrompt) : la bibliothèque de Google Play qui
     // demande au Play Store du téléphone si une version plus récente existe
     implementation "com.google.android.play:app-update:$playAppUpdateVersion"
+    // Voix d'une langue que le téléphone n'a pas reçue à l'installation (VoiceLanguages) : la
+    // bibliothèque de Google Play qui télécharge les ressources d'une langue à la demande
+    implementation "com.google.android.play:feature-delivery:$playFeatureDeliveryVersion"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
