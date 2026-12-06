@@ -6,60 +6,57 @@ import android.content.IntentSender;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import com.google.android.play.core.splitinstall.SplitInstallException;
 import com.google.android.play.core.splitinstall.SplitInstallManager;
 import com.google.android.play.core.splitinstall.SplitInstallManagerFactory;
 import com.google.android.play.core.splitinstall.SplitInstallRequest;
 import com.google.android.play.core.splitinstall.SplitInstallSessionState;
 import com.google.android.play.core.splitinstall.model.SplitInstallSessionStatus;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.lang.ref.WeakReference;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 /**
  * Demande à Google Play la voix d'une langue que le téléphone n'a pas reçue. Google Play ne
  * livre à l'installation que les ressources des langues du téléphone ; un joueur qui met le
  * jeu dans une autre langue (ou dont le téléphone n'est ni en français, ni en anglais, ni en
- * espagnol) obtient sa voix par ce téléchargement, une fois.
+ * espagnol) obtient sa voix par ce téléchargement, une fois, quand il l'accepte dans le jeu.
  *
- * Seules les langues que l'index des voix du jeu annonce se demandent (assets
- * public/voice/index.json : aucune dans une appli construite sans voix). Une seule demande à
- * la fois par langue ; après un échec (pas de réseau, appli installée hors de Google Play),
- * la suivante attend RETRY_MS : chaque phrase du jeu passe par ici tant que la voix manque.
+ * Une seule demande à la fois par langue. Chaque changement (téléchargement, arrivée, échec)
+ * est dit à l'écouteur, qui le transmet au jeu (VoicePlugin).
  */
 final class VoiceLanguages {
 
-    static final long RETRY_MS = 10 * 60_000L;
+    static final String DOWNLOADING = "downloading";
+    static final String INSTALLED = "installed";
+    static final String FAILED = "failed";
     static final int CONFIRM_REQUEST = 4207;
     private static final String TAG = "LeapMultixVoix";
-    private static final String INDEX_ASSET = "public/voice/index.json";
+
+    /** Reçoit chaque changement d'une langue demandée */
+    interface Listener {
+        /**
+         * @param state DOWNLOADING, INSTALLED ou FAILED
+         * @param percent part téléchargée, de 0 à 100
+         * @param errorCode code d'erreur de Google Play après un échec, 0 sinon
+         */
+        void onChange(String lang, String state, int percent, int errorCode);
+    }
 
     private final SplitInstallManager manager;
-    private final Set<String> offered;
-    private final Set<String> pending = new HashSet<>();
-    private final Map<String, Long> failedAt = new HashMap<>();
+    private final Map<String, Integer> pending = new HashMap<>();
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final Runnable onInstalled;
+    private Listener listener = (lang, state, percent, errorCode) -> {};
     private WeakReference<Activity> activity = new WeakReference<>(null);
 
-    /**
-     * @param app contexte de l'application
-     * @param onInstalled appelé quand une langue vient d'arriver : ses clips sont à relire
-     */
-    VoiceLanguages(Context app, Runnable onInstalled) {
+    VoiceLanguages(Context app) {
         this.manager = SplitInstallManagerFactory.create(app);
-        this.offered = offeredLanguages(app);
-        this.onInstalled = onInstalled;
         manager.registerListener(this::onState);
+    }
+
+    void listen(Listener changes) {
+        listener = changes;
     }
 
     /** L'écran qui montrera la confirmation de Google Play, quand elle est exigée */
@@ -67,95 +64,102 @@ final class VoiceLanguages {
         activity = new WeakReference<>(screen);
     }
 
-    /** Langues dont l'index des voix du jeu annonce une voix */
-    private static Set<String> offeredLanguages(Context app) {
-        Set<String> languages = new HashSet<>();
-        try (InputStream in = app.getAssets().open(INDEX_ASSET)) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buffer = new byte[4096];
-            for (int read = in.read(buffer); read >= 0; read = in.read(buffer)) {
-                out.write(buffer, 0, read);
-            }
-            JSONObject entries = new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8)).getJSONObject("languages");
-            for (Iterator<String> names = entries.keys(); names.hasNext();) {
-                languages.add(names.next());
-            }
-        } catch (IOException | JSONException error) {
-            // Appli construite sans voix enregistrée : aucune langue à demander
-            Log.i(TAG, "pas d'index des voix dans l'appli : aucune langue ne sera demandée");
-        }
-        return languages;
+    /** Part téléchargée d'une langue en cours de téléchargement (0 à 100), ou -1 */
+    synchronized int percentOf(String lang) {
+        Integer percent = pending.get(lang);
+        return percent == null ? -1 : percent;
+    }
+
+    /** Faut-il lancer une demande ? Jamais pour une langue déjà là ou déjà demandée */
+    static boolean shouldRequest(boolean installed, boolean pending) {
+        return !installed && !pending;
+    }
+
+    /** Part téléchargée, de 0 à 100 ; 0 tant que la taille n'est pas connue */
+    static int percent(long downloaded, long total) {
+        if (total <= 0 || downloaded <= 0) return 0;
+        return (int) Math.min(100, downloaded * 100 / total);
     }
 
     /**
-     * Faut-il lancer une demande maintenant ?
-     * @param failedAt heure du dernier échec pour cette langue, ou null
+     * Demande la voix de cette langue à Google Play.
+     * @param installed vrai quand l'appli a déjà cette voix
+     * @return faux quand rien n'a été lancé (déjà là, ou demande en cours)
      */
-    static boolean shouldRequest(boolean offered, boolean installed, boolean pending, Long failedAt, long now) {
-        if (!offered || installed || pending) return false;
-        return failedAt == null || now - failedAt >= RETRY_MS;
-    }
-
-    /** Le jeu a demandé un clip de cette langue et l'appli ne l'a pas : la demander à Google Play */
-    void want(String lang) {
-        long now = System.currentTimeMillis();
+    boolean download(String lang, boolean installed) {
         synchronized (this) {
-            boolean installed = manager.getInstalledLanguages().contains(lang);
-            if (!shouldRequest(offered.contains(lang), installed, pending.contains(lang), failedAt.get(lang), now)) return;
-            pending.add(lang);
+            if (!shouldRequest(installed, pending.containsKey(lang))) return false;
+            pending.put(lang, 0);
         }
         main.post(() -> start(lang));
+        return true;
     }
 
     private void start(String lang) {
         SplitInstallRequest request = SplitInstallRequest.newBuilder().addLanguage(Locale.forLanguageTag(lang)).build();
         Log.i(TAG, "voix demandée à Google Play : " + lang);
-        manager.startInstall(request).addOnFailureListener(error -> failed(lang, String.valueOf(error.getMessage())));
+        listener.onChange(lang, DOWNLOADING, 0, 0);
+        manager
+            .startInstall(request)
+            .addOnFailureListener(error -> {
+                int code = error instanceof SplitInstallException ? ((SplitInstallException) error).getErrorCode() : -100;
+                failed(lang, code);
+            });
     }
 
-    private void failed(String lang, String reason) {
-        Log.w(TAG, "voix non obtenue (" + lang + ") : " + reason);
+    private void failed(String lang, int errorCode) {
+        Log.w(TAG, "voix non obtenue (" + lang + ") : erreur " + errorCode);
         synchronized (this) {
-            pending.remove(lang);
-            failedAt.put(lang, System.currentTimeMillis());
+            if (pending.remove(lang) == null) return;
         }
+        listener.onChange(lang, FAILED, 0, errorCode);
     }
 
     private void onState(SplitInstallSessionState state) {
         switch (state.status()) {
+            case SplitInstallSessionStatus.DOWNLOADING:
+                for (String lang : state.languages()) progress(lang, percent(state.bytesDownloaded(), state.totalBytesToDownload()));
+                break;
             case SplitInstallSessionStatus.INSTALLED:
                 for (String lang : state.languages()) installed(lang);
                 break;
             case SplitInstallSessionStatus.FAILED:
             case SplitInstallSessionStatus.CANCELED:
-                for (String lang : state.languages()) failed(lang, "état " + state.status() + ", erreur " + state.errorCode());
+                for (String lang : state.languages()) failed(lang, state.errorCode());
                 break;
             case SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION:
                 confirm(state);
                 break;
             default:
-                // En attente, en téléchargement, en installation : rien à faire
+                // En attente ou en cours d'installation : rien à dire de plus
                 break;
         }
+    }
+
+    private void progress(String lang, int percent) {
+        synchronized (this) {
+            if (!pending.containsKey(lang)) return;
+            pending.put(lang, percent);
+        }
+        listener.onChange(lang, DOWNLOADING, percent, 0);
     }
 
     private void installed(String lang) {
         Log.i(TAG, "voix arrivée : " + lang);
         synchronized (this) {
             pending.remove(lang);
-            failedAt.remove(lang);
         }
-        onInstalled.run();
+        listener.onChange(lang, INSTALLED, 100, 0);
     }
 
     /** Google Play veut l'accord du joueur (gros téléchargement sur données mobiles…) */
     private void confirm(SplitInstallSessionState state) {
         Activity screen = activity.get();
-        if (screen == null) return;
         try {
-            manager.startConfirmationDialogForResult(state, screen, CONFIRM_REQUEST);
+            if (screen != null && manager.startConfirmationDialogForResult(state, screen, CONFIRM_REQUEST)) return;
         } catch (IntentSender.SendIntentException error) {
-            for (String lang : state.languages()) failed(lang, "confirmation impossible");
+            Log.w(TAG, "confirmation de Google Play impossible", error);
         }
+        for (String lang : state.languages()) failed(lang, -101);
     }
 }

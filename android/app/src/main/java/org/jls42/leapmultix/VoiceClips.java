@@ -32,14 +32,19 @@ import org.json.JSONObject;
  * forcément celle du téléphone, d'où des ressources lues pour cette langue-là. Quand le
  * téléphone ne l'a pas reçue, Android rend la ressource sans langue (res/raw/, aucun clip) :
  * c'est le champ « lang » de l'index lu qui dit si la voix est là, jamais le fait d'avoir
- * trouvé une ressource. Un clip absent répond 404, et le jeu lit la phrase avec la voix de
- * l'appareil ; si c'est toute la langue qui manque, elle est demandée à Google Play
- * (VoiceLanguages) et servie dès son arrivée.
+ * trouvé une ressource. Un clip absent répond 404.
+ *
+ * L'index des voix (/voice/index.json) est servi d'ici aussi : celui du site embarqué, réduit
+ * aux langues que le téléphone a vraiment. Pour une langue qui manque, le jeu n'a alors pas de
+ * voix enregistrée (il n'en demande aucun clip) ; il la propose au joueur, qui la fait
+ * télécharger par Google Play (VoicePlugin, VoiceLanguages).
  */
 final class VoiceClips {
 
     private static final String TAG = "LeapMultixVoix";
     private static final String CLIP_TYPE = "audio/ogg";
+    private static final String INDEX_PATH = "/voice/index.json";
+    private static final String INDEX_ASSET = "public/voice/index.json";
 
     /** La voix d'une langue telle que le téléphone l'a reçue : sa version et la place des clips */
     private static final class Voice {
@@ -67,17 +72,28 @@ final class VoiceClips {
     VoiceClips(Context app, String host) {
         this.app = app;
         this.host = host;
-        this.languages = new VoiceLanguages(app, this::forget);
+        this.languages = new VoiceLanguages(app);
     }
 
-    /** Pour la confirmation que Google Play peut exiger avant un téléchargement */
     VoiceLanguages languages() {
         return languages;
     }
 
     /** Une langue vient d'arriver : la prochaine demande relit ce que le téléphone a */
-    private synchronized void forget() {
+    synchronized void forget() {
         voices.clear();
+    }
+
+    /** Le téléphone a-t-il la voix de cette langue ? */
+    boolean has(String lang) {
+        return voiceOf(lang) != null;
+    }
+
+    /** L'appli annonce-t-elle une voix pour cette langue (là ou à télécharger) ? */
+    boolean offers(String lang) {
+        JSONObject index = siteIndex();
+        JSONObject entries = index == null ? null : index.optJSONObject("languages");
+        return entries != null && entries.has(lang);
     }
 
     /**
@@ -87,6 +103,7 @@ final class VoiceClips {
      */
     WebResourceResponse respond(Uri url) {
         if (url == null || !host.equals(url.getHost())) return null;
+        if (INDEX_PATH.equals(url.getPath())) return index();
         VoiceClipPath path = VoiceClipPath.parse(url.getPath());
         if (path == null) return null;
         byte[] clip = read(path);
@@ -95,11 +112,7 @@ final class VoiceClips {
 
     private byte[] read(VoiceClipPath path) {
         Voice voice = voiceOf(path.lang);
-        if (voice == null) {
-            languages.want(path.lang);
-            return null;
-        }
-        if (!voice.version.equals(path.version)) return null;
+        if (voice == null || !voice.version.equals(path.version)) return null;
         long[] place = voice.places.get(path.clip);
         if (place == null) return null;
         try (
@@ -111,6 +124,46 @@ final class VoiceClips {
             Log.w(TAG, "clip illisible : " + path.lang + "/" + path.clip, error);
             return null;
         }
+    }
+
+    /** L'index des voix du site embarqué, ou null dans une appli construite sans voix */
+    private JSONObject siteIndex() {
+        try (InputStream in = app.getAssets().open(INDEX_ASSET)) {
+            return new JSONObject(readText(in));
+        } catch (IOException | JSONException error) {
+            return null;
+        }
+    }
+
+    /**
+     * L'index que lit le jeu : celui du site, sans les langues que le téléphone n'a pas (ou pas
+     * dans la version annoncée). Null sans index : la requête suit son chemin habituel.
+     */
+    private WebResourceResponse index() {
+        JSONObject index = siteIndex();
+        JSONObject entries = index == null ? null : index.optJSONObject("languages");
+        if (entries == null) return null;
+        try {
+            index.put("languages", available(entries));
+        } catch (JSONException error) {
+            return null;
+        }
+        byte[] body = index.toString().getBytes(StandardCharsets.UTF_8);
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Content-Length", String.valueOf(body.length));
+        headers.put("Cache-Control", "no-cache");
+        return new WebResourceResponse("application/json", "utf-8", 200, "OK", headers, new ByteArrayInputStream(body));
+    }
+
+    private JSONObject available(JSONObject entries) throws JSONException {
+        JSONObject kept = new JSONObject();
+        for (Iterator<String> names = entries.keys(); names.hasNext();) {
+            String lang = names.next();
+            JSONObject entry = entries.optJSONObject(lang);
+            Voice voice = voiceOf(lang);
+            if (entry != null && voice != null && voice.version.equals(entry.optString("version"))) kept.put(lang, entry);
+        }
+        return kept;
     }
 
     /** Les « length » octets qui suivent les « offset » premiers, ou une erreur s'il en manque */
