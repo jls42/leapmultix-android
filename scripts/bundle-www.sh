@@ -102,10 +102,11 @@ python3 -I "$(dirname "$0")/app-texts.py" "$WWW" "$POLICY"
 rm -f "$POLICY"
 if grep -qi "plausible analytics" "$WWW/assets/translations/"*.json; then echo "Plausible encore décrit dans les textes de l'appli" >&2; exit 1; fi
 
-# Fêtes lointaines : leurs images ne sont pas embarquées (une soixantaine de Mo chacune). La
-# liste vient de FETES_ABSENTES (« halloween » sans elle ; vide : tout embarquer) ; une fête en
-# cours ou qui commence dans 183 jours au plus est embarquée quand même. Le script écrit dans
-# index.html quelles fêtes manquent, pour que le jeu ne demande aucune de leurs images.
+# Fêtes : l'appli n'embarque que les images de la fête en cours et de celles qui commencent
+# bientôt (dans FETES_PROCHES_JOURS jours au plus, 14 sans elle), environ 70 Mo chacune ;
+# FETES_ABSENTES= (vide) les embarque toutes. Le script écrit dans index.html quelles fêtes
+# manquent, pour que le jeu ne demande aucune de leurs images, et dit dans le journal avant
+# quelle date publier la version suivante.
 node "$(dirname "$0")/drop-seasons.mjs" "$WWW"
 
 # Voix enregistrée embarquée (sans réseau) : l'adresse des voix que deploy.sh écrit sur le site,
