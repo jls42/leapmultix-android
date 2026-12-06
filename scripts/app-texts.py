@@ -32,19 +32,24 @@ from pathlib import Path
 TEXTS = {
     "fr": {
         "faq_a3": "Oui : tout le jeu est dans l'appli. Les 6 modes, les 7 jeux d'arcade, les "
-        "bruitages, la voix enregistrée et les vidéos fonctionnent sans Internet. La "
-        "progression est sauvegardée sur l'appareil.",
+        "bruitages, la voix enregistrée de la langue de votre appareil et les vidéos "
+        "fonctionnent sans Internet. La voix d'une autre langue se télécharge une fois, si "
+        "vous l'acceptez, puis fonctionne elle aussi sans Internet. La progression est "
+        "sauvegardée sur l'appareil.",
         "faq_a6": "Oui. La progression de votre enfant reste sur votre appareil, sans compte ni "
         "adresse e-mail : l'appli ne la transmet ni à l'éditeur ni à un tiers. Elle ne mesure "
         "aucune audience et n'affiche aucune publicité. Le jeu ne se connecte à aucun serveur ; "
-        "l'appli demande seulement à Google Play, au lancement, s'il existe une version plus "
-        "récente.",
+        "l'appli ne s'adresse qu'à Google Play : au lancement, pour savoir s'il existe une "
+        "version plus récente, et pour télécharger la voix d'une autre langue quand vous "
+        "l'acceptez.",
         "faq_a5": "Absolument ! LeapMultix est fait pour tous les écrans : téléphone et tablette. "
         "L'interface s'adapte automatiquement à la taille de l'écran.",
-        "faq_a8": "Une voix de synthèse enregistrée, embarquée dans l'appli : Lucie en français "
-        "(créée avec ElevenLabs), Sulafat en anglais et en espagnol (créée avec Google Cloud "
-        "Text-to-Speech). Les phrases sont enregistrées à l'avance : pendant une partie, l'appli "
-        "n'envoie rien à ces services.",
+        "faq_a8": "Une voix de synthèse enregistrée, livrée avec l'appli dans la langue de "
+        "votre appareil : Lucie en français (créée avec ElevenLabs), Sulafat en anglais et en "
+        "espagnol (créée avec Google Cloud Text-to-Speech). Si vous mettez le jeu dans une "
+        "autre langue, l'appli propose de télécharger sa voix depuis Google Play. Les phrases "
+        "sont enregistrées à l'avance : pendant une partie, l'appli n'envoie rien à ces "
+        "services.",
         "about_features_voice": "Lecture à voix haute : voix enregistrées (Lucie en français, "
         "Sulafat en anglais et en espagnol)",
         "privacy_info_text": "Ta progression et tes préférences sont sauvegardées sur cet "
@@ -55,18 +60,22 @@ TEXTS = {
     },
     "en": {
         "faq_a3": "Yes: the whole game is inside the app. The 6 modes, the 7 arcade games, the "
-        "sound effects, the recorded voice and the videos work without the internet. Progress "
-        "is saved on the device.",
+        "sound effects, the recorded voice for your device's language and the videos work "
+        "without the internet. The voice for another language is downloaded once, if you "
+        "accept it, and then works without the internet too. Progress is saved on the "
+        "device.",
         "faq_a6": "Yes. Your child's progress stays on your device, with no account or email "
         "address: the app sends it neither to the publisher nor to any third party. It "
         "measures no audience and shows no ads. The game connects to no server; the app only "
-        "asks Google Play, at launch, whether a newer version exists.",
+        "talks to Google Play: at launch, to ask whether a newer version exists, and to "
+        "download the voice for another language when you accept it.",
         "faq_a5": "Absolutely! LeapMultix is made for all screens: phone and tablet. The "
         "interface adapts automatically to the screen size.",
-        "faq_a8": "A recorded synthetic voice, included in the app: Lucie in French (made with "
-        "ElevenLabs), Sulafat in English and Spanish (made with Google Cloud Text-to-Speech). "
-        "The sentences are recorded in advance: during a game, the app sends nothing to these "
-        "services.",
+        "faq_a8": "A recorded synthetic voice, delivered with the app in your device's "
+        "language: Lucie in French (made with ElevenLabs), Sulafat in English and Spanish "
+        "(made with Google Cloud Text-to-Speech). If you switch the game to another language, "
+        "the app offers to download its voice from Google Play. The sentences are recorded in "
+        "advance: during a game, the app sends nothing to these services.",
         "about_features_voice": "Read-aloud with recorded voices (Lucie in French, Sulafat in "
         "English and Spanish)",
         "privacy_info_text": "Your progress and preferences are saved on this device.",
@@ -75,18 +84,22 @@ TEXTS = {
     },
     "es": {
         "faq_a3": "Sí: todo el juego está en la aplicación. Los 6 modos, los 7 juegos de arcade, "
-        "los efectos de sonido, la voz grabada y los vídeos funcionan sin internet. El progreso "
-        "se guarda en el dispositivo.",
+        "los efectos de sonido, la voz grabada del idioma de tu dispositivo y los vídeos "
+        "funcionan sin internet. La voz de otro idioma se descarga una sola vez, si lo "
+        "aceptas, y después también funciona sin internet. El progreso se guarda en el "
+        "dispositivo.",
         "faq_a6": "Sí. Los progresos se quedan en tu dispositivo, sin cuenta ni correo "
         "electrónico: la aplicación no los envía ni al editor ni a terceros. No mide ninguna "
         "audiencia ni muestra publicidad. El juego no se conecta a ningún servidor; la "
-        "aplicación solo pregunta a Google Play, al abrirse, si existe una versión más reciente.",
+        "aplicación solo se dirige a Google Play: al abrirse, para saber si existe una versión "
+        "más reciente, y para descargar la voz de otro idioma cuando lo aceptas.",
         "faq_a5": "¡Absolutamente! LeapMultix está hecho para todas las pantallas: teléfono y "
         "tableta. La interfaz se adapta automáticamente al tamaño de la pantalla.",
-        "faq_a8": "Una voz sintética grabada, incluida en la aplicación: Lucie en francés "
-        "(creada con ElevenLabs) y Sulafat en inglés y en español (creada con Google Cloud "
-        "Text-to-Speech). Las frases se graban de antemano: durante una partida, la aplicación "
-        "no envía nada a estos servicios.",
+        "faq_a8": "Una voz sintética grabada, entregada con la aplicación en el idioma de tu "
+        "dispositivo: Lucie en francés (creada con ElevenLabs) y Sulafat en inglés y en español "
+        "(creada con Google Cloud Text-to-Speech). Si pones el juego en otro idioma, la "
+        "aplicación propone descargar su voz desde Google Play. Las frases se graban de "
+        "antemano: durante una partida, la aplicación no envía nada a estos servicios.",
         "about_features_voice": "Lectura en voz alta con voces grabadas (Lucie en francés, "
         "Sulafat en inglés y en español)",
         "privacy_info_text": "Tu progreso y preferencias se guardan en este dispositivo.",
