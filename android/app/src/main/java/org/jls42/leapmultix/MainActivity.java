@@ -1,10 +1,15 @@
 package org.jls42.leapmultix;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -12,7 +17,9 @@ import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
+import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.WebViewListener;
+import com.google.android.play.core.splitcompat.SplitCompat;
 
 /**
  * Au lancement, après l'écran du système (le panda), l'image de bienvenue en portrait couvre
@@ -28,6 +35,10 @@ import com.getcapacitor.WebViewListener;
  * (événement « backbutton » envoyé à la page, que le jeu annule quand il a reculé). Sur le
  * premier écran, pendant l'image de bienvenue ou sans réponse du jeu, l'appli se ferme comme
  * avant.
+ *
+ * Voix enregistrée : rangée par langue dans les ressources de l'appli, elle est servie au jeu
+ * à l'adresse où il la demande (VoiceClips). La page et son service worker n'envoient pas
+ * leurs requêtes par le même chemin : les deux sont branchés (serveVoice).
  *
  * Mise à jour : une fois l'image de bienvenue partie, Google Play propose la version plus récente
  * s'il y en a une (UpdatePrompt).
@@ -49,15 +60,25 @@ public class MainActivity extends BridgeActivity {
     private long shownAt;
     private FullscreenChromeClient chromeClient;
     private UpdatePrompt updatePrompt;
+    private VoiceClips voiceClips;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        // Les ressources d'une langue téléchargée après l'installation (la voix : VoiceLanguages)
+        SplitCompat.installActivity(this);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // Avant super.onCreate : le pont de Capacitor annonce ses plugins à la page en démarrant
         registerPlugin(FilesPlugin.class);
         registerPlugin(SpeechPlugin.class);
+        registerPlugin(VoicePlugin.class);
         super.onCreate(savedInstanceState);
         updatePrompt = new UpdatePrompt(this);
         if (getBridge() != null) {
+            serveVoice(getBridge());
             chromeClient = new FullscreenChromeClient(getBridge());
             getBridge().getWebView().setWebChromeClient(chromeClient);
             getOnBackPressedDispatcher()
@@ -78,6 +99,45 @@ public class MainActivity extends BridgeActivity {
         if (savedInstanceState == null && getBridge() != null) {
             showWelcome();
         }
+    }
+
+    /**
+     * La voix enregistrée de cette appli : la même pour l'activité, qui sert les clips, et pour
+     * le plugin (VoicePlugin), qui répond au jeu et se charge avant la fin d'onCreate.
+     * @param host hôte du jeu dans l'appli (« localhost »)
+     */
+    synchronized VoiceClips voice(String host) {
+        if (voiceClips == null) voiceClips = new VoiceClips(getApplicationContext(), host);
+        return voiceClips;
+    }
+
+    /**
+     * Répond aux demandes de clips de la voix, avant le serveur de Capacitor qui sert le reste
+     * du jeu : celles de la page (client de la WebView) et celles de son service worker, qui
+     * intercepte /voice/ et passe par un client à part.
+     */
+    private void serveVoice(Bridge bridge) {
+        final VoiceClips voice = voice(bridge.getHost());
+        bridge.setWebViewClient(
+            new BridgeWebViewClient(bridge) {
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                    WebResourceResponse clip = voice.respond(request.getUrl());
+                    return clip != null ? clip : super.shouldInterceptRequest(view, request);
+                }
+            }
+        );
+        if (!bridge.getConfig().isResolveServiceWorkerRequests()) return;
+        ServiceWorkerController.getInstance()
+            .setServiceWorkerClient(
+                new ServiceWorkerClient() {
+                    @Override
+                    public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
+                        WebResourceResponse clip = voice.respond(request.getUrl());
+                        return clip != null ? clip : bridge.getLocalServer().shouldInterceptRequest(request);
+                    }
+                }
+            );
     }
 
     /** Le comportement habituel du bouton retour : l'appli se ferme */

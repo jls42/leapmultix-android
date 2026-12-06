@@ -19,9 +19,10 @@ def uploadStore = project.findProperty('leapmultixUploadStoreFile')
 
 android {
     namespace = "org.jls42.leapmultix"
-    // Images et voix dans des packs livrés avec l'installation : le module de base reste
-    // sous la limite du Play Store (500 Mo)
-    assetPacks = [":images_pack", ":voix_pack"]
+    // Images dans un pack livré avec l'installation. La voix est dans le module de base, une
+    // ressource par langue (res/raw-<langue>/, scripts/pack-voice.py) : Google Play ne livre
+    // à un téléphone que celle de ses langues, et le module reste sous sa limite (500 Mo)
+    assetPacks = [":images_pack"]
     // Android Lint : toute remarque fait échouer la construction, sauf les exceptions justifiées
     // de app/lint.xml
     lint {
@@ -90,6 +91,9 @@ dependencies {
     // Invite de mise à jour au lancement (UpdatePrompt) : la bibliothèque de Google Play qui
     // demande au Play Store du téléphone si une version plus récente existe
     implementation "com.google.android.play:app-update:$playAppUpdateVersion"
+    // Voix d'une langue que le téléphone n'a pas reçue à l'installation (VoiceLanguages) : la
+    // bibliothèque de Google Play qui télécharge les ressources d'une langue à la demande
+    implementation "com.google.android.play:feature-delivery:$playFeatureDeliveryVersion"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

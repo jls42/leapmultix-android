@@ -1,5 +1,5 @@
 #!/bin/bash
-# Appli Android avec ses deux packs (images, voix) livrés à l'installation : site de la branche
+# Appli Android avec son pack d'images livré à l'installation et sa voix par langue : site de la branche
 # donnée, AAB de débogage, APK du téléphone branché tirés de l'AAB par bundletool (comme le
 # Play Store), tailles de téléchargement, puis installation par-dessus l'appli en place.
 set -euo pipefail
