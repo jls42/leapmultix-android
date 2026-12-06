@@ -1,0 +1,1 @@
+Aplicativo bem mais leve: cerca de 240 MB em vez de 600. Ele só instala a voz do idioma do seu aparelho; outro idioma é baixado se você escolher. Continuam os sete minijogos, sem anúncios, sem conta, e dá para jogar sem internet.
