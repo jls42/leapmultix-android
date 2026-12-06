@@ -60,6 +60,7 @@ public class MainActivity extends BridgeActivity {
     private long shownAt;
     private FullscreenChromeClient chromeClient;
     private UpdatePrompt updatePrompt;
+    private VoiceClips voiceClips;
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -73,6 +74,7 @@ public class MainActivity extends BridgeActivity {
         // Avant super.onCreate : le pont de Capacitor annonce ses plugins à la page en démarrant
         registerPlugin(FilesPlugin.class);
         registerPlugin(SpeechPlugin.class);
+        registerPlugin(VoicePlugin.class);
         super.onCreate(savedInstanceState);
         updatePrompt = new UpdatePrompt(this);
         if (getBridge() != null) {
@@ -100,13 +102,22 @@ public class MainActivity extends BridgeActivity {
     }
 
     /**
+     * La voix enregistrée de cette appli : la même pour l'activité, qui sert les clips, et pour
+     * le plugin (VoicePlugin), qui répond au jeu et se charge avant la fin d'onCreate.
+     * @param host hôte du jeu dans l'appli (« localhost »)
+     */
+    synchronized VoiceClips voice(String host) {
+        if (voiceClips == null) voiceClips = new VoiceClips(getApplicationContext(), host);
+        return voiceClips;
+    }
+
+    /**
      * Répond aux demandes de clips de la voix, avant le serveur de Capacitor qui sert le reste
      * du jeu : celles de la page (client de la WebView) et celles de son service worker, qui
      * intercepte /voice/ et passe par un client à part.
      */
     private void serveVoice(Bridge bridge) {
-        final VoiceClips voice = new VoiceClips(getApplicationContext(), bridge.getHost());
-        voice.languages().attach(this);
+        final VoiceClips voice = voice(bridge.getHost());
         bridge.setWebViewClient(
             new BridgeWebViewClient(bridge) {
                 @Override
