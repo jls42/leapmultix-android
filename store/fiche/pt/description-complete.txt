@@ -1,0 +1,31 @@
+O LeapMultix ajuda crianças de 6 a 12 anos a dominar as quatro operações: multiplicação, adição, subtração e divisão. A operação é escolhida na tela inicial, e depois cada um aprende do seu jeito.
+
+SEIS MODOS DE JOGO
+• Descoberta: cada tabuada aparece em pontos, em saltos ou em contagem, com a sua dica.
+• Quiz: perguntas de múltipla escolha, e a explicação da conta depois de cada erro.
+• Desafio: uma corrida contra o relógio.
+• Aventura: dez níveis para abrir um depois do outro, em troca de estrelas.
+• Cronômetro: dez respostas certas o mais rápido possível; as contas erradas vão para uma lista de revisão.
+• Arcade: sete minijogos.
+
+SETE MINIJOGOS DE ARCADE
+MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal e MultiTurbo. A pergunta é a mesma, mostrada no alto da tela; o gesto muda a cada jogo: mirar, percorrer um labirinto, encontrar um par, guiar uma cobrinha, bater no lugar certo, chutar a gol, dirigir na faixa certa.
+
+PARA AS CRIANÇAS
+• Cinco personagens para escolher: a raposa, o panda, o unicórnio, o dragão e o astronauta, alguns deles desbloqueados com as moedas ganhas no jogo.
+• Uma voz gravada acompanha o jogo, em português, francês, inglês e espanhol.
+• Temas de cores claros e escuros, e um clima de festa no Halloween, no Natal e no Ano-Novo.
+• As contas mais difíceis aparecem mais vezes.
+
+PARA PAIS E PROFESSORES
+• Um perfil por criança no mesmo aparelho.
+• Um painel: partidas jogadas, recordes, tabuadas para revisar.
+• Tamanho do texto e alto contraste ajustáveis.
+• Dá para jogar com a tela na vertical ou na horizontal.
+
+SEM ANÚNCIOS, SEM CONTA, SEM CONEXÃO
+• Nenhum anúncio, nenhuma compra, nenhuma conta.
+• O aplicativo não coleta nenhum dado: os perfis e as pontuações ficam no aparelho.
+• O jogo inteiro está no aplicativo: funciona sem internet.
+
+O LeapMultix é um software livre (licença AGPL-3.0). Código-fonte: github.com/jls42/leapmultix-android. O mesmo jogo também pode ser jogado na web: leapmultix.jls42.org
