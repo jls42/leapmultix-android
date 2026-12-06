@@ -1,5 +1,6 @@
 package org.jls42.leapmultix;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -18,6 +19,7 @@ import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
 import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.WebViewListener;
+import com.google.android.play.core.splitcompat.SplitCompat;
 
 /**
  * Au lancement, après l'écran du système (le panda), l'image de bienvenue en portrait couvre
@@ -60,6 +62,13 @@ public class MainActivity extends BridgeActivity {
     private UpdatePrompt updatePrompt;
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        // Les ressources d'une langue téléchargée après l'installation (la voix : VoiceLanguages)
+        SplitCompat.installActivity(this);
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         // Avant super.onCreate : le pont de Capacitor annonce ses plugins à la page en démarrant
         registerPlugin(FilesPlugin.class);
@@ -97,6 +106,7 @@ public class MainActivity extends BridgeActivity {
      */
     private void serveVoice(Bridge bridge) {
         final VoiceClips voice = new VoiceClips(getApplicationContext(), bridge.getHost());
+        voice.languages().attach(this);
         bridge.setWebViewClient(
             new BridgeWebViewClient(bridge) {
                 @Override
