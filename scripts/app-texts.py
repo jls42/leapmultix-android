@@ -2,8 +2,9 @@
 """Textes du site qui seraient faux dans l'appli Android, remplacés dans www/.
 
 Le site mesure son audience (Plausible), s'installe après une première visite en ligne et est
-hébergé chez AWS ; l'appli embarque tout, et le jeu ne se connecte à aucun serveur (l'appli
-demande seulement à Google Play, au lancement, s'il existe une version plus récente). Dans www/ :
+hébergé chez AWS ; l'appli embarque tout, et le jeu ne se connecte à aucun serveur (l'appli ne
+s'adresse qu'à Google Play : au lancement, pour savoir s'il existe une version plus récente, et
+pour télécharger la voix d'une autre langue quand le joueur l'accepte). Dans www/ :
 - l'écran « Politique de confidentialité » montre la politique de l'appli, celle de la fiche
   Google Play (confidentialite-android.html du site, en français et en anglais) ;
 - l'écran « Mentions légales » dit d'abord qu'il décrit le site, pas l'appli ;
@@ -173,11 +174,12 @@ LEGAL_NOTE = """<div class="legal-section">
                 <p>
                   Ces mentions légales sont celles du site «&nbsp;leapmultix.jls42.org&nbsp;».
                   L'appli Android LeapMultix embarque tout le jeu&nbsp;: elle ne mesure aucune
-                  audience et le jeu ne se connecte à aucun serveur. Au lancement, l'appli
-                  demande seulement à Google Play s'il existe une version plus récente. Ce qui
-                  est dit plus bas de l'hébergement et de la mesure d'audience ne concerne que le
-                  site. La politique de confidentialité de l'appli est affichée dans l'écran
-                  «&nbsp;Politique de confidentialité&nbsp;».
+                  audience et le jeu ne se connecte à aucun serveur. L'appli ne s'adresse qu'à
+                  Google Play&nbsp;: au lancement, pour savoir s'il existe une version plus
+                  récente, et pour télécharger la voix d'une autre langue quand vous l'acceptez.
+                  Ce qui est dit plus bas de l'hébergement et de la mesure d'audience ne concerne
+                  que le site. La politique de confidentialité de l'appli est affichée dans
+                  l'écran «&nbsp;Politique de confidentialité&nbsp;».
                 </p>
               </div>
               """
