@@ -128,7 +128,7 @@ VOICE_META_EMPTY='<meta name="leapmultix-voice-base" content="" />'
 VOICE_META='<meta name="leapmultix-voice-base" content="/voice/" />'
 grep -qF "$VOICE_META_EMPTY" "$WWW/index.html" || { echo "balise des voix introuvable" >&2; exit 1; }
 sed -i "s#$VOICE_META_EMPTY#$VOICE_META#" "$WWW/index.html"
-for lang in fr en es; do
+for lang in fr en es pt; do
   (cd "$REPO" && npm run -s voice:publish -- local --site "$WWW" --out "$VOICES" --lang "$lang" --audience all --default-on)
 done
 # Dans l'appli, la voix est en Opus, bien plus léger que le MP3 du site : les clips déjà
