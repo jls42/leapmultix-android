@@ -1,0 +1,22 @@
+{
+  "texts": {
+    "faq_a3": "Sì: tutto il gioco è nell’app. Le 6 modalità, i 7 giochi arcade, gli effetti sonori e i video funzionano senza Internet. In questa lingua, il gioco legge con la voce del vostro dispositivo. I progressi vengono salvati sul dispositivo.",
+    "faq_a5": "Certo! LeapMultix è fatto per tutti gli schermi: smartphone e tablet. L’interfaccia si adatta automaticamente alle dimensioni dello schermo.",
+    "faq_a6": "Sì. I progressi dei vostri figli restano sul vostro dispositivo, senza account né indirizzo e-mail: l’app non li trasmette né allo sviluppatore né a terzi. Non raccoglie statistiche di visita e non mostra pubblicità. Il gioco non si collega a nessun server; l’app comunica solo con Google Play: all’avvio, per sapere se esiste una versione più recente, e per scaricare la voce di un’altra lingua quando lo accettate.",
+    "faq_a8": "In questa lingua, il gioco legge con la voce sintetica del vostro dispositivo. Esistono voci registrate per altre lingue: Lucie in francese (creata con ElevenLabs), Sulafat in inglese, in spagnolo e in portoghese (creata con Google Cloud Text-to-Speech). Se impostate il gioco in una di queste lingue, l’app propone di scaricarne la voce da Google Play. Le frasi sono registrate in anticipo: durante una partita, l’app non invia nulla a questi servizi.",
+    "about_features_voice": "Lettura ad alta voce: voce del dispositivo in questa lingua; voci registrate in francese (Lucie), in inglese, in spagnolo e in portoghese (Sulafat)",
+    "privacy_info_text": "I tuoi progressi e le tue preferenze vengono salvati su questo dispositivo.",
+    "players_backup_hint": "I giocatori sono conservati in questa app, su questo dispositivo. Salvali anche in un file: potrai recuperarli se l’app viene disinstallata, oppure su un altro dispositivo."
+  },
+  "messages": {
+    "save_failed": "Il dispositivo non permette di salvare: non è stato salvato nulla (spazio esaurito).",
+    "trash_failed": "Non è stato possibile eliminare «{name}»: il dispositivo non ha più spazio.",
+    "import_storage_full": "Il dispositivo non ha più spazio: nessun giocatore è stato aggiunto.",
+    "video_not_supported": "Il tuo dispositivo non riesce a riprodurre questo video."
+  },
+  "voice_off": [
+    "Se togli la spunta, il gioco legge con la voce del dispositivo.",
+    "Se togli la spunta, il gioco non legge più ad alta voce."
+  ],
+  "browser_words": ["browser"]
+}

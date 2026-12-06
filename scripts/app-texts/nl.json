@@ -1,0 +1,22 @@
+{
+  "texts": {
+    "faq_a3": "Ja: het hele spel zit in de app. De 6 modi, de 7 arcadespellen, de geluidseffecten en de video’s werken zonder internet. In deze taal leest het spel voor met de stem van je apparaat. De voortgang wordt op het apparaat bewaard.",
+    "faq_a5": "Zeker! LeapMultix is gemaakt voor alle schermen: telefoon en tablet. De interface past zich automatisch aan de grootte van het scherm aan.",
+    "faq_a6": "Ja. De voortgang van je kind blijft op je apparaat, zonder account of e-mailadres: de app stuurt die niet door naar de uitgever en ook niet naar derden. De app doet geen bezoekersmeting en toont geen advertenties. Het spel maakt met geen enkele server verbinding; de app heeft alleen contact met Google Play: bij het opstarten, om te zien of er een nieuwere versie is, en om de stem van een andere taal te downloaden als je daarmee akkoord gaat.",
+    "faq_a8": "In deze taal leest het spel voor met de computerstem van je apparaat. Voor andere talen bestaan er opgenomen stemmen: Lucie in het Frans (gemaakt met ElevenLabs), Sulafat in het Engels, Spaans en Portugees (gemaakt met Google Cloud Text-to-Speech). Zet je het spel in een van die talen, dan stelt de app voor om de stem te downloaden via Google Play. De zinnen zijn vooraf opgenomen: tijdens een spel stuurt de app niets naar deze diensten.",
+    "about_features_voice": "Voorlezen: stem van het apparaat in deze taal; opgenomen stemmen in het Frans (Lucie), het Engels, het Spaans en het Portugees (Sulafat)",
+    "privacy_info_text": "Je voortgang en je voorkeuren worden op dit apparaat bewaard.",
+    "players_backup_hint": "De spelers worden in deze app bewaard, op dit apparaat. Sla ze ook op in een bestand: dan kun je ze terughalen als de app wordt verwijderd, of op een ander apparaat."
+  },
+  "messages": {
+    "save_failed": "Het apparaat weigert op te slaan: er is niets bewaard (te weinig ruimte).",
+    "trash_failed": "“{name}” kon niet worden verwijderd: het apparaat heeft te weinig ruimte.",
+    "import_storage_full": "Het apparaat heeft te weinig ruimte: er is geen speler toegevoegd.",
+    "video_not_supported": "Je apparaat kan deze video niet afspelen."
+  },
+  "voice_off": [
+    "Staat het vinkje uit, dan leest het spel voor met de stem van het apparaat.",
+    "Staat het vinkje uit, dan leest het spel niet meer voor."
+  ],
+  "browser_words": ["browser"]
+}

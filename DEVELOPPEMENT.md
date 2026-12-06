@@ -160,10 +160,14 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
 - **Textes propres à l'appli** (`scripts/app-texts.py`, appelé par `bundle-www.sh`) : l'écran
   « Politique de confidentialité » montre la politique de l'appli (`confidentialite-android.html`
   du site, la même que sur la fiche Google Play), les mentions légales disent qu'elles décrivent
-  le site, et les textes qui parlent du site décrivent l'appli, en fr, en et es (questions
-  fréquentes : hors ligne, écrans, données, voix ; voix d'« À propos » ; note de confidentialité
-  de l'accueil). Les données pour moteurs de recherche (JSON-LD) partent. Le script échoue si un
-  texte attendu ne se trouve plus dans le site, ou si une phrase du site reste dans la page.
+  le site, et les textes qui parlent du site décrivent l'appli, dans chaque langue du jeu
+  (questions fréquentes : hors ligne, écrans, données, voix ; voix d'« À propos » ; note de
+  confidentialité de l'accueil). Les quatre langues à voix enregistrée (fr, en, es, pt) sont
+  écrites dans le script ; chaque autre langue a son fichier `scripts/app-texts/<langue>.json`,
+  dont les textes disent que le jeu y lit avec la voix du téléphone. Les données pour moteurs
+  de recherche (JSON-LD) partent. Le script échoue si un texte attendu ne se trouve plus dans
+  le site, si une phrase du site reste dans la page, ou si une langue du site n'a pas ses
+  textes de l'appli.
 - **« Sauvegarde des joueurs »** : la WebView ne télécharge rien, alors le site confie le
   fichier à l'appli (plugin `LeapMultixFiles`, `FilesPlugin.java`), qui ouvre la fenêtre
   « Enregistrer sous » d'Android et écrit dans le fichier choisi, sans autorisation à demander.

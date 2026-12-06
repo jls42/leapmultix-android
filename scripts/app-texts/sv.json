@@ -1,0 +1,22 @@
+{
+  "texts": {
+    "faq_a3": "Ja: hela spelet finns i appen. De 6 lägena, de 7 arkadspelen, ljudeffekterna och videorna fungerar utan internet. På det här språket läser spelet med din enhets röst. Framstegen sparas på enheten.",
+    "faq_a5": "Absolut! LeapMultix är gjort för alla skärmar: mobil och surfplatta. Gränssnittet anpassar sig automatiskt efter skärmens storlek.",
+    "faq_a6": "Ja. Ditt barns framsteg stannar på din enhet, utan konto eller e-postadress: appen skickar dem varken till utgivaren eller till någon annan. Den mäter ingen besöksstatistik och visar ingen reklam. Spelet ansluter inte till någon server; appen kontaktar bara Google Play: vid start, för att se om det finns en nyare version, och för att ladda ner rösten för ett annat språk när du godkänner det.",
+    "faq_a8": "På det här språket läser spelet med din enhets syntetiska röst. Det finns inspelade röster för andra språk: Lucie på franska (skapad med ElevenLabs), Sulafat på engelska, spanska och portugisiska (skapad med Google Cloud Text-to-Speech). Om du ställer in spelet på något av de språken erbjuder appen att ladda ner dess röst från Google Play. Meningarna är inspelade i förväg: under en omgång skickar appen ingenting till de här tjänsterna.",
+    "about_features_voice": "Uppläsning: enhetens röst på det här språket; inspelade röster på franska (Lucie), engelska, spanska och portugisiska (Sulafat)",
+    "privacy_info_text": "Dina framsteg och inställningar sparas på den här enheten.",
+    "players_backup_hint": "Spelarna sparas i den här appen, på den här enheten. Spara dem också i en fil: då kan du hämta tillbaka dem om appen avinstalleras, eller på en annan enhet."
+  },
+  "messages": {
+    "save_failed": "Enheten vägrar spara: ingenting har sparats (för lite utrymme).",
+    "trash_failed": "”{name}” kunde inte tas bort: enheten har för lite utrymme.",
+    "import_storage_full": "Enheten har för lite utrymme: ingen spelare lades till.",
+    "video_not_supported": "Din enhet kan inte spela upp den här videon."
+  },
+  "voice_off": [
+    "Om rutan inte är ikryssad läser spelet med enhetens röst.",
+    "Om rutan inte är ikryssad läser spelet inte längre högt."
+  ],
+  "browser_words": ["webbläsaren", "webbläsare"]
+}

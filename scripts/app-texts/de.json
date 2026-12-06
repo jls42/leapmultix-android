@@ -1,0 +1,22 @@
+{
+  "texts": {
+    "faq_a3": "Ja: Das ganze Spiel steckt in der App. Die 6 Modi, die 7 Arcade-Spiele, die Geräusche und die Videos funktionieren ohne Internet. In dieser Sprache liest das Spiel mit der Stimme Ihres Geräts vor. Der Fortschritt wird auf dem Gerät gespeichert.",
+    "faq_a5": "Auf jeden Fall! LeapMultix ist für alle Bildschirme gemacht: Smartphone und Tablet. Die Oberfläche passt sich automatisch an die Bildschirmgröße an.",
+    "faq_a6": "Ja. Der Fortschritt Ihres Kindes bleibt auf Ihrem Gerät, ohne Konto und ohne E-Mail-Adresse: Die App übermittelt ihn weder an den Anbieter noch an Dritte. Sie misst keine Reichweite und zeigt keine Werbung. Das Spiel verbindet sich mit keinem Server; die App wendet sich nur an Google Play: beim Start, um zu erfahren, ob es eine neuere Version gibt, und um die Stimme einer anderen Sprache herunterzuladen, wenn Sie zustimmen.",
+    "faq_a8": "In dieser Sprache liest das Spiel mit der synthetischen Stimme Ihres Geräts vor. Für andere Sprachen gibt es aufgenommene Stimmen: Lucie auf Französisch (erstellt mit ElevenLabs), Sulafat auf Englisch, Spanisch und Portugiesisch (erstellt mit Google Cloud Text-to-Speech). Wenn Sie das Spiel auf eine dieser Sprachen umstellen, bietet die App an, deren Stimme von Google Play herunterzuladen. Die Sätze werden vorab aufgenommen: Während einer Runde sendet die App nichts an diese Dienste.",
+    "about_features_voice": "Vorlesen: Stimme des Geräts in dieser Sprache; aufgenommene Stimmen auf Französisch (Lucie), Englisch, Spanisch und Portugiesisch (Sulafat)",
+    "privacy_info_text": "Dein Fortschritt und deine Einstellungen werden auf diesem Gerät gespeichert.",
+    "players_backup_hint": "Die Spieler sind in dieser App gespeichert, auf diesem Gerät. Am besten zusätzlich in einer Datei sichern: So lassen sie sich zurückholen, wenn die App deinstalliert wird, oder auf ein anderes Gerät mitnehmen."
+  },
+  "messages": {
+    "save_failed": "Das Gerät erlaubt das Speichern nicht: Nichts wurde gespeichert (zu wenig Speicherplatz).",
+    "trash_failed": "„{name}“ konnte nicht gelöscht werden: Das Gerät hat zu wenig Speicherplatz.",
+    "import_storage_full": "Das Gerät hat zu wenig Speicherplatz: Es wurde kein Spieler hinzugefügt.",
+    "video_not_supported": "Dein Gerät kann dieses Video nicht abspielen."
+  },
+  "voice_off": [
+    "Ohne Häkchen liest das Spiel mit der Stimme des Geräts vor.",
+    "Ohne Häkchen liest das Spiel nicht mehr vor."
+  ],
+  "browser_words": ["browser", "browsertyp"]
+}

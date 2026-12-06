@@ -48,7 +48,8 @@ TEXTS = {
         "faq_a8": "Une voix de synthèse enregistrée, livrée avec l'appli dans la langue de "
         "votre appareil : Lucie en français (créée avec ElevenLabs), Sulafat en anglais, en "
         "espagnol et en portugais (créée avec Google Cloud Text-to-Speech). Si vous mettez le "
-        "jeu dans une autre langue, l'appli propose de télécharger sa voix depuis Google Play. "
+        "jeu dans une autre de ces langues, l'appli propose de télécharger sa voix depuis "
+        "Google Play ; dans les autres langues du jeu, il lit avec la voix de l'appareil. "
         "Les phrases sont enregistrées à l'avance : pendant une partie, l'appli n'envoie rien "
         "à ces services.",
         "about_features_voice": "Lecture à voix haute : voix enregistrées (Lucie en français, "
@@ -75,7 +76,8 @@ TEXTS = {
         "faq_a8": "A recorded synthetic voice, delivered with the app in your device's "
         "language: Lucie in French (made with ElevenLabs), Sulafat in English, Spanish and "
         "Portuguese (made with Google Cloud Text-to-Speech). If you switch the game to another "
-        "language, the app offers to download its voice from Google Play. The sentences are "
+        "of these languages, the app offers to download its voice from Google Play; in the "
+        "game's other languages, it reads with the device's voice. The sentences are "
         "recorded in advance: during a game, the app sends nothing to these services.",
         "about_features_voice": "Read-aloud with recorded voices (Lucie in French, Sulafat in "
         "English, Spanish and Portuguese)",
@@ -99,7 +101,8 @@ TEXTS = {
         "faq_a8": "Una voz sintética grabada, entregada con la aplicación en el idioma de tu "
         "dispositivo: Lucie en francés (creada con ElevenLabs) y Sulafat en inglés, en español "
         "y en portugués (creada con Google Cloud Text-to-Speech). Si pones el juego en otro "
-        "idioma, la aplicación propone descargar su voz desde Google Play. Las frases se graban "
+        "de estos idiomas, la aplicación propone descargar su voz desde Google Play; en los "
+        "demás idiomas del juego, lee con la voz del dispositivo. Las frases se graban "
         "de antemano: durante una partida, la aplicación no envía nada a estos servicios.",
         "about_features_voice": "Lectura en voz alta con voces grabadas (Lucie en francés, "
         "Sulafat en inglés, en español y en portugués)",
@@ -123,7 +126,8 @@ TEXTS = {
         "faq_a8": "Uma voz sintética gravada, que vem com o aplicativo no idioma do seu "
         "aparelho: Lucie em francês (criada com ElevenLabs), Sulafat em inglês, em espanhol e "
         "em português (criada com Google Cloud Text-to-Speech). Se você colocar o jogo em outro "
-        "idioma, o aplicativo oferece baixar a voz dele pelo Google Play. As frases são "
+        "desses idiomas, o aplicativo oferece baixar a voz dele pelo Google Play; nos outros "
+        "idiomas do jogo, ele lê com a voz do aparelho. As frases são "
         "gravadas com antecedência: durante uma partida, o aplicativo não envia nada a esses "
         "serviços.",
         "about_features_voice": "Leitura em voz alta: vozes gravadas (Lucie em francês, Sulafat "
@@ -205,8 +209,13 @@ DEVICE_VOICE = re.compile(
 )
 # Seul texte qui peut encore nommer le navigateur : celui du bouton de refus de la mesure
 # d'audience, que la politique de l'appli n'affiche pas
-BROWSER_WORD = re.compile(r"navigateur|browser|navegador", re.I)
+BROWSER_WORDS = ["navigateur", "browser", "navegador"]
 BROWSER_ALLOWED = {"audience_status_unavailable"}
+# Langues où le jeu n'a pas de voix enregistrée : il y lit avec la voix du téléphone, et leurs
+# textes le disent. Un fichier par langue (scripts/app-texts/<langue>.json) : « texts » et
+# « messages » comme ci-dessus, « voice_off » (les deux fins de VOICE_OFF), « browser_words »
+# (les formes du mot « navigateur » dans les traductions de cette langue).
+OTHER_LANGUAGES = Path(__file__).resolve().parent / "app-texts"
 
 LEGAL_NOTE = """<div class="legal-section">
                 <h2 class="section-title">Appli Android</h2>
@@ -222,6 +231,30 @@ LEGAL_NOTE = """<div class="legal-section">
                 </p>
               </div>
               """
+
+
+def load_other_languages():
+    """Ajoute aux textes ci-dessus ceux des langues sans voix enregistrée."""
+    for path in sorted(OTHER_LANGUAGES.glob("*.json")):
+        lang = path.stem
+        if lang in TEXTS:
+            sys.exit(f"app-texts : {path.name} redit une langue déjà écrite dans le script")
+        data = json.loads(read(path))
+        if set(data["texts"]) != set(TEXTS["fr"]) or set(data["messages"]) != set(MESSAGES["fr"]):
+            sys.exit(f"app-texts : {path.name} n'a pas les mêmes clés que le français")
+        if len(data["voice_off"]) != 2 or not data["browser_words"]:
+            sys.exit(f"app-texts : {path.name} : voice_off ou browser_words incomplet")
+        TEXTS[lang] = data["texts"]
+        MESSAGES[lang] = data["messages"]
+        # Leur réponse sur la voix parle déjà de la voix de l'appareil : rien à y ajouter
+        PHONE_VOICE[lang] = {}
+        VOICE_OFF[lang] = tuple(data["voice_off"])
+        BROWSER_WORDS.extend(data["browser_words"])
+
+
+def browser_word():
+    """Le mot « navigateur », dans toutes les langues de l'appli."""
+    return re.compile("|".join(re.escape(word) for word in dict.fromkeys(BROWSER_WORDS)), re.I)
 
 
 def read(path):
@@ -364,7 +397,7 @@ def keys_matching(texts, word, allowed=()):
 
 
 def check_wording(texts, lang, phone_voice):
-    left = keys_matching(texts, BROWSER_WORD, BROWSER_ALLOWED)
+    left = keys_matching(texts, browser_word(), BROWSER_ALLOWED)
     if left:
         sys.exit(f"app-texts : {lang}.json parle encore du navigateur ({', '.join(left)})")
     left = keys_matching(texts, DEVICE_VOICE)
@@ -374,8 +407,13 @@ def check_wording(texts, lang, phone_voice):
 
 
 def translated_texts(www, phone_voice):
+    translations = www / "assets" / "translations"
+    missing = sorted({path.stem for path in translations.glob("*.json")} - set(TEXTS))
+    if missing:
+        sys.exit(f"app-texts : aucun texte de l'appli pour {', '.join(missing)} "
+                 "(scripts/app-texts/<langue>.json)")
     for lang in TEXTS:
-        path = www / "assets" / "translations" / f"{lang}.json"
+        path = translations / f"{lang}.json"
         texts = json.loads(read(path))
         replace_texts(texts, lang, phone_voice)
         voice_off_hints(texts, lang, phone_voice)
@@ -401,6 +439,7 @@ def texts_in_page(page, phone_voice):
 
 def main():
     www, policy_path = Path(sys.argv[1]), Path(sys.argv[2])
+    load_other_languages()
     policy = read(policy_path)
     index = www / "index.html"
     page = read(index)
