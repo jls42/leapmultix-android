@@ -118,14 +118,14 @@ final class VoiceLanguages {
     private void onState(SplitInstallSessionState state) {
         switch (state.status()) {
             case SplitInstallSessionStatus.DOWNLOADING:
-                for (String lang : state.languages()) progress(lang, percent(state.bytesDownloaded(), state.totalBytesToDownload()));
+                progressAll(state);
                 break;
             case SplitInstallSessionStatus.INSTALLED:
-                for (String lang : state.languages()) installed(lang);
+                installedAll(state);
                 break;
             case SplitInstallSessionStatus.FAILED:
             case SplitInstallSessionStatus.CANCELED:
-                for (String lang : state.languages()) failed(lang, state.errorCode());
+                failedAll(state);
                 break;
             case SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION:
                 confirm(state);
@@ -134,6 +134,19 @@ final class VoiceLanguages {
                 // En attente ou en cours d'installation : rien à dire de plus
                 break;
         }
+    }
+
+    private void progressAll(SplitInstallSessionState state) {
+        int done = percent(state.bytesDownloaded(), state.totalBytesToDownload());
+        for (String lang : state.languages()) progress(lang, done);
+    }
+
+    private void installedAll(SplitInstallSessionState state) {
+        for (String lang : state.languages()) installed(lang);
+    }
+
+    private void failedAll(SplitInstallSessionState state) {
+        for (String lang : state.languages()) failed(lang, state.errorCode());
     }
 
     private void progress(String lang, int percent) {
