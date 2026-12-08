@@ -51,14 +51,14 @@ TEXTS = {
         "L'interface s'adapte automatiquement à la taille de l'écran.",
         "faq_a8": "Une voix de synthèse enregistrée, livrée avec l'appli dans la langue de "
         "votre appareil : Lucie en français (créée avec ElevenLabs), Sulafat en anglais, en "
-        "espagnol, en portugais, en allemand, en italien, en japonais et en coréen (créée avec "
+        "espagnol, en portugais, en allemand, en italien, en arabe, en japonais et en coréen (créée avec "
         "Google Cloud Text-to-Speech). Si vous mettez le "
         "jeu dans une autre de ces langues, l'appli propose de télécharger sa voix depuis "
         "Google Play ; dans les autres langues du jeu, il lit avec la voix de l'appareil. "
         "Les phrases sont enregistrées à l'avance : pendant une partie, l'appli n'envoie rien "
         "à ces services.",
         "about_features_voice": "Lecture à voix haute : voix enregistrées (Lucie en français, "
-        "Sulafat en anglais, en espagnol, en portugais, en allemand, en italien, en japonais et "
+        "Sulafat en anglais, en espagnol, en portugais, en allemand, en italien, en arabe, en japonais et "
         "en coréen)",
         "privacy_info_text": "Ta progression et tes préférences sont sauvegardées sur cet "
         "appareil.",
@@ -81,13 +81,13 @@ TEXTS = {
         "interface adapts automatically to the screen size.",
         "faq_a8": "A recorded synthetic voice, delivered with the app in your device's "
         "language: Lucie in French (made with ElevenLabs), Sulafat in English, Spanish, "
-        "Portuguese, German, Italian, Japanese and Korean (made with Google Cloud "
+        "Portuguese, German, Italian, Arabic, Japanese and Korean (made with Google Cloud "
         "Text-to-Speech). If you switch the game to another "
         "of these languages, the app offers to download its voice from Google Play; in the "
         "game's other languages, it reads with the device's voice. The sentences are "
         "recorded in advance: during a game, the app sends nothing to these services.",
         "about_features_voice": "Read-aloud with recorded voices (Lucie in French, Sulafat in "
-        "English, Spanish, Portuguese, German, Italian, Japanese and Korean)",
+        "English, Spanish, Portuguese, German, Italian, Arabic, Japanese and Korean)",
         "privacy_info_text": "Your progress and preferences are saved on this device.",
         "players_backup_hint": "Players are kept in this app, on this device. Save them to a "
         "file too: you can bring them back if the app is uninstalled, or on another device.",
@@ -107,13 +107,13 @@ TEXTS = {
         "tableta. La interfaz se adapta automáticamente al tamaño de la pantalla.",
         "faq_a8": "Una voz sintética grabada, entregada con la aplicación en el idioma de tu "
         "dispositivo: Lucie en francés (creada con ElevenLabs) y Sulafat en inglés, en español, "
-        "en portugués, en alemán, en italiano, en japonés y en coreano (creada con Google Cloud "
+        "en portugués, en alemán, en italiano, en árabe, en japonés y en coreano (creada con Google Cloud "
         "Text-to-Speech). Si pones el juego en otro "
         "de estos idiomas, la aplicación propone descargar su voz desde Google Play; en los "
         "demás idiomas del juego, lee con la voz del dispositivo. Las frases se graban "
         "de antemano: durante una partida, la aplicación no envía nada a estos servicios.",
         "about_features_voice": "Lectura en voz alta con voces grabadas (Lucie en francés, "
-        "Sulafat en inglés, en español, en portugués, en alemán, en italiano, en japonés y en "
+        "Sulafat en inglés, en español, en portugués, en alemán, en italiano, en árabe, en japonés y en "
         "coreano)",
         "privacy_info_text": "Tu progreso y preferencias se guardan en este dispositivo.",
         "players_backup_hint": "Los jugadores se guardan en esta aplicación, en este "
@@ -134,14 +134,14 @@ TEXTS = {
         "interface se adapta automaticamente ao tamanho da tela.",
         "faq_a8": "Uma voz sintética gravada, que vem com o aplicativo no idioma do seu "
         "aparelho: Lucie em francês (criada com ElevenLabs), Sulafat em inglês, em espanhol, "
-        "em português, em alemão, em italiano, em japonês e em coreano (criada com Google Cloud "
+        "em português, em alemão, em italiano, em árabe, em japonês e em coreano (criada com Google Cloud "
         "Text-to-Speech). Se você colocar o jogo em outro "
         "desses idiomas, o aplicativo oferece baixar a voz dele pelo Google Play; nos outros "
         "idiomas do jogo, ele lê com a voz do aparelho. As frases são "
         "gravadas com antecedência: durante uma partida, o aplicativo não envia nada a esses "
         "serviços.",
         "about_features_voice": "Leitura em voz alta: vozes gravadas (Lucie em francês, Sulafat "
-        "em inglês, em espanhol, em português, em alemão, em italiano, em japonês e em coreano)",
+        "em inglês, em espanhol, em português, em alemão, em italiano, em árabe, em japonês e em coreano)",
         "privacy_info_text": "Seu progresso e suas preferências ficam salvos neste aparelho.",
         "players_backup_hint": "Os jogadores ficam guardados neste aplicativo, neste aparelho. "
         "Salve-os também em um arquivo: você poderá recuperá-los se o aplicativo for "
