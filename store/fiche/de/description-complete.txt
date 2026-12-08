@@ -1,0 +1,31 @@
+LeapMultix hilft Kindern von 6 bis 12 Jahren, die vier Grundrechenarten zu meistern: Multiplikation, Addition, Subtraktion und Division. Die Rechenart wird auf dem Startbildschirm gewählt, dann lernt jedes Kind auf seine Weise.
+
+SECHS SPIELMODI
+• Entdecken: Jede Reihe wird mit Punkten, Sprüngen oder durch Abzählen gezeigt, mit passendem Merktrick.
+• Quiz: Multiple-Choice-Fragen, und nach jedem Fehler wird der Rechenweg erklärt.
+• Challenge: ein Wettlauf gegen die Uhr.
+• Abenteuer: zehn Level, die nacheinander mit Sternen freigeschaltet werden.
+• Stoppuhr: zehn richtige Antworten so schnell wie möglich; falsch gelöste Aufgaben kommen auf eine Liste zum Üben.
+• Arcade: sieben Minispiele.
+
+SIEBEN ARCADE-MINISPIELE
+MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal und MultiTurbo. Die Frage ist in jedem Spiel dieselbe und steht oben auf dem Bildschirm; die Bewegung wechselt mit jedem Spiel: zielen, durch ein Labyrinth laufen, ein Paar finden, eine Schlange lenken, an die richtige Stelle tippen, aufs Tor schießen, auf der richtigen Spur fahren.
+
+FÜR KINDER
+• Fünf Figuren zum Spielen: der Fuchs, der Panda, das Einhorn, der Drache und der Astronaut; einige davon werden mit den beim Spielen verdienten Münzen freigeschaltet.
+• Acht Sprachen, jede mit eigener aufgenommener Stimme: Deutsch, Französisch, Englisch, Spanisch, Portugiesisch, Italienisch, Japanisch und Koreanisch.
+• Helle und dunkle Farbthemen und eine festliche Gestaltung zu Halloween, Weihnachten und Neujahr.
+• Aufgaben, die schwerfallen, kommen öfter wieder.
+
+FÜR ELTERN UND LEHRKRÄFTE
+• Ein Profil pro Kind auf demselben Gerät.
+• Eine Übersicht: gespielte Partien, Rekorde, Reihen zum Wiederholen.
+• Textgröße und hoher Kontrast einstellbar.
+• Gespielt wird im Hoch- wie im Querformat.
+
+OHNE WERBUNG, OHNE KONTO, OHNE VERBINDUNG
+• Keine Werbung, keine Käufe, kein Konto.
+• Die App sammelt keine Daten: Profile und Punktestände bleiben auf dem Gerät.
+• Das ganze Spiel steckt in der App: Es funktioniert ohne Internet.
+
+LeapMultix ist freie Software (Lizenz AGPL-3.0). Quellcode: github.com/jls42/leapmultix-android. Dasselbe Spiel läuft auch im Browser: leapmultix.jls42.org

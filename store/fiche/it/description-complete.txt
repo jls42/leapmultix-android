@@ -1,0 +1,31 @@
+LeapMultix aiuta i bambini dai 6 ai 12 anni a padroneggiare le quattro operazioni: moltiplicazione, addizione, sottrazione e divisione. L'operazione si sceglie nella schermata iniziale, poi ognuno impara a modo suo.
+
+SEI MODALITÀ DI GIOCO
+• Scoperta: ogni tabellina viene mostrata con punti, salti o conteggio, insieme al suo trucco.
+• Quiz: domande a scelta multipla e la spiegazione del calcolo dopo ogni errore.
+• Sfida: una corsa contro il tempo.
+• Avventura: dieci livelli da sbloccare uno dopo l'altro con le stelle.
+• Cronometro: dieci risposte giuste il più velocemente possibile; i calcoli sbagliati finiscono in una lista da ripassare.
+• Arcade: sette minigiochi.
+
+SETTE MINIGIOCHI ARCADE
+MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal e MultiTurbo. La domanda è la stessa, mostrata in alto sullo schermo; il gesto cambia a ogni gioco: mirare, percorrere un labirinto, trovare una coppia, guidare un serpente, toccare il punto giusto, tirare in porta, guidare nella corsia giusta.
+
+PER I BAMBINI
+• Cinque personaggi da interpretare: la volpe, il panda, l'unicorno, il drago e l'astronauta, alcuni da sbloccare con le monete guadagnate giocando.
+• Otto lingue, ognuna con la sua voce registrata: italiano, francese, inglese, spagnolo, portoghese, tedesco, giapponese e coreano.
+• Temi di colore chiari e scuri, e un'atmosfera di festa ad Halloween, a Natale e a Capodanno.
+• I calcoli che creano difficoltà tornano più spesso.
+
+PER GENITORI E INSEGNANTI
+• Un profilo per bambino sullo stesso dispositivo.
+• Un riepilogo: partite giocate, record, tabelline da ripassare.
+• Dimensione del testo e contrasto elevato regolabili.
+• Si gioca sia in verticale sia in orizzontale.
+
+SENZA PUBBLICITÀ, SENZA ACCOUNT, SENZA CONNESSIONE
+• Nessuna pubblicità, nessun acquisto, nessun account.
+• L'app non raccoglie alcun dato: profili e punteggi restano sul dispositivo.
+• Tutto il gioco è nell'app: funziona senza Internet.
+
+LeapMultix è un software libero (licenza AGPL-3.0). Codice sorgente: github.com/jls42/leapmultix-android. Lo stesso gioco è disponibile anche nel browser: leapmultix.jls42.org
