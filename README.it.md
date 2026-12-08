@@ -60,16 +60,16 @@ stesso gioco si può giocare in un browser: [leapmultix.jls42.org](https://leapm
 ## Anteprima
 
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="La schermata iniziale: scelta dell'operazione e della modalità di gioco" />
-  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="Il Quiz spiega il calcolo dopo un errore" />
-  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: guidare il kart nella corsia della risposta corretta" />
-  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="L'Avventura: dieci livelli da sbloccare uno dopo l'altro" />
+  <img src="store/fiche/captures/it/telephone/01-accueil.jpg" width="23%" alt="La schermata iniziale: scelta dell'operazione e della modalità di gioco" />
+  <img src="store/fiche/captures/it/telephone/02-quiz-erreur.jpg" width="23%" alt="Il Quiz spiega il calcolo dopo un errore" />
+  <img src="store/fiche/captures/it/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: guidare il kart nella corsia della risposta corretta" />
+  <img src="store/fiche/captures/it/telephone/03-aventure-menu.jpg" width="23%" alt="L'Avventura: dieci livelli da sbloccare uno dopo l'altro" />
 </p>
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="Il menu Arcade e i suoi sette minigiochi" />
-  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop: toccare il mostro che mostra la risposta corretta" />
-  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="La Scoperta: una tabellina e i suoi calcoli" />
-  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="La Sfida: una corsa contro il tempo" />
+  <img src="store/fiche/captures/it/telephone/04-arcade-menu.jpg" width="23%" alt="Il menu Arcade e i suoi sette minigiochi" />
+  <img src="store/fiche/captures/it/telephone/06-multipop.jpg" width="23%" alt="MultiPop: toccare il mostro che mostra la risposta corretta" />
+  <img src="store/fiche/captures/it/telephone/09-decouverte-table.jpg" width="23%" alt="La Scoperta: una tabellina e i suoi calcoli" />
+  <img src="store/fiche/captures/it/telephone/10-defi-question.jpg" width="23%" alt="La Sfida: una corsa contro il tempo" />
 </p>
 
 Queste sono le schermate della scheda Google Play, acquisite dai contenuti dell'app. Sono disponibili

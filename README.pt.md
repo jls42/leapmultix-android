@@ -60,16 +60,16 @@ mesmo jogo pode ser jogado em um navegador: [leapmultix.jls42.org](https://leapm
 ## Prévia
 
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="A tela inicial: escolha da operação e do modo de jogo" />
-  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="O Quiz explica o cálculo após um erro" />
-  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: conduzir o kart pela faixa da resposta correta" />
-  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="A Aventura: dez níveis para desbloquear um após o outro" />
+  <img src="store/fiche/captures/pt/telephone/01-accueil.jpg" width="23%" alt="A tela inicial: escolha da operação e do modo de jogo" />
+  <img src="store/fiche/captures/pt/telephone/02-quiz-erreur.jpg" width="23%" alt="O Quiz explica o cálculo após um erro" />
+  <img src="store/fiche/captures/pt/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: conduzir o kart pela faixa da resposta correta" />
+  <img src="store/fiche/captures/pt/telephone/03-aventure-menu.jpg" width="23%" alt="A Aventura: dez níveis para desbloquear um após o outro" />
 </p>
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="O menu Arcade e seus sete minijogos" />
-  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop: tocar no monstro que mostra a resposta correta" />
-  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="A Descoberta: uma tabuada e seus cálculos" />
-  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="O Desafio: uma corrida contra o relógio" />
+  <img src="store/fiche/captures/pt/telephone/04-arcade-menu.jpg" width="23%" alt="O menu Arcade e seus sete minijogos" />
+  <img src="store/fiche/captures/pt/telephone/06-multipop.jpg" width="23%" alt="MultiPop: tocar no monstro que mostra a resposta correta" />
+  <img src="store/fiche/captures/pt/telephone/09-decouverte-table.jpg" width="23%" alt="A Descoberta: uma tabuada e seus cálculos" />
+  <img src="store/fiche/captures/pt/telephone/10-defi-question.jpg" width="23%" alt="O Desafio: uma corrida contra o relógio" />
 </p>
 
 Estas são as capturas de tela da página no Google Play, feitas a partir do conteúdo do aplicativo. Elas estão disponíveis
