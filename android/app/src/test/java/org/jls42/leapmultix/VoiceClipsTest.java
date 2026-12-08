@@ -61,6 +61,17 @@ public class VoiceClipsTest {
     }
 
     @Test
+    public void langueInstallee_annonceeSeulementUneFoisLisible() {
+        assertEquals(VoiceLanguages.AfterInstall.ANNOUNCE, VoiceLanguages.afterInstall(true, 1));
+        assertEquals(VoiceLanguages.AfterInstall.ANNOUNCE, VoiceLanguages.afterInstall(true, VoiceLanguages.READ_TRIES));
+        assertEquals(VoiceLanguages.AfterInstall.RETRY, VoiceLanguages.afterInstall(false, 1));
+        assertEquals(VoiceLanguages.AfterInstall.RETRY, VoiceLanguages.afterInstall(false, VoiceLanguages.READ_TRIES - 1));
+        assertEquals(VoiceLanguages.AfterInstall.RECREATE, VoiceLanguages.afterInstall(false, VoiceLanguages.READ_TRIES));
+        // Dix secondes d'attente au plus avant de recréer l'écran
+        assertEquals(10_000, VoiceLanguages.READ_TRIES * VoiceLanguages.READ_DELAY_MS);
+    }
+
+    @Test
     public void fichierTropCourt_erreurPlutotQuunClipTronque() {
         byte[] packed = { 10, 11, 12 };
         assertThrows(IOException.class, () -> VoiceClips.slice(new ByteArrayInputStream(packed), 2, 4));
