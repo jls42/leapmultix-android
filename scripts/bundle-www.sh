@@ -96,9 +96,18 @@ PY
 # Textes du site qui seraient faux dans l'appli (mesure d'audience, première visite en ligne) :
 # la politique de confidentialité affichée est celle de l'appli, les mentions légales disent
 # qu'elles décrivent le site, deux réponses des questions fréquentes décrivent l'appli
+# Les langues ouvertes du jeu qui ont leur voix (scripts/voice-languages.sh) : l'appli embarque
+# leur voix, et leurs textes doivent la décrire (contrôle d'app-texts.py)
+# (liste lue d'abord dans une variable : un échec du script arrête la construction, ce que la
+# lecture directe par mapfile < <(…) laisserait passer)
+VOICE_LANGS=()
+if [[ "${SANS_VOIX:-}" != 1 ]]; then
+  VOICE_LIST=$(bash "$(dirname "$0")/voice-languages.sh" "$REPO" "$BRANCH") || exit 1
+  mapfile -t VOICE_LANGS <<< "$VOICE_LIST"
+fi
 POLICY=$(mktemp)
 git -C "$REPO" show "$BRANCH:confidentialite-android.html" > "$POLICY"
-python3 -I "$(dirname "$0")/app-texts.py" "$WWW" "$POLICY"
+python3 -I "$(dirname "$0")/app-texts.py" "$WWW" "$POLICY" "${VOICE_LANGS[@]}"
 rm -f "$POLICY"
 if grep -qi "plausible analytics" "$WWW/assets/translations/"*.json; then echo "Plausible encore décrit dans les textes de l'appli" >&2; exit 1; fi
 
@@ -128,14 +137,24 @@ VOICE_META_EMPTY='<meta name="leapmultix-voice-base" content="" />'
 VOICE_META='<meta name="leapmultix-voice-base" content="/voice/" />'
 grep -qF "$VOICE_META_EMPTY" "$WWW/index.html" || { echo "balise des voix introuvable" >&2; exit 1; }
 sed -i "s#$VOICE_META_EMPTY#$VOICE_META#" "$WWW/index.html"
-for lang in fr en es pt; do
+# Les langues lues plus haut (VOICE_LANGS), et elles seules
+echo "Voix enregistrée embarquée : ${VOICE_LANGS[*]}"
+for lang in "${VOICE_LANGS[@]}"; do
   (cd "$REPO" && npm run -s voice:publish -- local --site "$WWW" --out "$VOICES" --lang "$lang" --audience all --default-on)
 done
 # Dans l'appli, la voix est en Opus, bien plus léger que le MP3 du site : les clips déjà
 # convertis du dépôt des voix (dossier opus/) prennent la place des MP3, et l'index l'annonce.
 # --check : rien n'est encodé ici ; un clip absent ou changé arrête la construction (les
-# convertir d'abord : node scripts/voice/opus.mjs --out <dépôt des voix>, dans le dépôt du jeu).
-(cd "$REPO" && node scripts/voice/opus.mjs --out "$VOICES" --check --site "$WWW")
+# convertir d'abord : node scripts/voice/opus.mjs --out <dépôt des voix> --lang <langue>, dans
+# le dépôt du jeu).
+for lang in "${VOICE_LANGS[@]}"; do
+  (cd "$REPO" && node scripts/voice/opus.mjs --out "$VOICES" --lang "$lang" --check --site "$WWW")
+done
+# L'index des voix de l'appli annonce exactement ces langues
+INDEXED=$(node -e 'const i = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+console.log(Object.keys(i.languages).sort().join(" "))' "$WWW/voice/index.json")
+WANTED=$(printf '%s\n' "${VOICE_LANGS[@]}" | sort | paste -sd ' ')
+[[ "$INDEXED" = "$WANTED" ]] || { echo "Index des voix : $INDEXED ; attendu : $WANTED" >&2; exit 1; }
 # Les liens deviennent des copies : l'APK ne garde pas de lien symbolique
 for link in "$WWW"/voice/*/*; do
   [[ -L "$link" ]] || continue

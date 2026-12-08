@@ -42,10 +42,13 @@ l'allègent, sans rien changer au site :
 - **La voix enregistrée est en Opus.** Le site sert ses clips en MP3, que tous les navigateurs
   lisent ; l'appli n'a qu'un lecteur, celui d'Android, qui lit l'Opus. Les mêmes clips,
   convertis à 24 kb/s, pèsent près de trois fois moins. Ils se préparent une fois dans le dépôt
-  des voix, depuis le dépôt du jeu (`node scripts/voice/opus.mjs --out <dépôt des voix>`), et
-  après chaque nouvelle phrase enregistrée. La construction ne convertit rien : elle prend les
-  clips prêts, et s'arrête si l'un manque ou a changé (`scripts/check-voice-clips.py` compare
-  ensuite le site embarqué au manifeste des clips).
+  des voix, depuis le dépôt du jeu (`node scripts/voice/opus.mjs --out <dépôt des voix>
+  --lang <langue>`), et après chaque nouvelle phrase enregistrée. La construction ne convertit
+  rien : elle prend les clips prêts, et s'arrête si l'un manque ou a changé
+  (`scripts/check-voice-clips.py` compare ensuite le site embarqué au manifeste des clips).
+  Elle embarque la voix des langues que le jeu ouvre et pour lesquelles il en a une
+  (`scripts/voice-languages.sh`, lu dans `js/core/languages.js` de la branche) : une langue
+  encore fermée n'entre pas dans l'appli, même enregistrée.
 - **Une seule fête à la fois.** Les images de chaque fête (personnages costumés, fonds,
   logos) pèsent environ 70 Mo. `scripts/drop-seasons.mjs` ne garde que celles de la fête en
   cours et des fêtes qui commencent dans 14 jours au plus, et écrit dans `index.html` quelles
@@ -162,10 +165,13 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
   du site, la même que sur la fiche Google Play), les mentions légales disent qu'elles décrivent
   le site, et les textes qui parlent du site décrivent l'appli, dans chaque langue du jeu
   (questions fréquentes : hors ligne, écrans, données, voix ; voix d'« À propos » ; note de
-  confidentialité de l'accueil). Les quatre langues à voix enregistrée (fr, en, es, pt) sont
-  écrites dans le script ; chaque autre langue a son fichier `scripts/app-texts/<langue>.json`,
-  dont les textes disent que le jeu y lit avec la voix du téléphone. Les données pour moteurs
-  de recherche (JSON-LD) partent. Le script échoue si un texte attendu ne se trouve plus dans
+  confidentialité de l'accueil). Le français, l'anglais, l'espagnol et le portugais sont
+  écrits dans le script ; chaque autre langue a son fichier `scripts/app-texts/<langue>.json`.
+  Une langue à voix enregistrée (allemand, italien, japonais, coréen) y décrit sa voix et
+  ajoute `phone_voice` ; les autres disent que le jeu y lit avec la voix du téléphone.
+  `bundle-www.sh` lui donne les langues dont l'appli embarque la voix : il échoue si l'une ne
+  décrit pas sa voix, ou si une langue sans voix dans l'appli en promet une. Les données pour
+  moteurs de recherche (JSON-LD) partent. Le script échoue si un texte attendu ne se trouve plus dans
   le site, si une phrase du site reste dans la page, ou si une langue du site n'a pas ses
   textes de l'appli.
 - **« Sauvegarde des joueurs »** : la WebView ne télécharge rien, alors le site confie le

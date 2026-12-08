@@ -23,7 +23,11 @@ pour télécharger la voix d'une autre langue quand le joueur l'accepte). Dans w
   partent : elles répétaient les réponses du site.
 Chaque remplacement doit trouver son texte exactement une fois, sinon le script échoue.
 
-Usage : app-texts.py <www> <confidentialite-android.html>
+Usage : app-texts.py <www> <confidentialite-android.html> [<langue à voix enregistrée>…]
+
+Les langues données en plus sont celles dont l'appli embarque la voix (scripts/voice-languages.sh) :
+chacune doit décrire sa voix enregistrée (écrite ici, ou « phone_voice » dans son fichier), et
+aucune autre ne doit la promettre. Sans elles (appli sans voix), ce contrôle n'a pas lieu.
 """
 import json
 import re
@@ -47,13 +51,15 @@ TEXTS = {
         "L'interface s'adapte automatiquement à la taille de l'écran.",
         "faq_a8": "Une voix de synthèse enregistrée, livrée avec l'appli dans la langue de "
         "votre appareil : Lucie en français (créée avec ElevenLabs), Sulafat en anglais, en "
-        "espagnol et en portugais (créée avec Google Cloud Text-to-Speech). Si vous mettez le "
+        "espagnol, en portugais, en allemand, en italien, en japonais et en coréen (créée avec "
+        "Google Cloud Text-to-Speech). Si vous mettez le "
         "jeu dans une autre de ces langues, l'appli propose de télécharger sa voix depuis "
         "Google Play ; dans les autres langues du jeu, il lit avec la voix de l'appareil. "
         "Les phrases sont enregistrées à l'avance : pendant une partie, l'appli n'envoie rien "
         "à ces services.",
         "about_features_voice": "Lecture à voix haute : voix enregistrées (Lucie en français, "
-        "Sulafat en anglais, en espagnol et en portugais)",
+        "Sulafat en anglais, en espagnol, en portugais, en allemand, en italien, en japonais et "
+        "en coréen)",
         "privacy_info_text": "Ta progression et tes préférences sont sauvegardées sur cet "
         "appareil.",
         "players_backup_hint": "Les joueurs sont gardés dans cette appli, sur cet appareil. "
@@ -74,13 +80,14 @@ TEXTS = {
         "faq_a5": "Absolutely! LeapMultix is made for all screens: phone and tablet. The "
         "interface adapts automatically to the screen size.",
         "faq_a8": "A recorded synthetic voice, delivered with the app in your device's "
-        "language: Lucie in French (made with ElevenLabs), Sulafat in English, Spanish and "
-        "Portuguese (made with Google Cloud Text-to-Speech). If you switch the game to another "
+        "language: Lucie in French (made with ElevenLabs), Sulafat in English, Spanish, "
+        "Portuguese, German, Italian, Japanese and Korean (made with Google Cloud "
+        "Text-to-Speech). If you switch the game to another "
         "of these languages, the app offers to download its voice from Google Play; in the "
         "game's other languages, it reads with the device's voice. The sentences are "
         "recorded in advance: during a game, the app sends nothing to these services.",
         "about_features_voice": "Read-aloud with recorded voices (Lucie in French, Sulafat in "
-        "English, Spanish and Portuguese)",
+        "English, Spanish, Portuguese, German, Italian, Japanese and Korean)",
         "privacy_info_text": "Your progress and preferences are saved on this device.",
         "players_backup_hint": "Players are kept in this app, on this device. Save them to a "
         "file too: you can bring them back if the app is uninstalled, or on another device.",
@@ -99,13 +106,15 @@ TEXTS = {
         "faq_a5": "¡Absolutamente! LeapMultix está hecho para todas las pantallas: teléfono y "
         "tableta. La interfaz se adapta automáticamente al tamaño de la pantalla.",
         "faq_a8": "Una voz sintética grabada, entregada con la aplicación en el idioma de tu "
-        "dispositivo: Lucie en francés (creada con ElevenLabs) y Sulafat en inglés, en español "
-        "y en portugués (creada con Google Cloud Text-to-Speech). Si pones el juego en otro "
+        "dispositivo: Lucie en francés (creada con ElevenLabs) y Sulafat en inglés, en español, "
+        "en portugués, en alemán, en italiano, en japonés y en coreano (creada con Google Cloud "
+        "Text-to-Speech). Si pones el juego en otro "
         "de estos idiomas, la aplicación propone descargar su voz desde Google Play; en los "
         "demás idiomas del juego, lee con la voz del dispositivo. Las frases se graban "
         "de antemano: durante una partida, la aplicación no envía nada a estos servicios.",
         "about_features_voice": "Lectura en voz alta con voces grabadas (Lucie en francés, "
-        "Sulafat en inglés, en español y en portugués)",
+        "Sulafat en inglés, en español, en portugués, en alemán, en italiano, en japonés y en "
+        "coreano)",
         "privacy_info_text": "Tu progreso y preferencias se guardan en este dispositivo.",
         "players_backup_hint": "Los jugadores se guardan en esta aplicación, en este "
         "dispositivo. Guárdalos también en un archivo: podrás recuperarlos si se desinstala la "
@@ -124,14 +133,15 @@ TEXTS = {
         "faq_a5": "Com certeza! O LeapMultix é feito para todas as telas: celular e tablet. A "
         "interface se adapta automaticamente ao tamanho da tela.",
         "faq_a8": "Uma voz sintética gravada, que vem com o aplicativo no idioma do seu "
-        "aparelho: Lucie em francês (criada com ElevenLabs), Sulafat em inglês, em espanhol e "
-        "em português (criada com Google Cloud Text-to-Speech). Se você colocar o jogo em outro "
+        "aparelho: Lucie em francês (criada com ElevenLabs), Sulafat em inglês, em espanhol, "
+        "em português, em alemão, em italiano, em japonês e em coreano (criada com Google Cloud "
+        "Text-to-Speech). Se você colocar o jogo em outro "
         "desses idiomas, o aplicativo oferece baixar a voz dele pelo Google Play; nos outros "
         "idiomas do jogo, ele lê com a voz do aparelho. As frases são "
         "gravadas com antecedência: durante uma partida, o aplicativo não envia nada a esses "
         "serviços.",
         "about_features_voice": "Leitura em voz alta: vozes gravadas (Lucie em francês, Sulafat "
-        "em inglês, em espanhol e em português)",
+        "em inglês, em espanhol, em português, em alemão, em italiano, em japonês e em coreano)",
         "privacy_info_text": "Seu progresso e suas preferências ficam salvos neste aparelho.",
         "players_backup_hint": "Os jogadores ficam guardados neste aplicativo, neste aparelho. "
         "Salve-os também em um arquivo: você poderá recuperá-los se o aplicativo for "
@@ -211,10 +221,14 @@ DEVICE_VOICE = re.compile(
 # d'audience, que la politique de l'appli n'affiche pas
 BROWSER_WORDS = ["navigateur", "browser", "navegador"]
 BROWSER_ALLOWED = {"audience_status_unavailable"}
-# Langues où le jeu n'a pas de voix enregistrée : il y lit avec la voix du téléphone, et leurs
-# textes le disent. Un fichier par langue (scripts/app-texts/<langue>.json) : « texts » et
-# « messages » comme ci-dessus, « voice_off » (les deux fins de VOICE_OFF), « browser_words »
-# (les formes du mot « navigateur » dans les traductions de cette langue).
+# Langues écrites ci-dessus : leur voix enregistrée est dans l'appli
+WRITTEN_HERE = frozenset(TEXTS)
+# Les autres langues du jeu, un fichier par langue (scripts/app-texts/<langue>.json) : « texts »
+# et « messages » comme ci-dessus, « voice_off » (les deux fins de VOICE_OFF), « browser_words »
+# (les formes du mot « navigateur » dans les traductions de cette langue). Une langue qui a sa
+# voix enregistrée dans l'appli la décrit dans ses textes et ajoute « phone_voice » (comme
+# PHONE_VOICE) ; sans voix enregistrée, ses textes disent que le jeu y lit avec la voix du
+# téléphone, et elle n'a pas de « phone_voice ».
 OTHER_LANGUAGES = Path(__file__).resolve().parent / "app-texts"
 
 LEGAL_NOTE = """<div class="legal-section">
@@ -234,7 +248,7 @@ LEGAL_NOTE = """<div class="legal-section">
 
 
 def load_other_languages():
-    """Ajoute aux textes ci-dessus ceux des langues sans voix enregistrée."""
+    """Ajoute aux textes ci-dessus ceux des langues de scripts/app-texts/."""
     for path in sorted(OTHER_LANGUAGES.glob("*.json")):
         lang = path.stem
         if lang in TEXTS:
@@ -246,8 +260,12 @@ def load_other_languages():
             sys.exit(f"app-texts : {path.name} : voice_off ou browser_words incomplet")
         TEXTS[lang] = data["texts"]
         MESSAGES[lang] = data["messages"]
-        # Leur réponse sur la voix parle déjà de la voix de l'appareil : rien à y ajouter
-        PHONE_VOICE[lang] = {}
+        # Sans voix enregistrée, la réponse sur la voix parle déjà de la voix de l'appareil
+        phone_voice = data.get("phone_voice", {})
+        if not set(phone_voice) <= set(PHONE_VOICE["fr"]):
+            sys.exit(f"app-texts : {path.name} : phone_voice ne complète que "
+                     f"{', '.join(PHONE_VOICE['fr'])}")
+        PHONE_VOICE[lang] = phone_voice
         VOICE_OFF[lang] = tuple(data["voice_off"])
         BROWSER_WORDS.extend(data["browser_words"])
 
@@ -437,9 +455,38 @@ def texts_in_page(page, phone_voice):
     return page
 
 
+def describes_recorded_voice(lang):
+    """Les textes de l'appli dans cette langue décrivent-ils la voix enregistrée ?"""
+    return lang in WRITTEN_HERE or bool(PHONE_VOICE[lang])
+
+
+def check_voiced_language(lang):
+    """Une langue dont l'appli embarque la voix a ses textes, et ils décrivent cette voix."""
+    if lang not in TEXTS:
+        sys.exit(f"app-texts : {lang} a sa voix dans l'appli, mais aucun texte de l'appli")
+    if not describes_recorded_voice(lang):
+        sys.exit(f"app-texts : {lang} a sa voix dans l'appli, mais app-texts/{lang}.json "
+                 "dit encore la voix du téléphone (pas de phone_voice)")
+
+
+def check_voiced(voiced):
+    """Les textes d'une langue disent la voix qu'elle a dans l'appli, ni plus ni moins.
+
+    Sans liste (appli construite sans voix, SANS_VOIX=1), il n'y a rien à comparer."""
+    if not voiced:
+        return
+    for lang in voiced:
+        check_voiced_language(lang)
+    promised = {lang for lang in TEXTS if describes_recorded_voice(lang)}
+    if not promised <= set(voiced):
+        sys.exit("app-texts : textes qui décrivent une voix absente de l'appli : "
+                 f"{', '.join(sorted(promised - set(voiced)))}")
+
+
 def main():
     www, policy_path = Path(sys.argv[1]), Path(sys.argv[2])
     load_other_languages()
+    check_voiced(sys.argv[3:])
     policy = read(policy_path)
     index = www / "index.html"
     page = read(index)
