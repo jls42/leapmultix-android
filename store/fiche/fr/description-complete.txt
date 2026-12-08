@@ -13,7 +13,7 @@ MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal et MultiT
 
 POUR LES ENFANTS
 • Cinq personnages à incarner : le renard, le panda, la licorne, le dragon et l'astronaute, dont certains à débloquer avec les pièces gagnées en jouant.
-• Huit langues, chacune avec sa voix enregistrée : français, anglais, espagnol, portugais, allemand, italien, japonais et coréen.
+• Neuf langues, chacune avec sa voix enregistrée : français, anglais, espagnol, portugais, allemand, italien, arabe, japonais et coréen.
 • Des thèmes de couleur clairs et sombres, et un décor de fête à Halloween, à Noël et au Nouvel An.
 • Les calculs qui posent problème reviennent plus souvent.
 

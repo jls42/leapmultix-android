@@ -13,7 +13,7 @@ MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal e MultiTu
 
 PARA AS CRIANÇAS
 • Cinco personagens para escolher: a raposa, o panda, o unicórnio, o dragão e o astronauta, alguns deles desbloqueados com as moedas ganhas no jogo.
-• Oito idiomas, cada um com sua voz gravada: português, francês, inglês, espanhol, alemão, italiano, japonês e coreano.
+• Nove idiomas, cada um com sua voz gravada: português, francês, inglês, espanhol, alemão, italiano, árabe, japonês e coreano.
 • Temas de cores claros e escuros, e um clima de festa no Halloween, no Natal e no Ano-Novo.
 • As contas mais difíceis aparecem mais vezes.
 
