@@ -24,3 +24,6 @@ CLAUDE.local.md
 android/images_pack/src/
 android/app/src/main/res/raw-*/
 android/images_pack/build/
+# Fichiers compilés de Python (un essai qui importe un script en crée)
+__pycache__/
+*.pyc

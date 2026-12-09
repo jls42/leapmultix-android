@@ -13,7 +13,7 @@ MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal y MultiTu
 
 PARA LOS NIÑOS
 • Cinco personajes: el zorro, el panda, el unicornio, el dragón y el astronauta, algunos se desbloquean con las monedas ganadas jugando.
-• Una voz grabada acompaña el juego, en español, francés e inglés.
+• Ocho idiomas, cada uno con su voz grabada: español, francés, inglés, portugués, alemán, italiano, japonés y coreano.
 • Temas de color claros y oscuros, y un aire de fiesta en Halloween, Navidad y Año Nuevo.
 • Los cálculos que cuestan vuelven más a menudo.
 

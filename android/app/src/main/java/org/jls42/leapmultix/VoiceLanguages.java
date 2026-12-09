@@ -75,6 +75,24 @@ final class VoiceLanguages {
         return !installed && !pending;
     }
 
+    /** Ce qui suit l'annonce « installée » de Google Play, selon que la voix se lit déjà */
+    enum AfterInstall { ANNOUNCE, RETRY, RECREATE }
+
+    /** Essais de lecture d'une voix annoncée installée, espacés de READ_DELAY_MS : 10 s en tout */
+    static final int READ_TRIES = 40;
+    static final long READ_DELAY_MS = 250;
+
+    /**
+     * Google Play annonce une langue installée avant que l'appli déjà lancée voie ses
+     * ressources : la voix n'est dite prête qu'une fois lisible. Passé READ_TRIES essais,
+     * l'écran est recréé, comme Google le demande pour une langue téléchargée.
+     * @param attempt numéro de l'essai, à partir de 1
+     */
+    static AfterInstall afterInstall(boolean readable, int attempt) {
+        if (readable) return AfterInstall.ANNOUNCE;
+        return attempt < READ_TRIES ? AfterInstall.RETRY : AfterInstall.RECREATE;
+    }
+
     /** Part téléchargée, de 0 à 100 ; 0 tant que la taille n'est pas connue */
     static int percent(long downloaded, long total) {
         if (total <= 0 || downloaded <= 0) return 0;

@@ -1,5 +1,8 @@
 package org.jls42.leapmultix;
 
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -21,11 +24,13 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "LeapMultixVoice")
 public class VoicePlugin extends Plugin {
 
+    private static final String TAG = "LeapMultixVoix";
     private static final String EVENT = "voiceLanguage";
     private static final String MISSING = "missing";
     private static final String NONE = "none";
 
     private VoiceClips voice;
+    private final Handler main = new Handler(Looper.getMainLooper());
 
     @Override
     public void load() {
@@ -34,11 +39,38 @@ public class VoicePlugin extends Plugin {
         voice
             .languages()
             .listen((lang, state, percent, errorCode) -> {
-                if (VoiceLanguages.INSTALLED.equals(state)) voice.forget();
-                JSObject change = answer(lang, state, percent);
-                change.put("error", errorCode);
-                notifyListeners(EVENT, change);
+                if (VoiceLanguages.INSTALLED.equals(state)) announceWhenReadable(lang, 1);
+                else announce(lang, state, percent, errorCode);
             });
+    }
+
+    /**
+     * Une langue que Google Play dit installée : le jeu ne l'apprend qu'une fois sa voix lisible
+     * (il relit alors l'index des voix et dit « prête »), sinon il garderait la voix de
+     * l'appareil jusqu'au prochain lancement.
+     */
+    private void announceWhenReadable(String lang, int attempt) {
+        // Une langue vient d'arriver : les voix déjà lues se relisent (une seule fois)
+        if (attempt == 1) voice.forget();
+        switch (VoiceLanguages.afterInstall(voice.has(lang), attempt)) {
+            case ANNOUNCE:
+                Log.i(TAG, "voix lisible : " + lang + " (essai " + attempt + ")");
+                announce(lang, VoiceLanguages.INSTALLED, 100, 0);
+                break;
+            case RETRY:
+                main.postDelayed(() -> announceWhenReadable(lang, attempt + 1), VoiceLanguages.READ_DELAY_MS);
+                break;
+            default:
+                Log.w(TAG, "voix installée mais pas encore lisible : " + lang + ", écran recréé");
+                getActivity().recreate();
+                break;
+        }
+    }
+
+    private void announce(String lang, String state, int percent, int errorCode) {
+        JSObject change = answer(lang, state, percent);
+        change.put("error", errorCode);
+        notifyListeners(EVENT, change);
     }
 
     @PluginMethod

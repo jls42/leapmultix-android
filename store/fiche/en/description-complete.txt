@@ -13,7 +13,7 @@ MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal and Multi
 
 FOR CHILDREN
 • Five characters to play: the fox, the panda, the unicorn, the dragon and the astronaut, some of them unlocked with coins earned by playing.
-• A recorded voice goes with the game, in English, French and Spanish.
+• Eight languages, each with its recorded voice: English, French, Spanish, Portuguese, German, Italian, Japanese and Korean.
 • Light and dark color themes, and a festive look for Halloween, Christmas and New Year.
 • Calculations that cause trouble come back more often.
 
