@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Retire de www/ les images des fêtes que l'appli n'embarque pas, pour l'alléger : une fête
-// lointaine pèse une soixantaine de Mo et ne sert pas avant des mois.
+// pèse environ 70 Mo et ne sert que pendant ses dates.
 //
-//   node scripts/drop-seasons.mjs <www> [--absent halloween,…] [--today AAAA-MM-JJ]
+//   node scripts/drop-seasons.mjs <www> [--absent halloween,…] [--proches jours] [--today AAAA-MM-JJ]
 //
-// - Fêtes à ne pas embarquer : --absent, sinon la variable FETES_ABSENTES, sinon « halloween ».
-//   Une liste vide (FETES_ABSENTES=) embarque tout. Un identifiant inconnu du jeu arrête tout.
-// - Pour ne jamais oublier de la remettre : une fête listée qui est en cours, ou qui commence
-//   dans 183 jours au plus, est embarquée quand même, et le journal le dit.
+// - L'appli embarque la fête en cours et celles qui commencent bientôt : dans --proches jours
+//   au plus, sinon la variable FETES_PROCHES_JOURS, sinon 14. Les autres ne sont pas embarquées,
+//   et le journal dit avant quelle date publier la version suivante.
+// - Fêtes à ne pas embarquer hors de ce délai : --absent, sinon la variable FETES_ABSENTES,
+//   sinon toutes. Une liste vide (FETES_ABSENTES=) embarque tout. Un identifiant inconnu du
+//   jeu arrête tout.
 // - Le jeu apprend quelles fêtes manquent par la balise « leapmultix-seasons-absent »
 //   d'index.html : il ne demande alors aucune de leurs images.
 // Dates et marques des fichiers viennent du site embarqué lui-même (www/js/core/seasons.js).
@@ -17,9 +19,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** Une fête listée qui commence dans ce délai (en jours) est embarquée quand même */
-export const KEEP_WITHIN_DAYS = 183;
-const DEFAULT_ABSENT = 'halloween';
+/** Sans réglage, une fête qui commence dans ce délai (en jours) est embarquée */
+export const KEEP_WITHIN_DAYS = 14;
+/** Sans liste donnée : toutes les fêtes du jeu, hors celles qui sont en cours ou proches */
+const EVERY_SEASON = Symbol('toutes les fêtes');
 const META_EMPTY = '<meta name="leapmultix-seasons-absent" content="" />';
 const DAY_MS = 86_400_000;
 const NAMES = new Map([
@@ -38,6 +41,7 @@ const french = time => new Date(time).toLocaleDateString('fr-FR', { timeZone: 'U
 /** Options qui prennent une valeur, et le nom sous lequel elle se range */
 const VALUED = new Map([
   ['--absent', 'absent'],
+  ['--proches', 'within'],
   ['--today', 'today'],
 ]);
 
@@ -48,7 +52,12 @@ function valueOf(arg, rest) {
 }
 
 function parseArgs(argv, env) {
-  const options = { www: null, absent: env.FETES_ABSENTES ?? DEFAULT_ABSENT, today: null };
+  const options = {
+    www: null,
+    absent: env.FETES_ABSENTES ?? EVERY_SEASON,
+    within: env.FETES_PROCHES_JOURS ?? String(KEEP_WITHIN_DAYS),
+    today: null,
+  };
   const rest = [...argv];
   while (rest.length) {
     const arg = rest.shift();
@@ -63,6 +72,14 @@ function parseArgs(argv, env) {
   }
   if (!options.www) throw new Stop('dossier www attendu');
   return options;
+}
+
+/** Délai (en jours entiers) sous lequel une fête à venir est embarquée */
+function parseWithin(text) {
+  if (!/^\d{1,3}$/.test(text)) {
+    throw new Stop(`--proches : nombre de jours entre 0 et 999 attendu, reçu « ${text} »`);
+  }
+  return Number(text);
 }
 
 /** Date du jour à minuit UTC (seul le jour compte), ou celle de --today */
@@ -165,13 +182,29 @@ function pruneImageMap(www, absentIds) {
   return Object.keys(map).length - kept.length;
 }
 
+const ORIGINAL_IMAGE = /^assets\/images\/(.+)\.png$/;
+
+/**
+ * Un PNG d'origine peut manquer quand la carte annonce ses variantes : le service worker garde
+ * alors les variantes, jamais le PNG (scripts/unused-pngs.py ne l'embarque pas). Le contrôle
+ * des variantes, plus bas, vérifie qu'elles sont bien là.
+ */
+function replacedByVariants(file, entries) {
+  const base = ORIGINAL_IMAGE.exec(file)?.[1];
+  return Boolean(base && variantsOf(entries.get(base) ?? {}).length);
+}
+
 /** Contrôles de fin : chacun rend la liste de ce qui ne va pas */
 function finalProblems(www, absentIds) {
   const files = listFiles(www);
   const left = files.filter(file => absentIds.some(id => isOf(id, file)));
-  const offline = precachePaths(www).filter(file => !fs.existsSync(path.join(www, file)));
+  const { map } = readImageMap(www);
+  const entries = new Map(Object.entries(map));
+  const offline = precachePaths(www).filter(
+    file => !fs.existsSync(path.join(www, file)) && !replacedByVariants(file, entries)
+  );
   const images = path.join(www, 'assets', 'generated-images');
-  const variants = Object.values(readImageMap(www).map)
+  const variants = Object.values(map)
     .flatMap(variantsOf)
     .filter(variant => !fs.existsSync(path.join(images, variant)));
   return [
@@ -199,8 +232,8 @@ function assertKnownSeasons(files, { SEASONS, isSeasonalImage }) {
   stopOn(strays.length ? [['image de fête sans fête unique', strays]] : []);
 }
 
-/** Répartit les fêtes listées : absentes pour de bon, ou embarquées quand même (proches) */
-function sortSeasons(asked, seasons, today, log) {
+/** Répartit les fêtes listées : absentes pour de bon, ou embarquées (en cours ou proches) */
+function sortSeasons(asked, seasons, { today, within }, log) {
   const known = new Map(seasons.SEASONS.map(season => [season.id, season]));
   const unknown = asked.filter(id => !known.has(id));
   if (unknown.length) {
@@ -210,12 +243,12 @@ function sortSeasons(asked, seasons, today, log) {
   for (const id of asked) {
     const next = nextEdition(known.get(id), today, seasons.seasonDays);
     if (!next) {
-      log(`ATTENTION : ${label(id)} : date inconnue, embarquée par prudence ; retire-la de la liste`);
-    } else if (next.days <= KEEP_WITHIN_DAYS) {
-      const when = next.days === 0 ? 'est en cours' : `commence le ${french(next.start)}, dans ${next.days} jours`;
-      log(`ATTENTION : ${label(id)} ${when} : embarquée ; retire-la de la liste`);
+      log(`ATTENTION : ${label(id)} : date inconnue, embarquée par prudence`);
+    } else if (next.days <= within) {
+      const when = next.days === 0 ? 'en cours' : `commence le ${french(next.start)}, dans ${next.days} jours`;
+      log(`fête embarquée : ${label(id)} (${when})`);
     } else {
-      absent.push({ id, start: next.start, back: next.start - KEEP_WITHIN_DAYS * DAY_MS });
+      absent.push({ id, start: next.start, back: next.start - within * DAY_MS });
     }
   }
   return absent;
@@ -235,9 +268,13 @@ function removeFiles(www, files, absentIds) {
 export async function main(argv, { env = process.env, log = console.log } = {}) {
   const options = parseArgs(argv, env);
   const today = parseToday(options.today);
-  const asked = [...new Set(options.absent.split(',').map(id => id.trim()).filter(Boolean))];
+  const within = parseWithin(options.within);
   const seasons = await loadSeasons(options.www);
-  const absent = sortSeasons(asked, seasons, today, log);
+  const asked =
+    options.absent === EVERY_SEASON
+      ? seasons.SEASONS.map(({ id }) => id)
+      : [...new Set(options.absent.split(',').map(id => id.trim()).filter(Boolean))];
+  const absent = sortSeasons(asked, seasons, { today, within }, log);
   const absentIds = absent.map(({ id }) => id);
 
   // La balise d'abord : sans elle, le jeu demanderait des images qui ne sont plus là
@@ -269,6 +306,12 @@ export async function main(argv, { env = process.env, log = console.log } = {}) 
   log(
     `retiré : ${removed.count} fichiers, ${(removed.bytes / 2 ** 20).toFixed(1)} Mo, ` +
       `${entries} images de la carte`
+  );
+  const [soonest] = absent.toSorted((a, b) => a.start - b.start);
+  log(
+    `PROCHAINE VERSION : ${label(soonest.id)} commence le ${french(soonest.start)} ; sans une ` +
+      `appli construite à partir du ${french(soonest.back)} et publiée avant, le jeu y garde ` +
+      `son dessin classique`
   );
 }
 

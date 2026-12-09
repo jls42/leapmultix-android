@@ -23,8 +23,11 @@ DEVICE=<id> scripts/build-aab.sh   # un autre téléphone que le premier de « a
    enregistrée en Opus (« Une appli plus légère que le site », plus bas).
 2. `node_modules/.bin/cap sync android` (la CLI de Capacitor installée par `npm ci`) : copie
    `www/` dans l'appli.
-3. `scripts/pack-assets.sh` : déplace les images et la voix dans deux packs d'éléments livrés
-   à l'installation (`images_pack`, `voix_pack`, Play Asset Delivery).
+3. `scripts/pack-assets.sh` : déplace les images dans un pack d'éléments livré à l'installation
+   (`images_pack`, Play Asset Delivery) et range la voix de chaque langue dans une ressource de
+   cette langue (`res/raw-<langue>/`, `scripts/pack-voice.py`) : Google Play ne livre à un
+   téléphone que la voix de ses langues, et l'appli sert chaque clip au jeu depuis cette
+   ressource (`VoiceClips.java`).
 4. `./gradlew --no-daemon bundleDebug` : l'AAB de débogage.
 5. bundletool 1.18.3 : les APK du téléphone tirés de l'AAB, comme le ferait le Play Store,
    signés par la clé de débogage standard (`~/.config/.android/debug.keystore`), leur taille,
@@ -39,25 +42,28 @@ l'allègent, sans rien changer au site :
 - **La voix enregistrée est en Opus.** Le site sert ses clips en MP3, que tous les navigateurs
   lisent ; l'appli n'a qu'un lecteur, celui d'Android, qui lit l'Opus. Les mêmes clips,
   convertis à 24 kb/s, pèsent près de trois fois moins. Ils se préparent une fois dans le dépôt
-  des voix, depuis le dépôt du jeu (`node scripts/voice/opus.mjs --out <dépôt des voix>`), et
-  après chaque nouvelle phrase enregistrée. La construction ne convertit rien : elle prend les
-  clips prêts, et s'arrête si l'un manque ou a changé (`scripts/check-voice-clips.py` compare
-  ensuite le site embarqué au manifeste des clips).
-- **Une fête lointaine n'est pas embarquée.** Les images de chaque fête (personnages costumés,
-  fonds, logos) pèsent une soixantaine de Mo. `scripts/drop-seasons.mjs` retire celles des
-  fêtes de la liste `FETES_ABSENTES` (« halloween » sans elle) et écrit dans `index.html`
-  quelles fêtes manquent : le jeu ne demande alors aucune de leurs images, et garde ses
-  couleurs et ses dessins ordinaires si l'appli n'a pas été mise à jour à temps.
-  - **Pour ne pas l'oublier** : une fête de la liste qui est en cours, ou qui commence dans
-    183 jours au plus, est embarquée quand même, et le journal de la construction le dit.
-    Halloween (24 octobre) manque donc à une appli construite avant le 24 avril, et revient
-    de lui-même dans toute appli construite ensuite.
-  - `FETES_ABSENTES=halloween,lunarnewyear scripts/build-aab.sh main` retire deux fêtes ;
-    `FETES_ABSENTES= scripts/build-aab.sh main` (liste vide) les embarque toutes. Les
-    identifiants sont ceux de `js/core/seasons.js` du jeu ; un identifiant inconnu arrête la
-    construction.
-  - Publier une version de l'appli dans les six mois qui précèdent une fête suffit à la
-    faire revenir chez les joueurs.
+  des voix, depuis le dépôt du jeu (`node scripts/voice/opus.mjs --out <dépôt des voix>
+  --lang <langue>`), et après chaque nouvelle phrase enregistrée. La construction ne convertit
+  rien : elle prend les clips prêts, et s'arrête si l'un manque ou a changé
+  (`scripts/check-voice-clips.py` compare ensuite le site embarqué au manifeste des clips).
+  Elle embarque la voix des langues que le jeu ouvre et pour lesquelles il en a une
+  (`scripts/voice-languages.sh`, lu dans `js/core/languages.js` de la branche) : une langue
+  encore fermée n'entre pas dans l'appli, même enregistrée.
+- **Une seule fête à la fois.** Les images de chaque fête (personnages costumés, fonds,
+  logos) pèsent environ 70 Mo. `scripts/drop-seasons.mjs` ne garde que celles de la fête en
+  cours et des fêtes qui commencent dans 14 jours au plus, et écrit dans `index.html` quelles
+  fêtes manquent : le jeu ne demande alors aucune de leurs images, et garde ses couleurs et
+  ses dessins ordinaires pendant une fête que l'appli n'a pas.
+  - **Une version par fête.** Le journal de la construction donne la date de la fête
+    suivante et le premier jour où une construction l'embarque (ligne « PROCHAINE
+    VERSION ») : publier cette version avant le début de la fête, examen de Google compris.
+    Sans elle, le jeu reste en dessin classique pendant cette fête.
+  - Du 13 au 26 décembre, une construction embarque Noël et le Nouvel An, qui se suivent
+    sans un jour d'écart : la version pèse alors une fête de plus.
+  - `FETES_PROCHES_JOURS=30 scripts/build-aab.sh main` allonge le délai ;
+    `FETES_ABSENTES= scripts/build-aab.sh main` (liste vide) embarque toutes les fêtes, et
+    `FETES_ABSENTES=halloween` ne retire que celle-là (hors de ce délai). Les identifiants
+    sont ceux de `js/core/seasons.js` du jeu ; un identifiant inconnu arrête la construction.
 
 ## Construire sans la voix enregistrée
 
@@ -71,8 +77,9 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 - C'est un choix à dire, jamais deviné : un dépôt des voix introuvable ne produit pas en silence
   une appli sans voix.
-- Le pack de voix existe toujours (il est déclaré dans le build), avec une simple note à la place
-  des clips, qui pèsent environ 190 Mo dans l'appli complète (489 Mo quand ils étaient en MP3).
+- L'appli ne porte alors que la ressource de voix sans langue (`res/raw/`, suivie par git, sans
+  aucun clip) ; dans l'appli complète, la voix pèse environ 70 Mo par langue (489 Mo pour les
+  trois quand les clips étaient en MP3).
 - Dans cette appli, le jeu lit avec la synthèse vocale du téléphone (plugin `LeapMultixSpeech`,
   ci-dessous) : la page de l'appli n'a pas celle d'un navigateur.
 - `scripts/build-release.sh` refuse `SANS_VOIX=1`, et vérifie dans l'AAB produit que chacune des
@@ -156,10 +163,17 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
 - **Textes propres à l'appli** (`scripts/app-texts.py`, appelé par `bundle-www.sh`) : l'écran
   « Politique de confidentialité » montre la politique de l'appli (`confidentialite-android.html`
   du site, la même que sur la fiche Google Play), les mentions légales disent qu'elles décrivent
-  le site, et les textes qui parlent du site décrivent l'appli, en fr, en et es (questions
-  fréquentes : hors ligne, écrans, données, voix ; voix d'« À propos » ; note de confidentialité
-  de l'accueil). Les données pour moteurs de recherche (JSON-LD) partent. Le script échoue si un
-  texte attendu ne se trouve plus dans le site, ou si une phrase du site reste dans la page.
+  le site, et les textes qui parlent du site décrivent l'appli, dans chaque langue du jeu
+  (questions fréquentes : hors ligne, écrans, données, voix ; voix d'« À propos » ; note de
+  confidentialité de l'accueil). Le français, l'anglais, l'espagnol et le portugais sont
+  écrits dans le script ; chaque autre langue a son fichier `scripts/app-texts/<langue>.json`.
+  Une langue à voix enregistrée (allemand, italien, japonais, coréen) y décrit sa voix et
+  ajoute `phone_voice` ; les autres disent que le jeu y lit avec la voix du téléphone.
+  `bundle-www.sh` lui donne les langues dont l'appli embarque la voix : il échoue si l'une ne
+  décrit pas sa voix, ou si une langue sans voix dans l'appli en promet une. Les données pour
+  moteurs de recherche (JSON-LD) partent. Le script échoue si un texte attendu ne se trouve plus dans
+  le site, si une phrase du site reste dans la page, ou si une langue du site n'a pas ses
+  textes de l'appli.
 - **« Sauvegarde des joueurs »** : la WebView ne télécharge rien, alors le site confie le
   fichier à l'appli (plugin `LeapMultixFiles`, `FilesPlugin.java`), qui ouvre la fenêtre
   « Enregistrer sous » d'Android et écrit dans le fichier choisi, sans autorisation à demander.

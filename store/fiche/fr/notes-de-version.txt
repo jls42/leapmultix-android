@@ -1,1 +1,1 @@
-La voix lit maintenant le calcul dans les jeux d'Arcade : écoute la question, puis réponds ! Toujours sept mini-jeux, sans publicité, sans compte et sans Internet.
+Première version publique. LeapMultix fait travailler les tables et le calcul mental aux enfants de 6 à 12 ans : six modes de jeu et sept mini-jeux. Dix langues, chacune avec sa voix enregistrée : l'appli installe la voix de la langue du téléphone, les autres se téléchargent depuis l'écran « Langue ». Sans compte, et on y joue sans Internet.

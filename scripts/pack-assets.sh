@@ -1,8 +1,10 @@
 #!/bin/bash
-# Après `cap sync android` (scripts/build-aab.sh) : déplace les images et les voix du site copié dans l'appli vers
-# leurs packs de ressources (Play Asset Delivery, install-time), au même chemin sous public/.
+# Après `cap sync android` (scripts/build-aab.sh) : déplace les images du site copié dans l'appli
+# vers leur pack de ressources (Play Asset Delivery, install-time), au même chemin sous public/,
+# et range la voix de chaque langue dans une ressource de cette langue (res/raw-<langue>/,
+# scripts/pack-voice.py) : Google Play ne livre à un téléphone que la voix de ses langues.
 # Le module de base garde le reste (pages, code, sons, polices). Puis : ./gradlew bundleRelease.
-# SANS_VOIX=1 : pas de voix enregistrée (scripts/bundle-www.sh), le pack de voix ne porte qu'une note.
+# SANS_VOIX=1 : pas de voix enregistrée (scripts/bundle-www.sh), aucune ressource de voix par langue.
 set -euo pipefail
 ANDROID=$(cd "$(dirname "$0")/../android" && pwd)
 PUBLIC="$ANDROID/app/src/main/assets/public"
@@ -14,17 +16,20 @@ move() { # <pack> <chemin sous public/>
   mkdir -p "$(dirname "$dest")"
   mv "$PUBLIC/$item" "$dest"
 }
-rm -rf "$ANDROID/images_pack/src" "$ANDROID/voix_pack/src"
+RES="$ANDROID/app/src/main/res"
+rm -rf "$ANDROID/images_pack/src"
+# Les voix d'une construction précédente (res/raw-<langue>/) ; res/raw/, suivi par git, reste
+find "$RES" -mindepth 1 -maxdepth 1 -type d -name 'raw-*' -exec rm -rf {} +
 move images_pack assets/generated-images
 move images_pack img
 if [[ "${SANS_VOIX:-}" = 1 ]]; then
-  # Appli construite sans voix enregistrée : le pack existe toujours (il est déclaré dans le
-  # build), avec un seul fichier qui le dit
+  # Appli construite sans voix enregistrée : seule la ressource sans langue (res/raw/), vide
   [[ ! -e "$PUBLIC/voice" ]] || { echo "SANS_VOIX=1, mais le site embarque des voix" >&2; exit 1; }
-  mkdir -p "$ANDROID/voix_pack/src/main/assets/public/voice"
-  printf '{ "voix": "aucune voix enregistrée dans cette appli (SANS_VOIX=1)" }\n' \
-    > "$ANDROID/voix_pack/src/main/assets/public/voice/absente.json"
 else
-  move voix_pack voice
+  [[ -s "$PUBLIC/voice/index.json" ]] || { echo "absent : voice/index.json" >&2; exit 1; }
+  python3 -I "$(dirname "$0")/pack-voice.py" "$PUBLIC/voice" "$RES"
+  # Les clips sont rangés : le site copié ne garde que l'index, que le jeu lit pour savoir
+  # quelles voix existent (l'appli sert chaque clip depuis sa ressource : VoiceClips.java)
+  find "$PUBLIC/voice" -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
 fi
-du -sh "$PUBLIC" "$ANDROID/images_pack/src" "$ANDROID/voix_pack/src"
+du -sh "$PUBLIC" "$ANDROID/images_pack/src" "$RES"

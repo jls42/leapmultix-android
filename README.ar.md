@@ -60,16 +60,16 @@
 ## نظرة عامة
 
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="الشاشة الرئيسية: اختيار العملية ووضع اللعب" />
-  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="وضع الاختبار يشرح العملية الحسابية بعد إجابة خاطئة" />
-  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: قيادة سيارة الكارت في مسار الإجابة الصحيحة" />
-  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="وضع المغامرة: عشرة مستويات تُفتح تباعًا" />
+  <img src="store/fiche/captures/ar/telephone/01-accueil.jpg" width="23%" alt="الشاشة الرئيسية: اختيار العملية ووضع اللعب" />
+  <img src="store/fiche/captures/ar/telephone/02-quiz-erreur.jpg" width="23%" alt="وضع الاختبار يشرح العملية الحسابية بعد إجابة خاطئة" />
+  <img src="store/fiche/captures/ar/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: قيادة سيارة الكارت في مسار الإجابة الصحيحة" />
+  <img src="store/fiche/captures/ar/telephone/03-aventure-menu.jpg" width="23%" alt="وضع المغامرة: عشرة مستويات تُفتح تباعًا" />
 </p>
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="قائمة الأركيد وألعابها المصغرة السبع" />
-  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop: لمس الوحش الذي يحمل الإجابة الصحيحة" />
-  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="وضع الاستكشاف: جدول وعملياته الحسابية" />
-  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="وضع التحدي: سباق مع الزمن" />
+  <img src="store/fiche/captures/ar/telephone/04-arcade-menu.jpg" width="23%" alt="قائمة الأركيد وألعابها المصغرة السبع" />
+  <img src="store/fiche/captures/ar/telephone/06-multipop.jpg" width="23%" alt="MultiPop: لمس الوحش الذي يحمل الإجابة الصحيحة" />
+  <img src="store/fiche/captures/ar/telephone/09-decouverte-table.jpg" width="23%" alt="وضع الاستكشاف: جدول وعملياته الحسابية" />
+  <img src="store/fiche/captures/ar/telephone/10-defi-question.jpg" width="23%" alt="وضع التحدي: سباق مع الزمن" />
 </p>
 
 هذه لقطات شاشة صفحة التطبيق على Google Play، مأخوذة من محتوى التطبيق. وهي متوفرة

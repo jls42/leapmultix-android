@@ -22,6 +22,8 @@ CLAUDE.local.md
 .claude/settings.local.json
 # Contenu des packs de ressources : déplacé depuis www/ par scripts/pack-assets.sh
 android/images_pack/src/
-android/voix_pack/src/
+android/app/src/main/res/raw-*/
 android/images_pack/build/
-android/voix_pack/build/
+# Fichiers compilés de Python (un essai qui importe un script en crée)
+__pycache__/
+*.pyc

@@ -1,0 +1,22 @@
+{
+  "texts": {
+    "faq_a3": "Tak: cała gra jest w aplikacji. 6 trybów, 7 minigier, efekty dźwiękowe i filmy działają bez internetu. W tym języku gra czyta głosem urządzenia. Postępy są zapisywane na urządzeniu.",
+    "faq_a5": "Oczywiście! LeapMultix jest dopasowany do każdego ekranu: telefonu i tabletu. Interfejs automatycznie dostosowuje się do wielkości ekranu.",
+    "faq_a6": "Tak. Postępy dziecka zostają na urządzeniu, bez konta i bez adresu e-mail: aplikacja nie przekazuje ich ani wydawcy, ani osobom trzecim. Nie prowadzi pomiaru odwiedzin i nie wyświetla żadnych reklam. Gra nie łączy się z żadnym serwerem; aplikacja kontaktuje się tylko z Google Play: przy uruchomieniu, żeby sprawdzić, czy jest nowsza wersja, oraz żeby pobrać głos innego języka, po wyrażeniu na to zgody.",
+    "faq_a8": "W tym języku gra czyta głosem syntetycznym urządzenia. Dla innych języków istnieją nagrane głosy: Lucie po francusku (stworzona za pomocą ElevenLabs), Sulafat po angielsku, hiszpańsku i portugalsku (stworzona za pomocą Google Cloud Text-to-Speech). Po przełączeniu gry na jeden z tych języków aplikacja proponuje pobranie jego głosu z Google Play. Zdania są nagrane wcześniej: podczas gry aplikacja nic nie wysyła do tych usług.",
+    "about_features_voice": "Czytanie na głos: głos urządzenia w tym języku; nagrane głosy po francusku (Lucie), angielsku, hiszpańsku i portugalsku (Sulafat)",
+    "privacy_info_text": "Twoje postępy i ustawienia są zapisywane na tym urządzeniu.",
+    "players_backup_hint": "Gracze są zapisani w tej aplikacji, na tym urządzeniu. Warto zapisać ich także w pliku: można ich będzie odzyskać, gdy aplikacja zostanie odinstalowana, albo wczytać na innym urządzeniu."
+  },
+  "messages": {
+    "save_failed": "Urządzenie nie pozwala na zapis: nic nie zostało zapisane (brak miejsca).",
+    "trash_failed": "Nie udało się usunąć gracza „{name}”: na urządzeniu brakuje miejsca.",
+    "import_storage_full": "Na urządzeniu brakuje miejsca: nie dodano żadnego gracza.",
+    "video_not_supported": "Twoje urządzenie nie może odtworzyć tego filmu."
+  },
+  "voice_off": [
+    "Po odznaczeniu gra czyta głosem urządzenia.",
+    "Po odznaczeniu gra nie czyta już na głos."
+  ],
+  "browser_words": ["przeglądarka", "przeglądarki", "przeglądarce", "przeglądarkę", "przeglądarką"]
+}

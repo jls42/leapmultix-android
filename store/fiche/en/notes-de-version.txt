@@ -1,1 +1,1 @@
-The voice now reads the calculation aloud in Arcade games: listen to the question, then answer! Still seven mini-games, with no ads, no account, and no Internet.
+First public release. LeapMultix helps children aged 6 to 12 practice times tables and mental math: six game modes and seven mini-games. Ten languages, each with its recorded voice: the app installs the voice of your phone's language, and the others can be downloaded from the “Language” screen. No account needed, and it plays without Internet.

@@ -60,16 +60,16 @@ Android 앱(`org.jls42.leapmultix`)으로 만듭니다. 현재 Google Play 출�
 ## 미리 보기
 
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="시작 화면: 연산과 게임 모드 선택" />
-  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="퀴즈: 오답을 선택하면 계산 과정을 설명" />
-  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: 정답이 있는 차선으로 카트 운전" />
-  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="모험: 차례로 잠금 해제하는 열 개의 단계" />
+  <img src="store/fiche/captures/ko/telephone/01-accueil.jpg" width="23%" alt="시작 화면: 연산과 게임 모드 선택" />
+  <img src="store/fiche/captures/ko/telephone/02-quiz-erreur.jpg" width="23%" alt="퀴즈: 오답을 선택하면 계산 과정을 설명" />
+  <img src="store/fiche/captures/ko/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: 정답이 있는 차선으로 카트 운전" />
+  <img src="store/fiche/captures/ko/telephone/03-aventure-menu.jpg" width="23%" alt="모험: 차례로 잠금 해제하는 열 개의 단계" />
 </p>
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="아케이드 메뉴와 일곱 가지 미니 게임" />
-  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop: 정답을 들고 있는 몬스터 터치" />
-  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="탐구: 구구단과 계산식" />
-  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="도전: 시간과의 경주" />
+  <img src="store/fiche/captures/ko/telephone/04-arcade-menu.jpg" width="23%" alt="아케이드 메뉴와 일곱 가지 미니 게임" />
+  <img src="store/fiche/captures/ko/telephone/06-multipop.jpg" width="23%" alt="MultiPop: 정답을 들고 있는 몬스터 터치" />
+  <img src="store/fiche/captures/ko/telephone/09-decouverte-table.jpg" width="23%" alt="탐구: 구구단과 계산식" />
+  <img src="store/fiche/captures/ko/telephone/10-defi-question.jpg" width="23%" alt="도전: 시간과의 경주" />
 </p>
 
 앱의 실제 화면을 촬영한 Google Play 스토어 페이지용 스크린샷입니다. 프랑스어, 영어, 스페인어로

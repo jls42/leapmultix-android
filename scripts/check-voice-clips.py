@@ -3,18 +3,17 @@
 
     check-voice-clips.py <www/voice> <dépôt des voix>/opus
 
-Pour chacune des trois langues, l'index du site (index.json) doit annoncer le format « opus »,
-et le dossier de la version annoncée doit contenir exactement les clips du manifeste Opus de
-cette version (opus/<langue>/<version>.json), en fichiers .ogg, sans rien d'autre.
+Pour chaque langue que l'index du site (index.json) annonce, et il doit en annoncer au moins
+une (bundle-www.sh a vérifié qu'il annonce exactement les langues dont l'appli embarque la
+voix), l'index doit dire le format « opus », et le dossier de la version annoncée doit contenir
+exactement les clips du manifeste Opus de cette version (opus/<langue>/<version>.json), en
+fichiers .ogg, sans rien d'autre.
 Code de sortie 0 : tout y est. 1 : un écart, dit sur la sortie d'erreur.
 """
 
 import json
 import sys
 from pathlib import Path
-
-LANGUAGES = ("fr", "en", "es")
-
 
 def language_gaps(site, opus, lang, entry):
     """Écarts d'une langue : phrases prêtes à afficher, liste vide quand tout y est."""
@@ -46,10 +45,13 @@ def folder_gaps(manifest, folder, voice, version):
 def main() -> int:
     site, opus = (Path(arg) for arg in sys.argv[1:3])
     languages = json.loads((site / "index.json").read_text(encoding="utf-8"))["languages"]
+    if not languages:
+        print("voix : l'index du site n'annonce aucune langue", file=sys.stderr)
+        return 1
     gaps = [
         gap
-        for lang in LANGUAGES
-        for gap in language_gaps(site, opus, lang, languages.get(lang, {}))
+        for lang, entry in languages.items()
+        for gap in language_gaps(site, opus, lang, entry)
     ]
     for gap in gaps:
         print(gap, file=sys.stderr)

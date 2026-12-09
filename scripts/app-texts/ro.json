@@ -1,0 +1,22 @@
+{
+  "texts": {
+    "faq_a3": "Da: tot jocul este în aplicație. Cele 6 moduri, cele 7 jocuri arcade, efectele sonore și videoclipurile funcționează fără internet. În această limbă, jocul citește cu vocea dispozitivului dumneavoastră. Progresul este salvat pe dispozitiv.",
+    "faq_a5": "Sigur că da! LeapMultix este făcut pentru toate ecranele: telefon și tabletă. Interfața se adaptează automat la mărimea ecranului.",
+    "faq_a6": "Da. Progresul copilului dumneavoastră rămâne pe dispozitivul dumneavoastră, fără cont și fără adresă de e-mail: aplicația nu îl transmite nici editorului, nici unui terț. Nu măsoară nicio audiență și nu afișează nicio reclamă. Jocul nu se conectează la niciun server; aplicația comunică doar cu Google Play: la pornire, pentru a afla dacă există o versiune mai nouă, și pentru a descărca vocea unei alte limbi, atunci când acceptați.",
+    "faq_a8": "În această limbă, jocul citește cu vocea sintetică a dispozitivului dumneavoastră. Există voci înregistrate pentru alte limbi: Lucie în franceză (creată cu ElevenLabs), Sulafat în engleză, în spaniolă și în portugheză (creată cu Google Cloud Text-to-Speech). Dacă treceți jocul într-una dintre aceste limbi, aplicația vă propune să îi descărcați vocea din Google Play. Frazele sunt înregistrate dinainte: în timpul unei partide, aplicația nu trimite nimic către aceste servicii.",
+    "about_features_voice": "Citire cu voce tare: vocea dispozitivului în această limbă; voci înregistrate în franceză (Lucie), în engleză, în spaniolă și în portugheză (Sulafat)",
+    "privacy_info_text": "Progresul și preferințele tale sunt salvate pe acest dispozitiv.",
+    "players_backup_hint": "Jucătorii sunt păstrați în această aplicație, pe acest dispozitiv. Salvați-i și într-un fișier: îi veți putea recupera dacă aplicația este dezinstalată sau pe alt dispozitiv."
+  },
+  "messages": {
+    "save_failed": "Dispozitivul refuză să salveze: nimic nu a fost salvat (spațiu insuficient).",
+    "trash_failed": "„{name}” nu a putut fi șters: dispozitivul nu mai are loc.",
+    "import_storage_full": "Dispozitivul nu mai are loc: niciun jucător nu a fost adăugat.",
+    "video_not_supported": "Dispozitivul tău nu poate reda acest videoclip."
+  },
+  "voice_off": [
+    "Când opțiunea este debifată, jocul citește cu vocea dispozitivului.",
+    "Când opțiunea este debifată, jocul nu mai citește cu voce tare."
+  ],
+  "browser_words": ["browser", "browserul"]
+}
