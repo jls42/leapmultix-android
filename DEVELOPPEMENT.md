@@ -23,8 +23,11 @@ DEVICE=<id> scripts/build-aab.sh   # un autre téléphone que le premier de « a
    enregistrée en Opus (« Une appli plus légère que le site », plus bas).
 2. `node_modules/.bin/cap sync android` (la CLI de Capacitor installée par `npm ci`) : copie
    `www/` dans l'appli.
-3. `scripts/pack-assets.sh` : déplace les images et la voix dans deux packs d'éléments livrés
-   à l'installation (`images_pack`, `voix_pack`, Play Asset Delivery).
+3. `scripts/pack-assets.sh` : déplace les images dans un pack d'éléments livré à l'installation
+   (`images_pack`, Play Asset Delivery) et range la voix de chaque langue dans une ressource de
+   cette langue (`res/raw-<langue>/`, `scripts/pack-voice.py`) : Google Play ne livre à un
+   téléphone que la voix de ses langues, et l'appli sert chaque clip au jeu depuis cette
+   ressource (`VoiceClips.java`).
 4. `./gradlew --no-daemon bundleDebug` : l'AAB de débogage.
 5. bundletool 1.18.3 : les APK du téléphone tirés de l'AAB, comme le ferait le Play Store,
    signés par la clé de débogage standard (`~/.config/.android/debug.keystore`), leur taille,
@@ -71,8 +74,9 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 - C'est un choix à dire, jamais deviné : un dépôt des voix introuvable ne produit pas en silence
   une appli sans voix.
-- Le pack de voix existe toujours (il est déclaré dans le build), avec une simple note à la place
-  des clips, qui pèsent environ 190 Mo dans l'appli complète (489 Mo quand ils étaient en MP3).
+- L'appli ne porte alors que la ressource de voix sans langue (`res/raw/`, suivie par git, sans
+  aucun clip) ; dans l'appli complète, la voix pèse environ 70 Mo par langue (489 Mo pour les
+  trois quand les clips étaient en MP3).
 - Dans cette appli, le jeu lit avec la synthèse vocale du téléphone (plugin `LeapMultixSpeech`,
   ci-dessous) : la page de l'appli n'a pas celle d'un navigateur.
 - `scripts/build-release.sh` refuse `SANS_VOIX=1`, et vérifie dans l'AAB produit que chacune des

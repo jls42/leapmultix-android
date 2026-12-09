@@ -22,6 +22,7 @@
          Aucun échange en clair : le jeu est servi à la WebView depuis l'appli elle-même
          (https://localhost), et rien ne se charge en http. -->
     <application
+        android:name="com.google.android.play.core.splitcompat.SplitCompatApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

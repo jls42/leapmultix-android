@@ -1,1 +1,1 @@
-La voz ahora lee el cálculo en los juegos de Arcade: ¡escucha la pregunta y luego responde! Siguen siendo siete minijuegos, sin publicidad, sin cuenta y sin Internet.
+Aplicación mucho más ligera: unos 240 MB en lugar de 600. Solo instala la voz del idioma de tu dispositivo; otro idioma se descarga si lo eliges. Siguen siendo siete minijuegos, sin publicidad, sin cuenta, y se juega sin Internet.
