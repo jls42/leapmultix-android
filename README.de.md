@@ -60,16 +60,16 @@ dasselbe Spiel im Browser spielen: [leapmultix.jls42.org](https://leapmultix.jls
 ## Vorschau
 
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="Die Startseite: Rechenart und Spielmodus auswählen" />
-  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="Das Quiz erklärt die Rechnung nach einem Fehler" />
-  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: das Kart auf die Spur mit der richtigen Antwort lenken" />
-  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="Das Abenteuer: zehn Level nacheinander freischalten" />
+  <img src="store/fiche/captures/de/telephone/01-accueil.jpg" width="23%" alt="Die Startseite: Rechenart und Spielmodus auswählen" />
+  <img src="store/fiche/captures/de/telephone/02-quiz-erreur.jpg" width="23%" alt="Das Quiz erklärt die Rechnung nach einem Fehler" />
+  <img src="store/fiche/captures/de/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo: das Kart auf die Spur mit der richtigen Antwort lenken" />
+  <img src="store/fiche/captures/de/telephone/03-aventure-menu.jpg" width="23%" alt="Das Abenteuer: zehn Level nacheinander freischalten" />
 </p>
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="Das Arcade-Menü mit seinen sieben Minispielen" />
-  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop: das Monster mit der richtigen Antwort antippen" />
-  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="Der Entdeckungsmodus: eine Einmaleinsreihe und ihre Rechenaufgaben" />
-  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="Die Herausforderung: ein Wettlauf gegen die Zeit" />
+  <img src="store/fiche/captures/de/telephone/04-arcade-menu.jpg" width="23%" alt="Das Arcade-Menü mit seinen sieben Minispielen" />
+  <img src="store/fiche/captures/de/telephone/06-multipop.jpg" width="23%" alt="MultiPop: das Monster mit der richtigen Antwort antippen" />
+  <img src="store/fiche/captures/de/telephone/09-decouverte-table.jpg" width="23%" alt="Der Entdeckungsmodus: eine Einmaleinsreihe und ihre Rechenaufgaben" />
+  <img src="store/fiche/captures/de/telephone/10-defi-question.jpg" width="23%" alt="Die Herausforderung: ein Wettlauf gegen die Zeit" />
 </p>
 
 Dies sind die Screenshots des Google-Play-Eintrags, aufgenommen mit den Inhalten der App. Sie sind

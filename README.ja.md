@@ -60,16 +60,16 @@ Android アプリ（`org.jls42.leapmultix`）にパッケージ化します。Go
 ## プレビュー
 
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/01-accueil.jpg" width="23%" alt="ホーム画面：計算の種類とゲームモードを選択" />
-  <img src="store/fiche/captures/en/telephone/02-quiz-erreur.jpg" width="23%" alt="クイズでは間違えた後に計算の解説を表示" />
-  <img src="store/fiche/captures/en/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo：正しい答えのレーンへカートを操作" />
-  <img src="store/fiche/captures/en/telephone/03-aventure-menu.jpg" width="23%" alt="アドベンチャー：順番に解放する10のレベル" />
+  <img src="store/fiche/captures/ja/telephone/01-accueil.jpg" width="23%" alt="ホーム画面：計算の種類とゲームモードを選択" />
+  <img src="store/fiche/captures/ja/telephone/02-quiz-erreur.jpg" width="23%" alt="クイズでは間違えた後に計算の解説を表示" />
+  <img src="store/fiche/captures/ja/telephone/13-multiturbo.jpg" width="23%" alt="MultiTurbo：正しい答えのレーンへカートを操作" />
+  <img src="store/fiche/captures/ja/telephone/03-aventure-menu.jpg" width="23%" alt="アドベンチャー：順番に解放する10のレベル" />
 </p>
 <p align="center">
-  <img src="store/fiche/captures/en/telephone/04-arcade-menu.jpg" width="23%" alt="アーケードメニューと7つのミニゲーム" />
-  <img src="store/fiche/captures/en/telephone/06-multipop.jpg" width="23%" alt="MultiPop：正しい答えを持つモンスターをタップ" />
-  <img src="store/fiche/captures/en/telephone/09-decouverte-table.jpg" width="23%" alt="発見モード：計算表と計算式" />
-  <img src="store/fiche/captures/en/telephone/10-defi-question.jpg" width="23%" alt="チャレンジ：時間との勝負" />
+  <img src="store/fiche/captures/ja/telephone/04-arcade-menu.jpg" width="23%" alt="アーケードメニューと7つのミニゲーム" />
+  <img src="store/fiche/captures/ja/telephone/06-multipop.jpg" width="23%" alt="MultiPop：正しい答えを持つモンスターをタップ" />
+  <img src="store/fiche/captures/ja/telephone/09-decouverte-table.jpg" width="23%" alt="発見モード：計算表と計算式" />
+  <img src="store/fiche/captures/ja/telephone/10-defi-question.jpg" width="23%" alt="チャレンジ：時間との勝負" />
 </p>
 
 これらは、アプリの内容を撮影した Google Play 掲載ページ用のスクリーンショットです。
