@@ -41,7 +41,8 @@ import com.google.android.play.core.splitcompat.SplitCompat;
  * leurs requêtes par le même chemin : les deux sont branchés (serveVoice).
  *
  * Mise à jour : une fois l'image de bienvenue partie, Google Play propose la version plus récente
- * s'il y en a une (UpdatePrompt).
+ * s'il y en a une, sur son propre écran ; une mise à jour acceptée puis interrompue reprend au
+ * retour au premier plan (UpdatePrompt).
  */
 public class MainActivity extends BridgeActivity {
 
@@ -67,6 +68,13 @@ public class MainActivity extends BridgeActivity {
         super.attachBaseContext(base);
         // Les ressources d'une langue téléchargée après l'installation (la voix : VoiceLanguages)
         SplitCompat.installActivity(this);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Mise à jour acceptée, puis appli quittée pendant l'écran de Google Play : elle reprend
+        if (updatePrompt != null) updatePrompt.resumeIfStalled();
     }
 
     @Override

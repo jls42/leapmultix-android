@@ -30,6 +30,12 @@ android {
         warningsAsErrors = true
         abortOnError = true
     }
+    // Tests : le faux gestionnaire de mise à jour de Google Play (FakeAppUpdateManager, test de
+    // UpdatePrompt) touche à des classes d'Android (Intent, Context) ; hors téléphone, elles
+    // rendent des valeurs vides au lieu d'échouer
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "org.jls42.leapmultix"
@@ -95,6 +101,9 @@ dependencies {
     // bibliothèque de Google Play qui télécharge les ressources d'une langue à la demande
     implementation "com.google.android.play:feature-delivery:$playFeatureDeliveryVersion"
     testImplementation "junit:junit:$junitVersion"
+    // Test de UpdatePrompt : le faux Play Store a besoin d'un PendingIntent, que les classes
+    // d'Android hors téléphone ne fabriquent pas (PendingIntent.getBroadcast simulé)
+    testImplementation "org.mockito:mockito-core:$mockitoVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
