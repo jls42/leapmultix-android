@@ -1,6 +1,6 @@
 O LeapMultix ajuda crianças de 6 a 12 anos a dominar as quatro operações: multiplicação, adição, subtração e divisão. A operação é escolhida na tela inicial, e depois cada um aprende do seu jeito.
 
-Um jogo multilíngue: nove idiomas, cada um com sua voz gravada (português, francês, inglês, espanhol, alemão, italiano, árabe, japonês e coreano).
+Um jogo multilíngue: dez idiomas, cada um com sua voz gravada (português, francês, inglês, espanhol, alemão, italiano, híndi, árabe, japonês e coreano).
 
 SEIS MODOS DE JOGO
 • Descoberta: cada tabuada aparece em pontos, em saltos ou em contagem, com a sua dica.
