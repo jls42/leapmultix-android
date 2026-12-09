@@ -1,5 +1,7 @@
 LeapMultix ayuda a los niños de 6 a 12 años a dominar las cuatro operaciones: multiplicación, suma, resta y división. La operación se elige en la pantalla de inicio, y cada uno aprende a su manera.
 
+Un juego multilingüe: nueve idiomas, cada uno con su voz grabada (español, francés, inglés, portugués, alemán, italiano, árabe, japonés y coreano).
+
 SEIS MODOS DE JUEGO
 • Descubrimiento: cada tabla se muestra con puntos, saltos o conteo, con su truco.
 • Quiz: preguntas con opciones, y la explicación del cálculo después de cada error.
@@ -13,7 +15,6 @@ MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal y MultiTu
 
 PARA LOS NIÑOS
 • Cinco personajes: el zorro, el panda, el unicornio, el dragón y el astronauta, algunos se desbloquean con las monedas ganadas jugando.
-• Nueve idiomas, cada uno con su voz grabada: español, francés, inglés, portugués, alemán, italiano, árabe, japonés y coreano.
 • Temas de color claros y oscuros, y un aire de fiesta en Halloween, Navidad y Año Nuevo.
 • Los cálculos que cuestan vuelven más a menudo.
 
