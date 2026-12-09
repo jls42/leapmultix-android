@@ -54,11 +54,11 @@ echo "non débogable"
 # Taille de chaque module (fichiers décompressés) : base (avec la voix), images_pack
 unzip -l "$AAB" | awk 'NF == 4 && $4 ~ "/" { split($4, p, "/"); size[p[1]] += $1 }
   END { for (m in size) if (m != "META-INF" && m != "BUNDLE-METADATA") printf "%-12s %6.1f Mo\n", m, size[m] / 1048576 }' | sort
-# Voix enregistrée : rangée par langue dans le module de base (res/raw-<langue>/). Les trois
+# Voix enregistrée : rangée par langue dans le module de base (res/raw-<langue>/). Toutes les
 # langues y sont, avec tous les clips du site préparé (www/), relus octet pour octet (un site ou
 # des ressources repris par SKIP_SITE=1 pourraient venir d'une construction sans voix), et
 # aucun clip n'est resté en fichier séparé : l'appli n'embarque que l'Opus rangé
-for lang in fr en es; do
+for lang in fr en es pt; do
   [[ -d "www/voice/$lang" ]] || { echo "Voix enregistrée absente du site préparé ($lang)" >&2; exit 1; }
 done
 python3 -I scripts/check-voice-bundle.py "$AAB" www/voice

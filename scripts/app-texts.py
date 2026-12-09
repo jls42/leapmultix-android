@@ -46,13 +46,13 @@ TEXTS = {
         "faq_a5": "Absolument ! LeapMultix est fait pour tous les écrans : téléphone et tablette. "
         "L'interface s'adapte automatiquement à la taille de l'écran.",
         "faq_a8": "Une voix de synthèse enregistrée, livrée avec l'appli dans la langue de "
-        "votre appareil : Lucie en français (créée avec ElevenLabs), Sulafat en anglais et en "
-        "espagnol (créée avec Google Cloud Text-to-Speech). Si vous mettez le jeu dans une "
-        "autre langue, l'appli propose de télécharger sa voix depuis Google Play. Les phrases "
-        "sont enregistrées à l'avance : pendant une partie, l'appli n'envoie rien à ces "
-        "services.",
+        "votre appareil : Lucie en français (créée avec ElevenLabs), Sulafat en anglais, en "
+        "espagnol et en portugais (créée avec Google Cloud Text-to-Speech). Si vous mettez le "
+        "jeu dans une autre langue, l'appli propose de télécharger sa voix depuis Google Play. "
+        "Les phrases sont enregistrées à l'avance : pendant une partie, l'appli n'envoie rien "
+        "à ces services.",
         "about_features_voice": "Lecture à voix haute : voix enregistrées (Lucie en français, "
-        "Sulafat en anglais et en espagnol)",
+        "Sulafat en anglais, en espagnol et en portugais)",
         "privacy_info_text": "Ta progression et tes préférences sont sauvegardées sur cet "
         "appareil.",
         "players_backup_hint": "Les joueurs sont gardés dans cette appli, sur cet appareil. "
@@ -73,12 +73,12 @@ TEXTS = {
         "faq_a5": "Absolutely! LeapMultix is made for all screens: phone and tablet. The "
         "interface adapts automatically to the screen size.",
         "faq_a8": "A recorded synthetic voice, delivered with the app in your device's "
-        "language: Lucie in French (made with ElevenLabs), Sulafat in English and Spanish "
-        "(made with Google Cloud Text-to-Speech). If you switch the game to another language, "
-        "the app offers to download its voice from Google Play. The sentences are recorded in "
-        "advance: during a game, the app sends nothing to these services.",
+        "language: Lucie in French (made with ElevenLabs), Sulafat in English, Spanish and "
+        "Portuguese (made with Google Cloud Text-to-Speech). If you switch the game to another "
+        "language, the app offers to download its voice from Google Play. The sentences are "
+        "recorded in advance: during a game, the app sends nothing to these services.",
         "about_features_voice": "Read-aloud with recorded voices (Lucie in French, Sulafat in "
-        "English and Spanish)",
+        "English, Spanish and Portuguese)",
         "privacy_info_text": "Your progress and preferences are saved on this device.",
         "players_backup_hint": "Players are kept in this app, on this device. Save them to a "
         "file too: you can bring them back if the app is uninstalled, or on another device.",
@@ -97,16 +97,41 @@ TEXTS = {
         "faq_a5": "¡Absolutamente! LeapMultix está hecho para todas las pantallas: teléfono y "
         "tableta. La interfaz se adapta automáticamente al tamaño de la pantalla.",
         "faq_a8": "Una voz sintética grabada, entregada con la aplicación en el idioma de tu "
-        "dispositivo: Lucie en francés (creada con ElevenLabs) y Sulafat en inglés y en español "
-        "(creada con Google Cloud Text-to-Speech). Si pones el juego en otro idioma, la "
-        "aplicación propone descargar su voz desde Google Play. Las frases se graban de "
-        "antemano: durante una partida, la aplicación no envía nada a estos servicios.",
+        "dispositivo: Lucie en francés (creada con ElevenLabs) y Sulafat en inglés, en español "
+        "y en portugués (creada con Google Cloud Text-to-Speech). Si pones el juego en otro "
+        "idioma, la aplicación propone descargar su voz desde Google Play. Las frases se graban "
+        "de antemano: durante una partida, la aplicación no envía nada a estos servicios.",
         "about_features_voice": "Lectura en voz alta con voces grabadas (Lucie en francés, "
-        "Sulafat en inglés y en español)",
+        "Sulafat en inglés, en español y en portugués)",
         "privacy_info_text": "Tu progreso y preferencias se guardan en este dispositivo.",
         "players_backup_hint": "Los jugadores se guardan en esta aplicación, en este "
         "dispositivo. Guárdalos también en un archivo: podrás recuperarlos si se desinstala la "
         "aplicación o en otro dispositivo.",
+    },
+    "pt": {
+        "faq_a3": "Sim: o jogo inteiro está no aplicativo. Os 6 modos, os 7 jogos de arcade, os "
+        "efeitos sonoros, a voz gravada do idioma do seu aparelho e os vídeos funcionam sem "
+        "internet. A voz de outro idioma é baixada uma única vez, se você aceitar, e depois "
+        "também funciona sem internet. O progresso fica salvo no aparelho.",
+        "faq_a6": "Sim. O progresso da criança fica no seu aparelho, sem conta nem endereço de "
+        "e-mail: o aplicativo não o envia nem ao desenvolvedor nem a terceiros. Ele não mede "
+        "nenhuma audiência e não mostra nenhum anúncio. O jogo não se conecta a nenhum "
+        "servidor; o aplicativo só se comunica com o Google Play: ao abrir, para saber se "
+        "existe uma versão mais recente, e para baixar a voz de outro idioma quando você aceita.",
+        "faq_a5": "Com certeza! O LeapMultix é feito para todas as telas: celular e tablet. A "
+        "interface se adapta automaticamente ao tamanho da tela.",
+        "faq_a8": "Uma voz sintética gravada, que vem com o aplicativo no idioma do seu "
+        "aparelho: Lucie em francês (criada com ElevenLabs), Sulafat em inglês, em espanhol e "
+        "em português (criada com Google Cloud Text-to-Speech). Se você colocar o jogo em outro "
+        "idioma, o aplicativo oferece baixar a voz dele pelo Google Play. As frases são "
+        "gravadas com antecedência: durante uma partida, o aplicativo não envia nada a esses "
+        "serviços.",
+        "about_features_voice": "Leitura em voz alta: vozes gravadas (Lucie em francês, Sulafat "
+        "em inglês, em espanhol e em português)",
+        "privacy_info_text": "Seu progresso e suas preferências ficam salvos neste aparelho.",
+        "players_backup_hint": "Os jogadores ficam guardados neste aplicativo, neste aparelho. "
+        "Salve-os também em um arquivo: você poderá recuperá-los se o aplicativo for "
+        "desinstalado, ou em outro aparelho.",
     },
 }
 
@@ -133,6 +158,12 @@ MESSAGES = {
         "import_storage_full": "El dispositivo no tiene espacio: no se ha añadido ningún jugador.",
         "video_not_supported": "Tu dispositivo no puede reproducir este vídeo.",
     },
+    "pt": {
+        "save_failed": "O aparelho se recusa a salvar: nada foi salvo (falta de espaço).",
+        "trash_failed": "Não foi possível excluir “{name}”: o aparelho está sem espaço.",
+        "import_storage_full": "O aparelho está sem espaço: nenhum jogador foi adicionado.",
+        "video_not_supported": "Seu aparelho não consegue reproduzir este vídeo.",
+    },
 }
 # La page de l'appli n'a pas de synthèse vocale (speechSynthesis absent de la WebView d'Android,
 # mesuré sur téléphone). Un site qui sait demander la voix du téléphone à l'appli (plugin
@@ -152,6 +183,10 @@ PHONE_VOICE = {
         "faq_a8": " Para usar la voz del dispositivo, desmarca «Voz grabada» en Personalización.",
         "about_features_voice": " o la voz del dispositivo",
     },
+    "pt": {
+        "faq_a8": " Para usar a voz do aparelho, desmarque “Voz gravada” na Personalização.",
+        "about_features_voice": " ou voz do aparelho",
+    },
 }
 # Avec un site plus ancien, rien n'est lu une fois « Voix enregistrée » décochée : la fin de
 # chaque explication de ce réglage (une par fournisseur de voix) le dit.
@@ -162,8 +197,12 @@ VOICE_OFF = {
            "When unchecked, the game no longer reads aloud."),
     "es": ("Desmarcada, el juego lee con la voz del dispositivo.",
            "Desmarcada, el juego ya no lee en voz alta."),
+    "pt": ("Desmarcada, o jogo lê com a voz do aparelho.",
+           "Desmarcada, o jogo não lê mais em voz alta."),
 }
-DEVICE_VOICE = re.compile(r"voix de\s+l.appareil|device.s voice|voz del dispositivo", re.I)
+DEVICE_VOICE = re.compile(
+    r"voix de\s+l.appareil|device.s voice|voz del dispositivo|voz do aparelho", re.I
+)
 # Seul texte qui peut encore nommer le navigateur : celui du bouton de refus de la mesure
 # d'audience, que la politique de l'appli n'affiche pas
 BROWSER_WORD = re.compile(r"navigateur|browser|navegador", re.I)
