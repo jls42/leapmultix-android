@@ -42,9 +42,11 @@
 
         <!-- Aucune orientation imposée : le jeu a une mise en page pour le téléphone tenu droit et
              une pour le téléphone tourné (css/landscape-phone.css du site). Une rotation ne
-             recrée pas l'activité (configChanges) : la partie en cours continue. -->
+             recrée pas l'activité (configChanges) : la partie en cours continue. Un changement de
+             langue non plus (locale, avec layoutDirection qui l'accompagne toujours) : la voix
+             d'une langue peut passer par la langue de l'appli (AppLanguageRoute). -->
         <activity
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"

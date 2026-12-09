@@ -23,8 +23,10 @@ import java.util.Map;
  * jeu dans une autre langue (ou dont le téléphone n'est ni en français, ni en anglais, ni en
  * espagnol) obtient sa voix par ce téléchargement, une fois, quand il l'accepte dans le jeu.
  *
- * Une seule demande à la fois par langue. Chaque changement (téléchargement, arrivée, échec)
- * est dit à l'écouteur, qui le transmet au jeu (VoicePlugin).
+ * Une seule demande à Google Play à la fois (DownloadQueue). Quand Google Play refuse en disant
+ * que l'appli ne lui appartient pas, la voix est demandée par la langue de l'appli
+ * (AppLanguageRoute). Chaque changement (téléchargement, arrivée, échec) est dit à l'écouteur,
+ * qui le transmet au jeu (VoicePlugin).
  */
 final class VoiceLanguages {
 
@@ -46,12 +48,16 @@ final class VoiceLanguages {
 
     private final SplitInstallManager manager;
     private final Map<String, Integer> pending = new HashMap<>();
+    /** Une seule demande à Google Play à la fois : les autres attendent leur tour */
+    private final DownloadQueue queue = new DownloadQueue();
+    private final AppLanguageRoute route;
     private final Handler main = new Handler(Looper.getMainLooper());
     private Listener listener = (lang, state, percent, errorCode) -> {};
     private WeakReference<Activity> activity = new WeakReference<>(null);
 
     VoiceLanguages(Context app) {
         this.manager = SplitInstallManagerFactory.create(app);
+        this.route = new AppLanguageRoute(app);
         manager.registerListener(this::onState);
     }
 
@@ -105,12 +111,22 @@ final class VoiceLanguages {
      * @return faux quand rien n'a été lancé (déjà là, ou demande en cours)
      */
     boolean download(String lang, boolean installed) {
+        boolean now;
         synchronized (this) {
             if (!shouldRequest(installed, pending.containsKey(lang))) return false;
             pending.put(lang, 0);
+            now = queue.request(lang);
         }
-        main.post(() -> start(lang));
+        if (now) main.post(() -> start(lang));
+        // Une autre voix se télécharge : celle-ci attend son tour, le jeu le dit déjà
+        else listener.onChange(lang, DOWNLOADING, 0, 0);
         return true;
+    }
+
+    /** La demande en cours est finie (arrivée ou échec) : la suivante part */
+    private void startNext(String finished) {
+        String next = queue.finish(finished);
+        if (next != null) main.post(() -> start(next));
     }
 
     private void start(String lang) {
@@ -121,8 +137,18 @@ final class VoiceLanguages {
             .startInstall(request)
             .addOnFailureListener(error -> {
                 int code = error instanceof SplitInstallException ? ((SplitInstallException) error).getErrorCode() : -100;
-                failed(lang, code);
+                if (route.takes(code)) viaAppLanguage(lang);
+                else failed(lang, code);
             });
+    }
+
+    /** Google Play refuse de reconnaître l'appli : la voix passe par la langue de l'appli */
+    private void viaAppLanguage(String lang) {
+        Log.w(TAG, "Google Play refuse la demande (" + lang + ") : passage par la langue de l'appli");
+        route.request(lang, (arrived, landed) -> {
+            if (landed) installed(arrived);
+            else failed(arrived, AppLanguageRoute.NOT_OWNED);
+        });
     }
 
     private void failed(String lang, int errorCode) {
@@ -131,6 +157,7 @@ final class VoiceLanguages {
             if (pending.remove(lang) == null) return;
         }
         listener.onChange(lang, FAILED, 0, errorCode);
+        startNext(lang);
     }
 
     private void onState(SplitInstallSessionState state) {
@@ -176,11 +203,14 @@ final class VoiceLanguages {
     }
 
     private void installed(String lang) {
-        Log.i(TAG, "voix arrivée : " + lang);
+        route.stop(lang);
         synchronized (this) {
-            pending.remove(lang);
+            // Déjà annoncée (par la session de Google Play ou par la langue de l'appli)
+            if (pending.remove(lang) == null) return;
         }
+        Log.i(TAG, "voix arrivée : " + lang);
         listener.onChange(lang, INSTALLED, 100, 0);
+        startNext(lang);
     }
 
     /** Google Play veut l'accord du joueur (gros téléchargement sur données mobiles…) */
