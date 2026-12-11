@@ -44,17 +44,21 @@ for children aged 6 to 12: multiplication tables, addition, subtraction and divi
 six game modes and seven Arcade mini-games.
 
 This repository does not contain the game. It takes the web game from its repository and packages it with Capacitor
-as an Android app (`org.jls42.leapmultix`). Publication on Google Play is in progress
-(closed testing); the store listing link will be added here when it becomes publicly available. In the meantime, the
-same game can be played in a browser: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+as an Android app (`org.jls42.leapmultix`).
+The app is available on Google Play; the same game can also be played in a browser:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"></a>
 
 ## What the app offers
 
-- **The entire game, without Internet access**: the pages, images and recorded voice are included in
-  the app.
-- **A recorded voice** in French, English and Spanish that reads the questions aloud.
+- **The entire game, without Internet access**: the pages, images and the voice of the phone's
+  language are included in the app.
+- **Ten languages, each with its recorded voice** that reads the questions aloud (French, English,
+  Spanish, Portuguese, German, Italian, Japanese, Korean, Arabic and Hindi): the app installs the
+  voice of your phone's language, and the others can be downloaded from the “Language” screen.
 - **No ads, accounts or analytics**: the app itself does not contact any
-  servers. Only updates go through Google Play.
+  servers. Only updates and downloading the other voices go through Google Play.
 - **Phone and tablet**, in portrait or landscape orientation.
 
 ## Preview
@@ -73,7 +77,7 @@ same game can be played in a browser: [leapmultix.jls42.org](https://leapmultix.
 </p>
 
 These are the screenshots for the Google Play listing, taken from the app's content. They are available
-in French, English and Spanish, for phones and 7- and 10-inch tablets:
+in nine languages (all of the app's languages except Hindi), for phones and 7- and 10-inch tablets:
 [`store/fiche/captures/`](store/fiche/captures). The listing text is alongside them, organized by
 language: [`store/fiche/`](store/fiche).
 

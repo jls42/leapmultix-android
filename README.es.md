@@ -44,17 +44,21 @@ para niños de 6 a 12 años: tablas de multiplicar, suma, resta y división,
 seis modos de juego y siete minijuegos de Arcade.
 
 Este repositorio no contiene el juego. Toma el juego web de su repositorio y lo empaqueta con Capacitor
-en una aplicación Android (`org.jls42.leapmultix`). La publicación en Google Play está en curso
-(prueba cerrada); el enlace a la ficha se añadirá aquí cuando se abra al público. Mientras tanto, se puede
-jugar al mismo juego en un navegador: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+en una aplicación Android (`org.jls42.leapmultix`).
+La aplicación está disponible en Google Play; el mismo juego también se puede jugar en un
+navegador: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Disponible en Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/es_badge_web_generic.png" height="80"></a>
 
 ## Qué ofrece la aplicación
 
-- **Todo el juego, sin Internet**: las páginas, las imágenes y la voz grabada están en
-  la aplicación.
-- **Una voz grabada** en francés, inglés y español, que lee las preguntas.
+- **Todo el juego, sin Internet**: las páginas, las imágenes y la voz del idioma del
+  teléfono están en la aplicación.
+- **Diez idiomas, cada uno con su voz grabada**, que lee las preguntas (francés, inglés, español,
+  portugués, alemán, italiano, japonés, coreano, árabe e hindi): la aplicación instala la voz del
+  idioma del teléfono, y las demás se descargan desde la pantalla «Idioma».
 - **Sin publicidad, cuentas ni medición de audiencia**: la aplicación no contacta con ningún servidor
-  por sí misma. Solo las actualizaciones pasan por Google Play.
+  por sí misma. Solo las actualizaciones y la descarga de las demás voces pasan por Google Play.
 - **Teléfono y tableta**, en vertical o en horizontal.
 
 ## Vista previa
@@ -73,7 +77,8 @@ jugar al mismo juego en un navegador: [leapmultix.jls42.org](https://leapmultix.
 </p>
 
 Estas son las capturas de la ficha de Google Play, tomadas del contenido de la aplicación. Están disponibles
-en francés, inglés y español, para teléfonos y tabletas de 7 y 10 pulgadas:
+en nueve idiomas (todos los de la aplicación salvo el hindi), para teléfonos y tabletas de 7 y
+10 pulgadas:
 [`store/fiche/captures/`](store/fiche/captures). Los textos de la ficha se encuentran al lado, por
 idioma: [`store/fiche/`](store/fiche).
 

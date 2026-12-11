@@ -44,17 +44,21 @@ voor kinderen van 6 tot 12 jaar: tafels van vermenigvuldiging, optellen, aftrekk
 zes spelmodi en zeven Arcade-minigames.
 
 Deze repository bevat het spel niet. Hij haalt het webspel uit de bijbehorende repository en verpakt het met Capacitor
-in een Android-app (`org.jls42.leapmultix`). De publicatie op Google Play is in voorbereiding
-(gesloten test); de link naar de winkelvermelding wordt hier toegevoegd zodra de app openbaar beschikbaar is. In de tussentijd kun je
-hetzelfde spel in een browser spelen: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+in een Android-app (`org.jls42.leapmultix`).
+De app is beschikbaar op Google Play; je kunt hetzelfde spel ook in een browser spelen:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Ontdek het op Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/nl_badge_web_generic.png" height="80"></a>
 
 ## Wat de app biedt
 
-- **Het volledige spel, zonder internet**: de pagina's, afbeeldingen en opgenomen stem zitten in
-  de app.
-- **Een opgenomen stem** in het Frans, Engels en Spaans die de vragen voorleest.
+- **Het volledige spel, zonder internet**: de pagina's, afbeeldingen en de opgenomen stem van de
+  taal van de telefoon zitten in de app.
+- **Tien talen, elk met een eigen opgenomen stem** die de vragen voorleest (Frans, Engels, Spaans,
+  Portugees, Duits, Italiaans, Japans, Koreaans, Arabisch en Hindi): de app installeert de stem van
+  de taal van de telefoon, de andere kun je downloaden via het scherm ‘Taal’.
 - **Geen advertenties, account of bezoekersstatistieken**: de app maakt zelf geen verbinding met
-  servers. Alleen updates verlopen via Google Play.
+  servers. Alleen updates en het downloaden van de andere stemmen verlopen via Google Play.
 - **Telefoon en tablet**, in staande of liggende stand.
 
 ## Voorbeeld
@@ -73,7 +77,7 @@ hetzelfde spel in een browser spelen: [leapmultix.jls42.org](https://leapmultix.
 </p>
 
 Dit zijn de screenshots voor de Google Play-winkelvermelding, gemaakt van de inhoud van de app. Ze zijn beschikbaar
-in het Frans, Engels en Spaans, voor telefoons en tablets van 7 en 10 inch:
+in negen talen (alle talen van de app behalve Hindi), voor telefoons en tablets van 7 en 10 inch:
 [`store/fiche/captures/`](store/fiche/captures). De teksten van de winkelvermelding staan ernaast, per
 taal: [`store/fiche/`](store/fiche).
 

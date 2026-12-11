@@ -44,17 +44,16 @@
 提供六种游戏模式和七款街机小游戏。
 
 本仓库不包含游戏本身。它从游戏仓库获取网页版游戏，并使用 Capacitor
-将其打包为 Android 应用（`org.jls42.leapmultix`）。目前正在 Google Play 上进行封闭测试；
-正式向公众开放后，将在此添加商店页面链接。在此期间，
-也可以通过浏览器游玩同一款游戏：[leapmultix.jls42.org](https://leapmultix.jls42.org)。
+将其打包为 Android 应用（`org.jls42.leapmultix`）。应用已在 Google Play 上架；也可以通过浏览器游玩同一款游戏：[leapmultix.jls42.org](https://leapmultix.jls42.org)。
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="在 Google Play 上获取" src="https://play.google.com/intl/en_us/badges/static/images/badges/zh-cn_badge_web_generic.png" height="80"></a>
 
 ## 应用提供的功能
 
-- **无需联网，即可畅玩全部游戏**：页面、图片和录制的语音均包含在
-  应用中。
-- **录制的语音**：以法语、英语和西班牙语朗读题目。
+- **无需联网，即可畅玩全部游戏**：页面、图片和手机语言的录制语音均包含在应用中。
+- **十种语言，每种都有录制的语音朗读题目**（法语、英语、西班牙语、葡萄牙语、德语、意大利语、日语、韩语、阿拉伯语和印地语）：应用会安装手机语言的语音，其他语言的语音可在“语言”界面下载。
 - **无广告、无需账户、不收集访问统计**：应用本身不会连接任何服务器。
-  只有更新通过 Google Play 进行。
+  只有更新和下载其他语言的语音通过 Google Play 进行。
 - **支持手机和平板电脑**，可竖屏或横屏使用。
 
 ## 预览
@@ -73,7 +72,7 @@
 </p>
 
 这些是 Google Play 商店页面使用的截图，截取自应用实际内容。截图提供
-法语、英语和西班牙语版本，适用于手机以及 7 英寸和 10 英寸平板电脑：
+除印地语以外的应用全部九种语言版本，适用于手机以及 7 英寸和 10 英寸平板电脑：
 [`store/fiche/captures/`](store/fiche/captures)。商店页面的文案位于相邻目录中，按
 语言分类：[`store/fiche/`](store/fiche)。
 

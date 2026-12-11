@@ -44,17 +44,21 @@
 여섯 가지 게임 모드와 일곱 가지 아케이드 미니 게임을 제공합니다.
 
 이 저장소에는 게임이 포함되어 있지 않습니다. 게임 저장소에서 웹 게임을 가져와 Capacitor로 감싸
-Android 앱(`org.jls42.leapmultix`)으로 만듭니다. 현재 Google Play 출시를 진행 중이며
-비공개 테스트 단계입니다. 정식 공개 시 스토어 페이지 링크를 여기에 추가할 예정입니다. 그동안에는
-브라우저에서 같은 게임을 즐길 수 있습니다: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+Android 앱(`org.jls42.leapmultix`)으로 만듭니다.
+앱은 Google Play에서 받을 수 있습니다. 같은 게임을 브라우저에서도 즐길 수 있습니다:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Google Play에서 다운로드" src="https://play.google.com/intl/en_us/badges/static/images/badges/ko_badge_web_generic.png" height="80"></a>
 
 ## 앱의 장점
 
-- **인터넷 없이 즐기는 모든 게임**: 페이지, 이미지, 녹음된 음성이 모두
+- **인터넷 없이 즐기는 모든 게임**: 페이지, 이미지, 휴대폰 언어의 녹음된 음성이 모두
   앱에 들어 있습니다.
-- 질문을 읽어 주는 프랑스어, 영어, 스페인어 **녹음 음성**을 제공합니다.
+- **10개 언어를 지원하며, 언어마다 질문을 읽어 주는 녹음된 목소리**가 있습니다(프랑스어, 영어,
+  스페인어, 포르투갈어, 독일어, 이탈리아어, 일본어, 한국어, 아랍어, 힌디어). 앱은 휴대폰 언어의
+  목소리를 설치하고, 다른 언어의 목소리는 '언어' 화면에서 내려받을 수 있습니다.
 - **광고, 계정, 이용 통계 수집 없음**: 앱 자체에서는 어떤 서버에도
-  접속하지 않습니다. 업데이트만 Google Play를 통해 이루어집니다.
+  접속하지 않습니다. 업데이트와 다른 언어 목소리 내려받기만 Google Play를 통해 이루어집니다.
 - **휴대전화와 태블릿 지원**: 세로와 가로 방향 모두 사용할 수 있습니다.
 
 ## 미리 보기
@@ -72,7 +76,7 @@ Android 앱(`org.jls42.leapmultix`)으로 만듭니다. 현재 Google Play 출�
   <img src="store/fiche/captures/ko/telephone/10-defi-question.jpg" width="23%" alt="도전: 시간과의 경주" />
 </p>
 
-앱의 실제 화면을 촬영한 Google Play 스토어 페이지용 스크린샷입니다. 프랑스어, 영어, 스페인어로
+앱의 실제 화면을 촬영한 Google Play 스토어 페이지용 스크린샷입니다. 힌디어를 제외한 앱의 9개 언어로
 휴대전화와 7인치 및 10인치 태블릿용 스크린샷이 제공됩니다:
 [`store/fiche/captures/`](store/fiche/captures). 스토어 페이지 문구도 같은 위치에 언어별로
 정리되어 있습니다: [`store/fiche/`](store/fiche).

@@ -44,17 +44,21 @@ pentru copiii între 6 și 12 ani: tabla înmulțirii, adunare, scădere și îm
 șase moduri de joc și șapte minijocuri Arcade.
 
 Acest depozit nu conține jocul. Preia jocul web din depozitul său și îl împachetează cu Capacitor
-într-o aplicație Android (`org.jls42.leapmultix`). Publicarea pe Google Play este în curs
-(testare închisă); linkul către pagina aplicației va fi adăugat aici când va deveni disponibilă publicului. Între timp,
-același joc poate fi jucat într-un browser: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+într-o aplicație Android (`org.jls42.leapmultix`).
+Aplicația este disponibilă pe Google Play; același joc poate fi jucat și într-un browser:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Disponibil pe Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/ro_badge_web_generic.png" height="80"></a>
 
 ## Ce oferă aplicația
 
-- **Întregul joc, fără Internet**: paginile, imaginile și vocea înregistrată sunt incluse în
-  aplicație.
-- **O voce înregistrată** în franceză, engleză și spaniolă, care citește întrebările.
+- **Întregul joc, fără Internet**: paginile, imaginile și vocea înregistrată în limba
+  telefonului sunt incluse în aplicație.
+- **Zece limbi, fiecare cu vocea ei înregistrată**, care citește întrebările (franceză, engleză,
+  spaniolă, portugheză, germană, italiană, japoneză, coreeană, arabă și hindi): aplicația instalează
+  vocea limbii telefonului, iar celelalte se descarcă din ecranul „Limbă”.
 - **Fără reclame, cont sau monitorizarea utilizării**: aplicația nu contactează niciun server
-  din proprie inițiativă. Doar actualizarea se face prin Google Play.
+  din proprie inițiativă. Doar actualizarea și descărcarea celorlalte voci se fac prin Google Play.
 - **Telefon și tabletă**, în orientare portret sau peisaj.
 
 ## Prezentare
@@ -73,7 +77,8 @@ același joc poate fi jucat într-un browser: [leapmultix.jls42.org](https://lea
 </p>
 
 Acestea sunt capturile de ecran de pe pagina Google Play, realizate din conținutul aplicației. Sunt disponibile
-în franceză, engleză și spaniolă, pentru telefon și pentru tablete de 7 și 10 inchi:
+în nouă limbi (toate limbile aplicației, cu excepția limbii hindi), pentru telefon și pentru
+tablete de 7 și 10 inchi:
 [`store/fiche/captures/`](store/fiche/captures). Textele paginii se află alături, grupate pe
 limbi: [`store/fiche/`](store/fiche).
 
