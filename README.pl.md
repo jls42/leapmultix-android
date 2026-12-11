@@ -44,17 +44,21 @@ dla dzieci w wieku od 6 do 12 lat: tabliczka mnożenia, dodawanie, odejmowanie i
 sześć trybów gry i siedem minigier Arcade.
 
 To repozytorium nie zawiera gry. Pobiera grę internetową z jej repozytorium i pakuje ją za pomocą Capacitor
-w aplikację na Androida (`org.jls42.leapmultix`). Publikacja w Google Play jest w toku
-(test zamknięty); link do strony aplikacji zostanie dodany tutaj po jej publicznym udostępnieniu. W międzyczasie
-w tę samą grę można grać w przeglądarce: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+w aplikację na Androida (`org.jls42.leapmultix`).
+Aplikacja jest dostępna w Google Play; w tę samą grę można też grać w przeglądarce:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Pobierz z Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/pl_badge_web_generic.png" height="80"></a>
 
 ## Co oferuje aplikacja
 
-- **Cała gra bez Internetu**: strony, obrazy i nagrany głos znajdują się
-  w aplikacji.
-- **Nagrany głos** w języku francuskim, angielskim i hiszpańskim, który odczytuje pytania.
+- **Cała gra bez Internetu**: strony, obrazy i nagrany głos w języku telefonu
+  znajdują się w aplikacji.
+- **Dziesięć języków, każdy z własnym nagranym głosem**, który odczytuje pytania (francuski,
+  angielski, hiszpański, portugalski, niemiecki, włoski, japoński, koreański, arabski i hindi):
+  aplikacja instaluje głos w języku telefonu, a pozostałe można pobrać na ekranie „Język”.
 - **Bez reklam, konta i pomiaru oglądalności**: sama aplikacja nie łączy się z żadnym
-  serwerem. Jedynie aktualizacje odbywają się za pośrednictwem Google Play.
+  serwerem. Jedynie aktualizacje i pobieranie pozostałych głosów odbywają się za pośrednictwem Google Play.
 - **Telefon i tablet**, w orientacji pionowej lub poziomej.
 
 ## Podgląd
@@ -73,7 +77,8 @@ w tę samą grę można grać w przeglądarce: [leapmultix.jls42.org](https://le
 </p>
 
 To zrzuty ekranu ze strony aplikacji w Google Play, przedstawiające zawartość aplikacji. Są dostępne
-w języku francuskim, angielskim i hiszpańskim, dla telefonów oraz tabletów o przekątnej 7 i 10 cali:
+w dziewięciu językach (wszystkich językach aplikacji poza hindi), dla telefonów oraz tabletów
+o przekątnej 7 i 10 cali:
 [`store/fiche/captures/`](store/fiche/captures). Teksty ze strony aplikacji znajdują się obok, według
 języka: [`store/fiche/`](store/fiche).
 

@@ -44,17 +44,21 @@ för barn mellan 6 och 12 år: multiplikationstabeller, addition, subtraktion oc
 sex spellägen och sju minispel i Arcade.
 
 Det här repot innehåller inte spelet. Det hämtar webbspelet från dess repo och paketerar det med Capacitor
-som en Android-app (`org.jls42.leapmultix`). Publiceringen på Google Play pågår
-(slutet test); länken till butikssidan läggs till här när appen blir tillgänglig för allmänheten. Under tiden går
-samma spel att spela i en webbläsare: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+som en Android-app (`org.jls42.leapmultix`).
+Appen finns på Google Play; samma spel går också att spela i en webbläsare:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Ladda ned på Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/sv_badge_web_generic.png" height="80"></a>
 
 ## Vad appen erbjuder
 
-- **Hela spelet, utan internet**: sidorna, bilderna och den inspelade rösten finns i
-  appen.
-- **En inspelad röst** på franska, engelska och spanska som läser upp frågorna.
+- **Hela spelet, utan internet**: sidorna, bilderna och den inspelade rösten för
+  telefonens språk finns i appen.
+- **Tio språk, vart och ett med sin inspelade röst** som läser upp frågorna (franska, engelska,
+  spanska, portugisiska, tyska, italienska, japanska, koreanska, arabiska och hindi): appen
+  installerar rösten för telefonens språk, de andra laddas ned från skärmen ”Språk”.
 - **Ingen reklam, inget konto och ingen användningsstatistik**: appen kontaktar ingen server
-  på egen hand. Endast uppdateringar går via Google Play.
+  på egen hand. Endast uppdateringar och nedladdningen av de andra rösterna går via Google Play.
 - **Mobil och surfplatta**, i stående eller liggande läge.
 
 ## Förhandsvisning
@@ -73,7 +77,7 @@ samma spel att spela i en webbläsare: [leapmultix.jls42.org](https://leapmultix
 </p>
 
 Det här är skärmbilderna från butikssidan på Google Play, tagna från appens innehåll. De finns
-på franska, engelska och spanska, för mobiler och surfplattor på 7 och 10 tum:
+på nio språk (alla appens språk utom hindi), för mobiler och surfplattor på 7 och 10 tum:
 [`store/fiche/captures/`](store/fiche/captures). Texterna för butikssidan finns intill, uppdelade efter
 språk: [`store/fiche/`](store/fiche).
 

@@ -44,17 +44,22 @@ für Kinder von 6 bis 12 Jahren: Einmaleins, Addition, Subtraktion und Division,
 sechs Spielmodi und sieben Arcade-Minispiele.
 
 Dieses Repository enthält das Spiel nicht. Es übernimmt das Webspiel aus dessen Repository und verpackt es mit Capacitor
-in einer Android-App (`org.jls42.leapmultix`). Die Veröffentlichung auf Google Play läuft
-(geschlossener Test); der Link zum Store-Eintrag wird hier ergänzt, sobald die App öffentlich verfügbar ist. Bis dahin lässt sich
-dasselbe Spiel im Browser spielen: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+in einer Android-App (`org.jls42.leapmultix`).
+Die App ist bei Google Play erhältlich; dasselbe Spiel lässt sich auch im Browser spielen:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Jetzt bei Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/de_badge_web_generic.png" height="80"></a>
 
 ## Was die App bietet
 
-- **Das gesamte Spiel, ohne Internet**: Die Seiten, Bilder und Sprachaufnahmen sind in
-  der App enthalten.
-- **Sprachaufnahmen** auf Französisch, Englisch und Spanisch, die die Fragen vorlesen.
+- **Das gesamte Spiel, ohne Internet**: Die Seiten, Bilder und die Stimme der Sprache des
+  Handys sind in der App enthalten.
+- **Zehn Sprachen, jede mit eigener aufgenommener Stimme**, die die Fragen vorliest (Französisch,
+  Englisch, Spanisch, Portugiesisch, Deutsch, Italienisch, Japanisch, Koreanisch, Arabisch und
+  Hindi): Die App installiert die Stimme der Sprache des Handys, die anderen lassen sich im
+  Bildschirm „Sprache“ herunterladen.
 - **Keine Werbung, kein Konto, keine Nutzungsanalyse**: Die App selbst kontaktiert keine Server.
-  Nur Updates laufen über Google Play.
+  Nur Updates und das Herunterladen der anderen Stimmen laufen über Google Play.
 - **Smartphone und Tablet**, im Hoch- oder Querformat.
 
 ## Vorschau
@@ -73,7 +78,8 @@ dasselbe Spiel im Browser spielen: [leapmultix.jls42.org](https://leapmultix.jls
 </p>
 
 Dies sind die Screenshots des Google-Play-Eintrags, aufgenommen mit den Inhalten der App. Sie sind
-auf Französisch, Englisch und Spanisch für Smartphones sowie für Tablets mit 7 und 10 Zoll verfügbar:
+in neun Sprachen (allen Sprachen der App außer Hindi) für Smartphones sowie für Tablets mit
+7 und 10 Zoll verfügbar:
 [`store/fiche/captures/`](store/fiche/captures). Die Texte des Store-Eintrags liegen daneben, nach
 Sprache geordnet: [`store/fiche/`](store/fiche).
 

@@ -44,17 +44,21 @@ para crianças de 6 a 12 anos: tabuadas de multiplicação, adição, subtraçã
 seis modos de jogo e sete minijogos de Arcade.
 
 Este repositório não contém o jogo. Ele obtém o jogo web do seu repositório e o empacota com Capacitor
-em um aplicativo Android (`org.jls42.leapmultix`). A publicação no Google Play está em andamento
-(teste fechado); o link da página será adicionado aqui quando estiver disponível ao público. Enquanto isso, o
-mesmo jogo pode ser jogado em um navegador: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+em um aplicativo Android (`org.jls42.leapmultix`).
+O aplicativo está disponível no Google Play; o mesmo jogo também pode ser jogado em um
+navegador: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Disponível no Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png" height="80"></a>
 
 ## O que o aplicativo oferece
 
-- **O jogo completo, sem Internet**: as páginas, as imagens e a voz gravada estão no
-  aplicativo.
-- **Uma voz gravada** em francês, inglês e espanhol, que lê as perguntas.
+- **O jogo completo, sem Internet**: as páginas, as imagens e a voz do idioma do
+  celular estão no aplicativo.
+- **Dez idiomas, cada um com sua voz gravada**, que lê as perguntas (francês, inglês, espanhol,
+  português, alemão, italiano, japonês, coreano, árabe e hindi): o aplicativo instala a voz do
+  idioma do celular, e as outras podem ser baixadas na tela “Idioma”.
 - **Sem publicidade, sem conta e sem medição de audiência**: o aplicativo não contata nenhum servidor
-  por conta própria. Apenas as atualizações passam pelo Google Play.
+  por conta própria. Apenas as atualizações e o download das outras vozes passam pelo Google Play.
 - **Celular e tablet**, na vertical ou na horizontal.
 
 ## Prévia
@@ -73,7 +77,8 @@ mesmo jogo pode ser jogado em um navegador: [leapmultix.jls42.org](https://leapm
 </p>
 
 Estas são as capturas de tela da página no Google Play, feitas a partir do conteúdo do aplicativo. Elas estão disponíveis
-em francês, inglês e espanhol, para celular e tablets de 7 e 10 polegadas:
+em nove idiomas (todos os do aplicativo, exceto o hindi), para celular e tablets de 7 e
+10 polegadas:
 [`store/fiche/captures/`](store/fiche/captures). Os textos da página estão ao lado, por
 idioma: [`store/fiche/`](store/fiche).
 

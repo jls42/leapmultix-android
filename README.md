@@ -44,17 +44,21 @@ pour les enfants de 6 à 12 ans : tables de multiplication, addition, soustracti
 six modes de jeu et sept mini-jeux d'Arcade.
 
 Ce dépôt ne contient pas le jeu. Il prend le jeu web dans son dépôt et l'emballe avec Capacitor
-dans une appli Android (`org.jls42.leapmultix`). La publication sur Google Play est en cours
-(test fermé) ; le lien de la fiche sera ajouté ici à l'ouverture au public. En attendant, le
-même jeu se joue dans un navigateur : [leapmultix.jls42.org](https://leapmultix.jls42.org).
+dans une appli Android (`org.jls42.leapmultix`).
+L'appli est disponible sur Google Play ; le même jeu se joue aussi dans un navigateur :
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Disponible sur Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" height="80"></a>
 
 ## Ce que l'appli apporte
 
-- **Tout le jeu, sans Internet** : les pages, les images et la voix enregistrée sont dans
-  l'appli.
-- **Une voix enregistrée** en français, en anglais et en espagnol, qui lit les questions.
+- **Tout le jeu, sans Internet** : les pages, les images et la voix de la langue du
+  téléphone sont dans l'appli.
+- **Dix langues, chacune avec sa voix enregistrée** qui lit les questions (français, anglais,
+  espagnol, portugais, allemand, italien, japonais, coréen, arabe et hindi) : l'appli installe la
+  voix de la langue du téléphone, les autres se téléchargent depuis l'écran « Langue ».
 - **Ni publicité, ni compte, ni mesure d'audience** : l'appli ne contacte aucun serveur
-  elle-même. Seule la mise à jour passe par Google Play.
+  elle-même. Seuls la mise à jour et le téléchargement des autres voix passent par Google Play.
 - **Téléphone et tablette**, tenus droits ou tournés.
 
 ## Aperçu
@@ -73,7 +77,8 @@ même jeu se joue dans un navigateur : [leapmultix.jls42.org](https://leapmultix
 </p>
 
 Ce sont les captures de la fiche Google Play, prises sur le contenu de l'appli. Elles existent
-en français, en anglais et en espagnol, pour téléphone et pour tablettes de 7 et 10 pouces :
+en neuf langues (toutes celles de l'appli sauf le hindi), pour téléphone et pour tablettes de
+7 et 10 pouces :
 [`store/fiche/captures/`](store/fiche/captures). Les textes de la fiche sont à côté, par
 langue : [`store/fiche/`](store/fiche).
 

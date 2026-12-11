@@ -44,17 +44,21 @@ per bambini dai 6 ai 12 anni: tabelline, addizione, sottrazione e divisione,
 sei modalità di gioco e sette minigiochi Arcade.
 
 Questo repository non contiene il gioco. Prende il gioco web dal suo repository e lo integra con Capacitor
-in un'app Android (`org.jls42.leapmultix`). La pubblicazione su Google Play è in corso
-(test chiuso); il link alla scheda verrà aggiunto qui quando sarà disponibile al pubblico. Nel frattempo, allo
-stesso gioco si può giocare in un browser: [leapmultix.jls42.org](https://leapmultix.jls42.org).
+in un'app Android (`org.jls42.leapmultix`).
+L'app è disponibile su Google Play; lo stesso gioco si può giocare anche in un browser:
+[leapmultix.jls42.org](https://leapmultix.jls42.org).
+
+<a href="https://play.google.com/store/apps/details?id=org.jls42.leapmultix"><img alt="Disponibile su Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" height="80"></a>
 
 ## Cosa offre l'app
 
-- **Tutto il gioco, senza Internet**: le pagine, le immagini e la voce registrata sono
-  nell'app.
-- **Una voce registrata** in francese, inglese e spagnolo, che legge le domande.
+- **Tutto il gioco, senza Internet**: le pagine, le immagini e la voce della lingua del
+  telefono sono nell'app.
+- **Dieci lingue, ognuna con la sua voce registrata**, che legge le domande (francese, inglese,
+  spagnolo, portoghese, tedesco, italiano, giapponese, coreano, arabo e hindi): l'app installa la
+  voce della lingua del telefono, le altre si scaricano dalla schermata «Lingua».
 - **Nessuna pubblicità, nessun account, nessuna misurazione del pubblico**: l'app non contatta alcun server
-  autonomamente. Solo gli aggiornamenti passano da Google Play.
+  autonomamente. Solo gli aggiornamenti e il download delle altre voci passano da Google Play.
 - **Telefono e tablet**, in verticale o in orizzontale.
 
 ## Anteprima
@@ -73,7 +77,8 @@ stesso gioco si può giocare in un browser: [leapmultix.jls42.org](https://leapm
 </p>
 
 Queste sono le schermate della scheda Google Play, acquisite dai contenuti dell'app. Sono disponibili
-in francese, inglese e spagnolo, per telefono e per tablet da 7 e 10 pollici:
+in nove lingue (tutte quelle dell'app tranne l'hindi), per telefono e per tablet da 7 e
+10 pollici:
 [`store/fiche/captures/`](store/fiche/captures). I testi della scheda si trovano accanto, suddivisi per
 lingua: [`store/fiche/`](store/fiche).
 
