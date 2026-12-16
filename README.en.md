@@ -23,6 +23,7 @@
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
 ![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ Buy me a hot chocolate](https://img.shields.io/badge/%E2%98%95_Buy_me_a_hot_chocolate-7B3F00)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -100,6 +101,17 @@ builds the app without them, and the game then reads aloud using the phone's voi
 
 Each step, the Android settings and publication on Google Play are described in
 [DEVELOPPEMENT.md](DEVELOPPEMENT.md) (in French).
+
+## Support the project
+
+**Is LeapMultix helping a child learn their times tables?** The game is free, ad-free and open
+source, and I make it in my spare time. If it's useful to you, at home or in the classroom, you can
+buy me a hot chocolate: it encourages me to keep going.
+
+[![☕ Buy me a hot chocolate](https://img.shields.io/badge/%E2%98%95_Buy_me_a_hot_chocolate-7B3F00?style=for-the-badge)](https://paypal.me/jls)
+
+You choose the amount, however small. And telling people around you about the game helps me just as
+much. Thank you!
 
 ## License
 
