@@ -23,6 +23,7 @@
 
 ![지속적 통합](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
 ![라이선스: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ 핫초코 한 잔 사주기](https://img.shields.io/badge/%E2%98%95_%ED%95%AB%EC%B4%88%EC%BD%94_%ED%95%9C_%EC%9E%94_%EC%82%AC%EC%A3%BC%EA%B8%B0-7B3F00)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
 [![Codacy 배지](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -100,6 +101,14 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 각 단계와 Android 설정, Google Play 출시 절차는
 [DEVELOPPEMENT.md](DEVELOPPEMENT.md)에 프랑스어로 설명되어 있습니다.
+
+## 프로젝트 후원하기
+
+**LeapMultix가 아이의 구구단 공부에 도움이 되고 있나요?** 이 게임은 무료이고 광고가 없는 오픈 소스이며, 제가 여가 시간에 만들고 있습니다. 집이나 교실에서 도움이 되었다면 핫초코 한 잔을 사주실 수 있습니다. 계속해 나가는 데 큰 힘이 됩니다.
+
+[![☕ 핫초코 한 잔 사주기](https://img.shields.io/badge/%E2%98%95_%ED%95%AB%EC%B4%88%EC%BD%94_%ED%95%9C_%EC%9E%94_%EC%82%AC%EC%A3%BC%EA%B8%B0-7B3F00?style=for-the-badge)](https://paypal.me/jls)
+
+금액은 아무리 적어도 괜찮으니 자유롭게 정해 주세요. 주변에 게임을 알려 주시는 것도 똑같이 큰 도움이 됩니다. 감사합니다!
 
 ## 라이선스
 

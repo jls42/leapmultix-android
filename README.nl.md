@@ -23,6 +23,7 @@
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
 ![Licentie: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ Trakteer op warme chocolademelk](https://img.shields.io/badge/%E2%98%95_Trakteer_op_warme_chocolademelk-7B3F00)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -100,6 +101,14 @@ bouwt de app zonder deze fragmenten, waarna het spel de stem van de telefoon geb
 
 Elke stap, de Android-instellingen en de publicatie op Google Play worden beschreven in
 [DEVELOPPEMENT.md](DEVELOPPEMENT.md) (in het Frans).
+
+## Het project steunen
+
+**Helpt LeapMultix een kind bij het leren van de tafels?** Het spel is gratis, reclamevrij en open source, en ik maak het in mijn vrije tijd. Als jullie er iets aan hebben, thuis of in de klas, kunnen jullie me trakteren op warme chocolademelk: dat moedigt me aan om door te gaan.
+
+[![☕ Trakteer op warme chocolademelk](https://img.shields.io/badge/%E2%98%95_Trakteer_op_warme_chocolademelk-7B3F00?style=for-the-badge)](https://paypal.me/jls)
+
+Jullie kiezen het bedrag, hoe klein ook. En anderen over het spel vertellen helpt me net zo goed. Bedankt!
 
 ## Licentie
 

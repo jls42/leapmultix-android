@@ -23,6 +23,7 @@
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
 ![लाइसेंस : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ एक हॉट चॉकलेट पिलाएँ](https://img.shields.io/badge/%E2%98%95_%E0%A4%8F%E0%A4%95_%E0%A4%B9%E0%A5%89%E0%A4%9F_%E0%A4%9A%E0%A5%89%E0%A4%95%E0%A4%B2%E0%A5%87%E0%A4%9F_%E0%A4%AA%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%8F%E0%A4%81-7B3F00)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
 [![Codacy बैज](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -100,6 +101,14 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 हर चरण, Android की सेटिंग और Google Play पर प्रकाशन का विवरण
 [DEVELOPPEMENT.md](DEVELOPPEMENT.md) में दिया गया है (फ़्रेंच में)।
+
+## प्रोजेक्ट का समर्थन करें
+
+**क्या LeapMultix किसी बच्चे को पहाड़े सीखने में मदद कर रहा है?** यह खेल मुफ़्त, बिना विज्ञापन और ओपन सोर्स है, और मैं इसे अपने खाली समय में बनाता हूँ। अगर यह घर पर या कक्षा में आपके काम आता है, तो आप मुझे एक हॉट चॉकलेट पिला सकते हैं: इससे मुझे आगे बढ़ने का हौसला मिलता है।
+
+[![☕ एक हॉट चॉकलेट पिलाएँ](https://img.shields.io/badge/%E2%98%95_%E0%A4%8F%E0%A4%95_%E0%A4%B9%E0%A5%89%E0%A4%9F_%E0%A4%9A%E0%A5%89%E0%A4%95%E0%A4%B2%E0%A5%87%E0%A4%9F_%E0%A4%AA%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%8F%E0%A4%81-7B3F00?style=for-the-badge)](https://paypal.me/jls)
+
+राशि आप चुनते हैं, चाहे कितनी भी छोटी हो। और अपने आसपास के लोगों को इस खेल के बारे में बताना भी मेरी उतनी ही मदद करता है। धन्यवाद!
 
 ## लाइसेंस
 
