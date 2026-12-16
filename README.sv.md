@@ -23,6 +23,7 @@
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
 ![Licens: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ Bjud på en varm choklad](https://img.shields.io/badge/%E2%98%95_Bjud_p%C3%A5_en_varm_choklad-7B3F00)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
 [![Codacy-märke](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -100,6 +101,14 @@ bygger appen utan dem, och spelet läser då upp texten med mobilens röst.
 
 Alla steg, Android-inställningarna och publiceringen på Google Play beskrivs i
 [DEVELOPPEMENT.md](DEVELOPPEMENT.md) (på franska).
+
+## Stöd projektet
+
+**Hjälper LeapMultix ett barn att lära sig multiplikationstabellerna?** Spelet är gratis, reklamfritt och öppen källkod, och jag gör det på min fritid. Om ni har nytta av det, hemma eller i klassrummet, kan ni bjuda mig på en varm choklad: det uppmuntrar mig att fortsätta.
+
+[![☕ Bjud på en varm choklad](https://img.shields.io/badge/%E2%98%95_Bjud_p%C3%A5_en_varm_choklad-7B3F00?style=for-the-badge)](https://paypal.me/jls)
+
+Ni väljer beloppet, hur litet det än är. Och att berätta om spelet för andra hjälper mig precis lika mycket. Tack!
 
 ## Licens
 

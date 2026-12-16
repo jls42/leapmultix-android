@@ -23,6 +23,7 @@
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
 ![Licenza: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ Offrimi una cioccolata calda](https://img.shields.io/badge/%E2%98%95_Offrimi_una_cioccolata_calda-7B3F00)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
 [![Badge Codacy](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -101,6 +102,14 @@ compila l'app senza di esse, e il gioco legge quindi con la voce del telefono.
 
 Ogni passaggio, le impostazioni di Android e la pubblicazione su Google Play sono descritti in
 [DEVELOPPEMENT.md](DEVELOPPEMENT.md) (in francese).
+
+## Sostenere il progetto
+
+**LeapMultix aiuta un bambino a imparare le tabelline?** Il gioco è gratuito, senza pubblicità e open source, e lo sviluppo nel mio tempo libero. Se vi è utile, a casa o in classe, potete offrirmi una cioccolata calda: mi incoraggia a continuare.
+
+[![☕ Offrimi una cioccolata calda](https://img.shields.io/badge/%E2%98%95_Offrimi_una_cioccolata_calda-7B3F00?style=for-the-badge)](https://paypal.me/jls)
+
+L'importo lo scegliete voi, anche piccolissimo. E parlare del gioco intorno a voi mi aiuta altrettanto. Grazie!
 
 ## Licenza
 

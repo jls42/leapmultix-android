@@ -23,6 +23,7 @@
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/leapmultix-android/ci.yml?branch=main)
 ![Licencja: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ Postaw mi gorącą czekoladę](https://img.shields.io/badge/%E2%98%95_Postaw_mi_gor%C4%85c%C4%85_czekolad%C4%99-7B3F00)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/leapmultix-android/badge)](https://www.codefactor.io/repository/github/jls42/leapmultix-android)
 [![Odznaka Codacy](https://app.codacy.com/project/badge/Grade/c1406a10bcbd426ba3d3d5b4a586313b)](https://app.codacy.com/gh/jls42/leapmultix-android/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -101,6 +102,14 @@ buduje aplikację bez nich, a gra odczytuje wtedy tekst za pomocą głosu telefo
 
 Każdy krok, ustawienia Androida i publikacja w Google Play są opisane w
 [DEVELOPPEMENT.md](DEVELOPPEMENT.md) (w języku francuskim).
+
+## Wesprzyj projekt
+
+**Czy LeapMultix pomaga dziecku w nauce tabliczki mnożenia?** Gra jest darmowa, bez reklam i ma otwarty kod źródłowy, a tworzę ją w wolnym czasie. Jeśli przydaje się w domu lub w klasie, możecie postawić mi gorącą czekoladę: to zachęca mnie do dalszej pracy.
+
+[![☕ Postaw mi gorącą czekoladę](https://img.shields.io/badge/%E2%98%95_Postaw_mi_gor%C4%85c%C4%85_czekolad%C4%99-7B3F00?style=for-the-badge)](https://paypal.me/jls)
+
+Kwotę wybieracie sami, nawet najmniejszą. A opowiadanie o grze innym pomaga mi tak samo. Dziękuję!
 
 ## Licencja
 
