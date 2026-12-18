@@ -14,6 +14,9 @@ import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
@@ -75,6 +78,28 @@ public class MainActivity extends BridgeActivity {
         super.onResume();
         // Mise à jour acceptée, puis appli quittée pendant l'écran de Google Play : elle reprend
         if (updatePrompt != null) updatePrompt.resumeIfStalled();
+    }
+
+    /**
+     * L'appli revient au premier plan, ou une fenêtre du système se ferme (clavier, choix d'un
+     * fichier, mise à jour) : les barres d'Android se masquent de nouveau.
+     */
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) hideSystemBars();
+    }
+
+    /**
+     * Barres masquées dès le lancement par Capacitor (SystemBars, capacitor.config.json), mais
+     * avec la règle par défaut d'Android : un glissement depuis le bord les ramenait pour de bon,
+     * et « Récents » restait sous le doigt de l'enfant qui visait le bas du jeu. Avec
+     * celle-ci, elles repartent seules au bout de quelques secondes.
+     */
+    private void hideSystemBars() {
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        bars.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        bars.hide(WindowInsetsCompat.Type.systemBars());
     }
 
     @Override
