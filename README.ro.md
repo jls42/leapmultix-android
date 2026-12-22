@@ -113,4 +113,4 @@ Voi alegeți suma, oricât de mică. Iar dacă vorbiți despre joc celor din jur
 
 ## Licență
 
-[AGPL-3.0-or-later](LICENSE), la fel ca jocul.
+Codul, textele și imaginile din acest depozit sunt licențiate sub [AGPL-3.0-or-later](LICENSE), la fel ca cele ale jocului. Aplicația include și vocile înregistrate, efectele sonore și videoclipurile de prezentare a personajelor din joc: această licență nu le acoperă.

@@ -112,4 +112,4 @@ Ni väljer beloppet, hur litet det än är. Och att berätta om spelet för andr
 
 ## Licens
 
-[AGPL-3.0-or-later](LICENSE), precis som spelet.
+Koden, texterna och bilderna i det här repot är licensierade under [AGPL-3.0-or-later](LICENSE), precis som spelets. Appen innehåller även spelets inspelade röster, ljudeffekter och introduktionsvideor för figurerna: de omfattas inte av denna licens.

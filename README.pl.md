@@ -113,4 +113,4 @@ Kwotę wybieracie sami, nawet najmniejszą. A opowiadanie o grze innym pomaga mi
 
 ## Licencja
 
-[AGPL-3.0-or-later](LICENSE), tak jak gra.
+Kod, teksty i obrazy w tym repozytorium są objęte licencją [AGPL-3.0-or-later](LICENSE), tak jak te z gry. Aplikacja zawiera także nagrane głosy, efekty dźwiękowe i filmy wprowadzające postacie z gry: ta licencja ich nie obejmuje.
