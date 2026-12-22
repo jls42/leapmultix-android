@@ -112,4 +112,4 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 ## 라이선스
 
-게임과 동일하게 [AGPL-3.0-or-later](LICENSE)를 따릅니다.
+이 저장소의 코드, 텍스트, 이미지는 게임의 것과 동일하게 [AGPL-3.0-or-later](LICENSE)를 따릅니다. 앱에는 게임의 녹음된 음성, 효과음, 캐릭터 소개 동영상도 포함되어 있으며, 여기에는 이 라이선스가 적용되지 않습니다.

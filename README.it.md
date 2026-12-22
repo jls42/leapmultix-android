@@ -113,4 +113,4 @@ L'importo lo scegliete voi, anche piccolissimo. E parlare del gioco intorno a vo
 
 ## Licenza
 
-[AGPL-3.0-or-later](LICENSE), come il gioco.
+Il codice, i testi e le immagini di questo repository sono distribuiti con licenza [AGPL-3.0-or-later](LICENSE), come quelli del gioco. L'app include anche le voci registrate, gli effetti sonori e i video di presentazione dei personaggi del gioco: questa licenza non li copre.

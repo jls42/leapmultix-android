@@ -113,4 +113,4 @@ O valor é à vossa escolha, por mais pequeno que seja. E falar do jogo à vossa
 
 ## Licença
 
-[AGPL-3.0-or-later](LICENSE), como o jogo.
+O código, os textos e as imagens deste repositório estão sob a licença [AGPL-3.0-or-later](LICENSE), como os do jogo. A aplicação inclui também as vozes gravadas, os efeitos sonoros e os vídeos de apresentação das personagens do jogo: esta licença não os abrange.

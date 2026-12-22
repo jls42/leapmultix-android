@@ -114,4 +114,4 @@ Den Betrag bestimmen Sie selbst, auch ein ganz kleiner zählt. Und wenn Sie ande
 
 ## Lizenz
 
-[AGPL-3.0-or-later](LICENSE), wie das Spiel.
+Der Code, die Texte und die Bilder in diesem Repository stehen unter [AGPL-3.0-or-later](LICENSE), wie die des Spiels. Die App enthält außerdem die aufgenommenen Stimmen, die Soundeffekte und die Vorstellungsvideos der Figuren aus dem Spiel: Diese Lizenz deckt sie nicht ab.

@@ -116,4 +116,6 @@ Merci !
 
 ## Licence
 
-[AGPL-3.0-or-later](LICENSE), comme le jeu.
+Le code, les textes et les images de ce dépôt sont sous [AGPL-3.0-or-later](LICENSE), comme ceux du
+jeu. L'appli embarque aussi les voix enregistrées, les bruitages et les vidéos d'introduction des
+personnages du jeu : cette licence ne les couvre pas.

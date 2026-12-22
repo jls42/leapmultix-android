@@ -112,4 +112,4 @@ Jullie kiezen het bedrag, hoe klein ook. En anderen over het spel vertellen help
 
 ## Licentie
 
-[AGPL-3.0-or-later](LICENSE), net als het spel.
+De code, teksten en afbeeldingen in deze repository vallen onder [AGPL-3.0-or-later](LICENSE), net als die van het spel. De app bevat ook de opgenomen stemmen, de geluidseffecten en de introductievideo's van de personages uit het spel: deze licentie geldt daar niet voor.

@@ -115,4 +115,4 @@ much. Thank you!
 
 ## License
 
-[AGPL-3.0-or-later](LICENSE), like the game.
+The code, text and images in this repository are licensed under [AGPL-3.0-or-later](LICENSE), like those of the game. The app also includes the game's recorded voices, sound effects and character intro videos: this license does not cover them.
