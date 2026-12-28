@@ -107,4 +107,4 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 ## 许可证
 
-本仓库的代码、文本和图片采用 [AGPL-3.0-or-later](LICENSE) 许可证，与游戏的代码、文本和图片所用的许可证相同。应用还包含游戏的录制语音、音效和角色介绍视频，本许可证不涵盖这些内容。
+本仓库的代码、文本和图片采用 [AGPL-3.0-or-later](LICENSE) 许可证，与游戏的代码、文本和图片所用的许可证相同。游戏的语音 Marie、Jane 和 Sulafat 以相同的许可证发布在单独的仓库中：[leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres)。应用还包含游戏的法语语音 Lucie、音效和角色介绍视频，本许可证不涵盖这些内容。

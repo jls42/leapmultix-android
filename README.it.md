@@ -113,4 +113,4 @@ L'importo lo scegliete voi, anche piccolissimo. E parlare del gioco intorno a vo
 
 ## Licenza
 
-Il codice, i testi e le immagini di questo repository sono distribuiti con licenza [AGPL-3.0-or-later](LICENSE), come quelli del gioco. L'app include anche le voci registrate, gli effetti sonori e i video di presentazione dei personaggi del gioco: questa licenza non li copre.
+Il codice, i testi e le immagini di questo repository sono distribuiti con licenza [AGPL-3.0-or-later](LICENSE), come quelli del gioco. Le voci Marie, Jane e Sulafat del gioco sono pubblicate con la stessa licenza in un repository separato: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). L'app include anche la voce francese Lucie, gli effetti sonori e i video di presentazione dei personaggi del gioco: questa licenza non li copre.

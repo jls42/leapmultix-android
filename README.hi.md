@@ -112,4 +112,4 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 ## लाइसेंस
 
-इस repository का code, टेक्स्ट और चित्र [AGPL-3.0-or-later](LICENSE) के अंतर्गत हैं, खेल के code, टेक्स्ट और चित्रों के समान। ऐप में खेल की रिकॉर्ड की गई आवाज़ें, ध्वनि प्रभाव और पात्रों के परिचय वीडियो भी शामिल हैं: यह license उन पर लागू नहीं होता।
+इस repository का code, टेक्स्ट और चित्र [AGPL-3.0-or-later](LICENSE) के अंतर्गत हैं, खेल के code, टेक्स्ट और चित्रों के समान। खेल की Marie, Jane और Sulafat आवाज़ें इसी license के अंतर्गत एक अलग repository में प्रकाशित हैं: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres)। ऐप में खेल की फ़्रेंच आवाज़ Lucie, ध्वनि प्रभाव और पात्रों के परिचय वीडियो भी शामिल हैं: यह license उन पर लागू नहीं होता।
