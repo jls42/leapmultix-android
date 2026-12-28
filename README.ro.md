@@ -113,4 +113,4 @@ Voi alegeți suma, oricât de mică. Iar dacă vorbiți despre joc celor din jur
 
 ## Licență
 
-Codul, textele și imaginile din acest depozit sunt licențiate sub [AGPL-3.0-or-later](LICENSE), la fel ca cele ale jocului. Aplicația include și vocile înregistrate, efectele sonore și videoclipurile de prezentare a personajelor din joc: această licență nu le acoperă.
+Codul, textele și imaginile din acest depozit sunt licențiate sub [AGPL-3.0-or-later](LICENSE), la fel ca cele ale jocului. Vocile Marie, Jane și Sulafat din joc sunt publicate sub aceeași licență într-un depozit separat: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). Aplicația include și vocea franceză Lucie, efectele sonore și videoclipurile de prezentare a personajelor din joc: această licență nu le acoperă.

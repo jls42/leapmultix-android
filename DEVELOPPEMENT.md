@@ -80,6 +80,9 @@ SANS_VOIX=1 scripts/build-aab.sh main
 - L'appli ne porte alors que la ressource de voix sans langue (`res/raw/`, suivie par git, sans
   aucun clip) ; dans l'appli complète, la voix pèse environ 70 Mo par langue (489 Mo pour les
   trois quand les clips étaient en MP3).
+- Les voix Marie, Jane et Sulafat sont aussi publiées sous AGPL-3.0-or-later, en MP3, dans
+  [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). La construction ne les
+  lit pas encore : elle attend les clips Opus du dépôt privé.
 - Dans cette appli, le jeu lit avec la synthèse vocale du téléphone (plugin `LeapMultixSpeech`,
   ci-dessous) : la page de l'appli n'a pas celle d'un navigateur.
 - `scripts/build-release.sh` refuse `SANS_VOIX=1`, et vérifie dans l'AAB produit que chacune des

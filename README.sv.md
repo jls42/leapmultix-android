@@ -112,4 +112,4 @@ Ni väljer beloppet, hur litet det än är. Och att berätta om spelet för andr
 
 ## Licens
 
-Koden, texterna och bilderna i det här repot är licensierade under [AGPL-3.0-or-later](LICENSE), precis som spelets. Appen innehåller även spelets inspelade röster, ljudeffekter och introduktionsvideor för figurerna: de omfattas inte av denna licens.
+Koden, texterna och bilderna i det här repot är licensierade under [AGPL-3.0-or-later](LICENSE), precis som spelets. Spelets röster Marie, Jane och Sulafat är publicerade under samma licens i ett separat repo: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). Appen innehåller även spelets franska röst Lucie, ljudeffekter och introduktionsvideor för figurerna: de omfattas inte av denna licens.
