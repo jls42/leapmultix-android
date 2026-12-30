@@ -1,5 +1,6 @@
 package org.jls42.leapmultix;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
 import android.content.res.Configuration;
@@ -8,7 +9,6 @@ import android.net.Uri;
 import android.os.LocaleList;
 import android.util.Log;
 import android.webkit.WebResourceResponse;
-import com.google.android.play.core.splitcompat.SplitCompat;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -63,7 +63,7 @@ final class VoiceClips {
     private final Context app;
     private final String host;
     private final Map<String, Voice> voices = new HashMap<>();
-    private final VoiceLanguages languages;
+    private final VoiceDownloads languages;
 
     /**
      * @param app contexte de l'application
@@ -75,7 +75,7 @@ final class VoiceClips {
         this.languages = new VoiceLanguages(app);
     }
 
-    VoiceLanguages languages() {
+    VoiceDownloads languages() {
         return languages;
     }
 
@@ -185,6 +185,9 @@ final class VoiceClips {
     }
 
     /** La voix de cette langue, lue une fois ; null tant que le téléphone ne l'a pas */
+    // AppBundleLocaleChanges ne vaut que pour un AAB découpé par langue : la variante de Google Play
+    // télécharge les langues absentes (VoiceLanguages), celle de F-Droid est un APK entier
+    @SuppressLint("AppBundleLocaleChanges")
     private synchronized Voice voiceOf(String lang) {
         Voice known = voices.get(lang);
         if (known != null) return known;
@@ -192,7 +195,7 @@ final class VoiceClips {
         config.setLocales(new LocaleList(Locale.forLanguageTag(lang)));
         Context localized = app.createConfigurationContext(config);
         // Une langue arrivée depuis le lancement n'est visible qu'après ce branchement
-        SplitCompat.install(localized);
+        SplitResources.attachTo(localized);
         Resources resources = localized.getResources();
         try (InputStream in = resources.openRawResource(R.raw.voix_index)) {
             Voice voice = parseIndex(resources, lang, readText(in));

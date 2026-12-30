@@ -14,7 +14,8 @@ if (appRevision < 0 || appRevision > 99) {
     throw new GradleException("appRevision entre 0 et 99, pas ${appRevision}")
 }
 // Clé d'envoi du Play Store : quatre propriétés Gradle que le propriétaire pose lui-même hors du
-// dépôt (~/.gradle/gradle.properties). Sans elles, l'AAB de publication sort non signé.
+// dépôt (~/.gradle/gradle.properties). Sans elles, l'AAB de publication sort non signé. Elle ne
+// signe que la variante de Google Play.
 def uploadStore = project.findProperty('leapmultixUploadStoreFile')
 
 android {
@@ -60,11 +61,42 @@ android {
             }
         }
     }
-    buildTypes {
-        release {
+    // Deux applis, un seul code : src/main est commun, src/play et src/fdroid donnent chacun leur
+    // version des mêmes classes (UpdatePrompt, VoiceLanguages, SplitResources).
+    // - play : l'appli de Google Play (AAB), avec ses mises à jour et ses voix à télécharger ;
+    // - fdroid : un seul APK pour F-Droid, sans aucune bibliothèque de Google, tout dedans.
+    flavorDimensions = ["store"]
+    productFlavors {
+        play {
+            dimension = "store"
+            isDefault = true
+            // Ressources livrées par Google Play après l'installation (la voix d'une langue) :
+            // visibles dès le lancement (SplitResources)
+            manifestPlaceholders = [applicationClass: 'com.google.android.play.core.splitcompat.SplitCompatApplication']
             if (uploadStore) {
                 signingConfig = signingConfigs.upload
             }
+        }
+        fdroid {
+            dimension = "store"
+            // Une autre appli pour Android : elle s'installe à côté de celle de Google Play, qui
+            // a une autre signature
+            applicationIdSuffix = ".fdroid"
+            manifestPlaceholders = [applicationClass: 'android.app.Application']
+        }
+    }
+    sourceSets {
+        // Un APK n'a pas de pack : les images du pack de Google Play entrent dans l'appli, aux
+        // mêmes adresses
+        fdroid.assets.srcDir rootProject.file('images_pack/src/main/assets')
+    }
+    // Pas de liste des bibliothèques, chiffrée pour Google, dans un APK ; l'AAB de Google Play
+    // garde la sienne
+    dependenciesInfo {
+        includeInApk = false
+    }
+    buildTypes {
+        release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -77,9 +109,20 @@ android {
 // outil de construction) : ./gradlew --no-daemon :app:dependencies --write-locks
 dependencyLocking {
     lockFile = rootProject.file('gradle.lockfile')
+    // Une liste absente du fichier arrête la construction, au lieu de passer sans verrou
+    lockMode = LockMode.STRICT
 }
-configurations.matching { it.name ==~ /(debug|release)(Compile|Runtime)Classpath/ }.configureEach {
+def lockedClasspaths = configurations.matching { it.name ==~ /(play|fdroid)(Debug|Release)(Compile|Runtime)Classpath/ }
+lockedClasspaths.configureEach {
     resolutionStrategy.activateDependencyLocking()
+}
+// Quatre listes par variante : deux types de construction, compiler et embarquer. Un nom de
+// variante changé ferait perdre le verrouillage sans rien dire
+afterEvaluate {
+    def expected = android.productFlavors.size() * 4
+    if (lockedClasspaths.size() != expected) {
+        throw new GradleException("Versions verrouillées : ${lockedClasspaths.size()} listes au lieu de ${expected} (${lockedClasspaths.names})")
+    }
 }
 
 repositories {
@@ -96,14 +139,14 @@ dependencies {
     implementation project(':capacitor-android')
     // Invite de mise à jour au lancement (UpdatePrompt) : la bibliothèque de Google Play qui
     // demande au Play Store du téléphone si une version plus récente existe
-    implementation "com.google.android.play:app-update:$playAppUpdateVersion"
+    playImplementation "com.google.android.play:app-update:$playAppUpdateVersion"
     // Voix d'une langue que le téléphone n'a pas reçue à l'installation (VoiceLanguages) : la
     // bibliothèque de Google Play qui télécharge les ressources d'une langue à la demande
-    implementation "com.google.android.play:feature-delivery:$playFeatureDeliveryVersion"
+    playImplementation "com.google.android.play:feature-delivery:$playFeatureDeliveryVersion"
     testImplementation "junit:junit:$junitVersion"
     // Test de UpdatePrompt : le faux Play Store a besoin d'un PendingIntent, que les classes
     // d'Android hors téléphone ne fabriquent pas (PendingIntent.getBroadcast simulé)
-    testImplementation "org.mockito:mockito-core:$mockitoVersion"
+    testPlayImplementation "org.mockito:mockito-core:$mockitoVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
@@ -112,4 +155,5 @@ dependencies {
 apply from: 'capacitor.build.gradle'
 
 // Pas de Google Services (notifications push, mesure) : l'appli ne contacte aucun serveur
-// elle-même. Seule la mise à jour passe par le Play Store du téléphone (UpdatePrompt).
+// elle-même. Dans la variante de Google Play, la mise à jour et la voix d'une autre langue passent
+// par le Play Store du téléphone (UpdatePrompt, VoiceLanguages) ; celle de F-Droid ne demande rien.

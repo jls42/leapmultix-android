@@ -107,7 +107,15 @@ if [[ "${SANS_VOIX:-}" != 1 ]]; then
 fi
 POLICY=$(mktemp)
 git -C "$REPO" show "$BRANCH:confidentialite-android.html" > "$POLICY"
-python3 -I "$(dirname "$0")/app-texts.py" "$WWW" "$POLICY" "${VOICE_LANGS[@]}"
+# Variante F-Droid (scripts/build-fdroid.sh) : ni Google Play, ni voix enregistrée dans les textes ;
+# les badges de Google Play, que plus rien ne montre, partent aussi
+FDROID_TEXTS=()
+if [[ "${VARIANTE:-play}" = fdroid ]]; then
+  [[ "${SANS_VOIX:-}" = 1 ]] || { echo "VARIANTE=fdroid se construit avec SANS_VOIX=1" >&2; exit 1; }
+  FDROID_TEXTS=(--fdroid)
+  rm -r "$WWW/assets/google-play"
+fi
+python3 -I "$(dirname "$0")/app-texts.py" "${FDROID_TEXTS[@]}" "$WWW" "$POLICY" "${VOICE_LANGS[@]}"
 rm -f "$POLICY"
 if grep -qi "plausible analytics" "$WWW/assets/translations/"*.json; then echo "Plausible encore décrit dans les textes de l'appli" >&2; exit 1; fi
 

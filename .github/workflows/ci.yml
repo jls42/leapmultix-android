@@ -1,6 +1,7 @@
 # Contrôle de l'appli à chaque push et chaque PR (Dependabot compris) : scripts (shellcheck),
-# dépendances npm, synchronisation Capacitor, Android Lint (toute remarque est une erreur) et
-# construction de l'AAB. Le site et la voix n'y sont pas : une page d'essai et deux packs d'un
+# dépendances npm, synchronisation Capacitor, puis les deux variantes de l'appli (Google Play et
+# F-Droid) : tests unitaires, Android Lint (toute remarque est une erreur), construction de l'AAB
+# et de l'APK, et aucune bibliothèque de Google Play dans celui de F-Droid. Le site et la voix n'y sont pas : une page d'essai et deux packs d'un
 # fichier les remplacent, l'appli complète se construit en local (scripts/build-aab.sh).
 name: CI
 
@@ -52,9 +53,14 @@ jobs:
             printf 'essai\n' > "android/$pack/src/main/assets/public/essai.txt"
           done
 
-      - name: Android Lint et AAB
+      - name: Tests, Android Lint, AAB et APK F-Droid
         working-directory: android
-        run: ./gradlew --no-daemon lintDebug bundleDebug
+        run: >-
+          ./gradlew --no-daemon testPlayDebugUnitTest testFdroidDebugUnitTest
+          lintPlayDebug lintFdroidDebug bundlePlayDebug assembleFdroidDebug
+
+      - name: Aucune bibliothèque de Google Play dans l'APK F-Droid
+        run: scripts/check-fdroid.sh android/app/build/outputs/apk/fdroid/debug/app-fdroid-debug.apk
 
   # Notifications Telegram, comme pour le site du jeu : après chaque push sur main, un message
   # dit si les contrôles sont passés, avec le titre du commit ; un échec donne le lien du run.

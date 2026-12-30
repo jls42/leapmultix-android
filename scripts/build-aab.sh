@@ -21,9 +21,10 @@ echo "=== cap sync $(date +%H:%M:%S)"
 [[ "${SKIP_SITE:-}" = 1 ]] || node_modules/.bin/cap sync android 2>&1 | tail -3
 echo "=== packs $(date +%H:%M:%S)"
 [[ "${SKIP_SITE:-}" = 1 ]] || bash scripts/pack-assets.sh
+bash scripts/check-site.sh play
 echo "=== AAB $(date +%H:%M:%S)"
-(cd android && ./gradlew --no-daemon --quiet -Dorg.gradle.jvmargs=-Xmx4g bundleDebug 2>&1 | grep -v "^20..-..-..T" | tail -15)
-AAB=$APP/android/app/build/outputs/bundle/debug/app-debug.aab
+(cd android && ./gradlew --no-daemon --quiet -Dorg.gradle.jvmargs=-Xmx4g bundlePlayDebug 2>&1 | grep -v "^20..-..-..T" | tail -15)
+AAB=$APP/android/app/build/outputs/bundle/playDebug/app-play-debug.aab
 ls -l "$AAB"
 unzip -l "$AAB" | awk '{print $4}' | cut -d/ -f1 | sort | uniq -c
 bash scripts/check-bundle.sh "$AAB" --debug

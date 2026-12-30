@@ -10,6 +10,8 @@
 // - Fêtes à ne pas embarquer hors de ce délai : --absent, sinon la variable FETES_ABSENTES,
 //   sinon toutes. Une liste vide (FETES_ABSENTES=) embarque tout. Un identifiant inconnu du
 //   jeu arrête tout.
+// - SANS_FETES=1 : aucune fête, même en cours. Le résultat ne dépend plus du jour de la
+//   construction (variante F-Droid, reconstruite par d'autres à une autre date).
 // - Le jeu apprend quelles fêtes manquent par la balise « leapmultix-seasons-absent »
 //   d'index.html : il ne demande alors aucune de leurs images.
 // Dates et marques des fichiers viennent du site embarqué lui-même (www/js/core/seasons.js).
@@ -57,6 +59,7 @@ function parseArgs(argv, env) {
     absent: env.FETES_ABSENTES ?? EVERY_SEASON,
     within: env.FETES_PROCHES_JOURS ?? String(KEEP_WITHIN_DAYS),
     today: null,
+    none: env.SANS_FETES === '1',
   };
   const rest = [...argv];
   while (rest.length) {
@@ -274,7 +277,9 @@ export async function main(argv, { env = process.env, log = console.log } = {}) 
     options.absent === EVERY_SEASON
       ? seasons.SEASONS.map(({ id }) => id)
       : [...new Set(options.absent.split(',').map(id => id.trim()).filter(Boolean))];
-  const absent = sortSeasons(asked, seasons, { today, within }, log);
+  const absent = options.none
+    ? seasons.SEASONS.map(({ id }) => ({ id }))
+    : sortSeasons(asked, seasons, { today, within }, log);
   const absentIds = absent.map(({ id }) => id);
 
   // La balise d'abord : sans elle, le jeu demanderait des images qui ne sont plus là
@@ -297,16 +302,20 @@ export async function main(argv, { env = process.env, log = console.log } = {}) 
   const entries = pruneImageMap(options.www, absentIds);
   writeFile(indexFile, page.replace(META_EMPTY, META_EMPTY.replace('""', `"${absentIds.join(',')}"`)));
   stopOn(finalProblems(options.www, absentIds));
+  const summary =
+    `retiré : ${removed.count} fichiers, ${(removed.bytes / 2 ** 20).toFixed(1)} Mo, ` +
+    `${entries} images de la carte`;
+  if (options.none) {
+    log(`fêtes absentes : toutes (SANS_FETES=1)\n${summary}`);
+    return;
+  }
   for (const { id, start, back } of absent) {
     log(
       `fête absente : ${label(id)} (prochaine le ${french(start)}) ; ` +
         `une appli construite à partir du ${french(back)} la reprend`
     );
   }
-  log(
-    `retiré : ${removed.count} fichiers, ${(removed.bytes / 2 ** 20).toFixed(1)} Mo, ` +
-      `${entries} images de la carte`
-  );
+  log(summary);
   const [soonest] = absent.toSorted((a, b) => a.start - b.start);
   log(
     `PROCHAINE VERSION : ${label(soonest.id)} commence le ${french(soonest.start)} ; sans une ` +
