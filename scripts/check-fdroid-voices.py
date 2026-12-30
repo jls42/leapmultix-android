@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VOICES = ROOT / "scripts" / "fdroid" / "voices.json"
 SITE = ROOT / "www" / "voice"
+VOICE_FOLDER = "assets/public/voice/"
 # res/raw/voix.ogg, suivi par git : ce que lit une langue sans voix enregistrée
 NO_VOICE = b"\0"
 
@@ -32,30 +33,41 @@ def packed(folder):
     return digest.hexdigest()
 
 
-def main() -> int:
-    wanted = {lang: voice["version"]
-              for lang, voice in json.loads(VOICES.read_text(encoding="utf-8"))["languages"].items()}
-    expected = {packed(SITE / lang / version): f"{lang} ({version})" for lang, version in wanted.items()}
-    expected[hashlib.sha256(NO_VOICE).hexdigest()] = "sans langue (aucun clip)"
-    with zipfile.ZipFile(sys.argv[1]) as archive:
-        sounds = [info for info in archive.infolist() if info.filename.endswith(".ogg")]
-        found = [hashlib.sha256(archive.read(info)).hexdigest() for info in sounds]
-        index = json.loads(archive.read("assets/public/voice/index.json"))
-        loose = [name for name in archive.namelist()
-                 if name.startswith("assets/public/voice/") and not name.endswith("/index.json")]
-    announced = {lang: voice["version"] for lang, voice in index["languages"].items()}
-    problems = []
+def expected_sounds(wanted):
+    """Empreinte de chaque ressource attendue, et ce qu'elle est."""
+    sounds = {packed(SITE / lang / version): f"{lang} ({version})" for lang, version in wanted.items()}
+    sounds[hashlib.sha256(NO_VOICE).hexdigest()] = "sans langue (aucun clip)"
+    return sounds
+
+
+def versions(index):
+    """La version de chaque langue, dans voices.json comme dans l'index que lit le jeu."""
+    return {lang: voice["version"] for lang, voice in index["languages"].items()}
+
+
+def gaps(archive, wanted, expected):
+    """Écarts entre l'APK et ce qui est attendu : phrases prêtes à afficher."""
+    names = archive.namelist()
+    found = [hashlib.sha256(archive.read(name)).hexdigest() for name in names if name.endswith(".ogg")]
     if sorted(found) != sorted(expected):
-        problems.append(f"{len(found)} ressources de voix, attendu : {', '.join(expected.values())}")
+        yield f"{len(found)} ressources de voix, attendu : {', '.join(expected.values())}"
+    announced = versions(json.loads(archive.read(f"{VOICE_FOLDER}index.json")))
     if announced != wanted:
-        problems.append(f"l'index annonce {announced}, attendu {wanted}")
-    if loose:
-        problems.append(f"clips hors de leur ressource : {loose[:3]}")
+        yield f"l'index annonce {announced}, attendu {wanted}"
+    loose = [name for name in names if name.startswith(VOICE_FOLDER)]
+    if loose != [f"{VOICE_FOLDER}index.json"]:
+        yield f"clips hors de leur ressource : {loose[:3]}"
+
+
+def main() -> int:
+    wanted = versions(json.loads(VOICES.read_text(encoding="utf-8")))
+    expected = expected_sounds(wanted)
+    with zipfile.ZipFile(sys.argv[1]) as archive:
+        problems = list(gaps(archive, wanted, expected))
     for problem in problems:
         print(f"voix de l'APK F-Droid : {problem}", file=sys.stderr)
     if not problems:
-        size = sum(info.file_size for info in sounds) / 2**20
-        print(f"voix de l'APK : {', '.join(sorted(expected.values()))}, {size:.0f} Mo, et aucune autre")
+        print(f"voix de l'APK : {', '.join(sorted(expected.values()))}, et aucune autre")
     return 1 if problems else 0
 
 
