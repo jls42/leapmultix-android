@@ -28,23 +28,10 @@ import java.util.Map;
  * (AppLanguageRoute). Chaque changement (téléchargement, arrivée, échec) est dit à l'écouteur,
  * qui le transmet au jeu (VoicePlugin).
  */
-final class VoiceLanguages {
+final class VoiceLanguages implements VoiceDownloads {
 
-    static final String DOWNLOADING = "downloading";
-    static final String INSTALLED = "installed";
-    static final String FAILED = "failed";
     static final int CONFIRM_REQUEST = 4207;
     private static final String TAG = "LeapMultixVoix";
-
-    /** Reçoit chaque changement d'une langue demandée */
-    interface Listener {
-        /**
-         * @param state DOWNLOADING, INSTALLED ou FAILED
-         * @param percent part téléchargée, de 0 à 100
-         * @param errorCode code d'erreur de Google Play après un échec, 0 sinon
-         */
-        void onChange(String lang, String state, int percent, int errorCode);
-    }
 
     private final SplitInstallManager manager;
     private final Map<String, Integer> pending = new HashMap<>();
@@ -61,17 +48,18 @@ final class VoiceLanguages {
         manager.registerListener(this::onState);
     }
 
-    void listen(Listener changes) {
+    @Override
+    public void listen(Listener changes) {
         listener = changes;
     }
 
-    /** L'écran qui montrera la confirmation de Google Play, quand elle est exigée */
-    void attach(Activity screen) {
+    @Override
+    public void attach(Activity screen) {
         activity = new WeakReference<>(screen);
     }
 
-    /** Part téléchargée d'une langue en cours de téléchargement (0 à 100), ou -1 */
-    synchronized int percentOf(String lang) {
+    @Override
+    public synchronized int percentOf(String lang) {
         Integer percent = pending.get(lang);
         return percent == null ? -1 : percent;
     }
@@ -81,36 +69,14 @@ final class VoiceLanguages {
         return !installed && !pending;
     }
 
-    /** Ce qui suit l'annonce « installée » de Google Play, selon que la voix se lit déjà */
-    enum AfterInstall { ANNOUNCE, RETRY, RECREATE }
-
-    /** Essais de lecture d'une voix annoncée installée, espacés de READ_DELAY_MS : 10 s en tout */
-    static final int READ_TRIES = 40;
-    static final long READ_DELAY_MS = 250;
-
-    /**
-     * Google Play annonce une langue installée avant que l'appli déjà lancée voie ses
-     * ressources : la voix n'est dite prête qu'une fois lisible. Passé READ_TRIES essais,
-     * l'écran est recréé, comme Google le demande pour une langue téléchargée.
-     * @param attempt numéro de l'essai, à partir de 1
-     */
-    static AfterInstall afterInstall(boolean readable, int attempt) {
-        if (readable) return AfterInstall.ANNOUNCE;
-        return attempt < READ_TRIES ? AfterInstall.RETRY : AfterInstall.RECREATE;
-    }
-
     /** Part téléchargée, de 0 à 100 ; 0 tant que la taille n'est pas connue */
     static int percent(long downloaded, long total) {
         if (total <= 0 || downloaded <= 0) return 0;
         return (int) Math.min(100, downloaded * 100 / total);
     }
 
-    /**
-     * Demande la voix de cette langue à Google Play.
-     * @param installed vrai quand l'appli a déjà cette voix
-     * @return faux quand rien n'a été lancé (déjà là, ou demande en cours)
-     */
-    boolean download(String lang, boolean installed) {
+    @Override
+    public boolean download(String lang, boolean installed) {
         boolean now;
         synchronized (this) {
             if (!shouldRequest(installed, pending.containsKey(lang))) return false;

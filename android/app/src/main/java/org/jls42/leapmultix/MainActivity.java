@@ -22,7 +22,6 @@ import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
 import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.WebViewListener;
-import com.google.android.play.core.splitcompat.SplitCompat;
 
 /**
  * Au lancement, après l'écran du système (le panda), l'image de bienvenue en portrait couvre
@@ -45,7 +44,8 @@ import com.google.android.play.core.splitcompat.SplitCompat;
  *
  * Mise à jour : une fois l'image de bienvenue partie, Google Play propose la version plus récente
  * s'il y en a une, sur son propre écran ; une mise à jour acceptée puis interrompue reprend au
- * retour au premier plan (UpdatePrompt).
+ * retour au premier plan (UpdatePrompt). Dans la variante F-Droid, le jeu ne demande rien : les
+ * mises à jour passent par l'appli F-Droid.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -70,7 +70,7 @@ public class MainActivity extends BridgeActivity {
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
         // Les ressources d'une langue téléchargée après l'installation (la voix : VoiceLanguages)
-        SplitCompat.installActivity(this);
+        SplitResources.attachTo(this);
     }
 
     @Override

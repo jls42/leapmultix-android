@@ -29,9 +29,11 @@ scripts/build-aab.sh main                 # appli d'essai : site de la branche, 
 SKIP_SITE=1 scripts/build-aab.sh          # sans refaire www/ ni les packs
 SANS_VOIX=1 scripts/build-aab.sh main     # sans le dépôt des voix (jamais pour une publication)
 scripts/build-release.sh main             # AAB de publication, signé et contrôlé
+scripts/build-fdroid.sh main              # APK de la variante F-Droid, non signé et contrôlé
 scripts/check-bundle.sh <fichier.aab>     # contenu de l'AAB : le jeu et rien d'autre
 shellcheck scripts/*.sh                   # comme la CI
-(cd android && ./gradlew --no-daemon lintDebug bundleDebug)   # comme la CI
+# comme la CI
+(cd android && ./gradlew --no-daemon testPlayDebugUnitTest testFdroidDebugUnitTest lintPlayDebug lintFdroidDebug bundlePlayDebug assembleFdroidDebug)
 ```
 
 - La branche donnée est une référence **locale** du dépôt du jeu : la mettre à jour avant
@@ -48,6 +50,9 @@ shellcheck scripts/*.sh                   # comme la CI
   profils des joueurs sont rangés par adresse.
 - **L'identifiant** `org.jls42.leapmultix` et le nom des plugins que le jeu appelle
   (`LeapMultixFiles`, `LeapMultixSpeech`) : le jeu les détecte par leur nom.
+- **Deux variantes, un seul code** : `play` (Google Play) et `fdroid` (F-Droid, identifiant
+  `org.jls42.leapmultix.fdroid`). Rien de Google Play n'entre dans `src/main` : une bibliothèque de
+  Google se déclare en `playImplementation`, et son code va dans `src/play`.
 - **Le numéro de version** se tire du site embarqué (v102 donne 10200) ; il ne s'écrit pas à la
   main. Google Play refuse un numéro déjà envoyé, même d'une version retirée.
 - **Une appli publiée embarque la voix enregistrée** : `build-release.sh` refuse `SANS_VOIX=1`.

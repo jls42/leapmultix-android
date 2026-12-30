@@ -1,5 +1,5 @@
 #!/bin/bash
-# AAB de publication pour le Play Store : site de la branche donnée, packs, bundleRelease signé
+# AAB de publication pour le Play Store : site de la branche donnée, packs, bundlePlayRelease signé
 # par la clé d'envoi (propriétés Gradle du propriétaire, que ce script ne lit jamais), puis
 # contrôles : numéro de version tiré du site, appli non débogable, signature présente et qui
 # n'est pas la clé de débogage, taille de chaque module, contenu (scripts/check-bundle.sh).
@@ -14,7 +14,7 @@ mkdir -p "$S"
 BT=$HOME/Android/bundletool/bundletool-all-1.18.3.jar
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 export ANDROID_HOME=$HOME/Android/Sdk
-AAB=$APP/android/app/build/outputs/bundle/release/app-release.aab
+AAB=$APP/android/app/build/outputs/bundle/playRelease/app-play-release.aab
 cd "$APP"
 # Une appli publiée embarque toujours la voix enregistrée
 if [[ "${SANS_VOIX:-}" = 1 ]]; then
@@ -27,10 +27,11 @@ echo "=== cap sync $(date +%H:%M:%S)"
 [[ "${SKIP_SITE:-}" = 1 ]] || node_modules/.bin/cap sync android 2>&1 | tail -3
 echo "=== packs $(date +%H:%M:%S)"
 [[ "${SKIP_SITE:-}" = 1 ]] || bash scripts/pack-assets.sh
+bash scripts/check-site.sh play
 echo "=== AAB de publication $(date +%H:%M:%S)"
 rm -f "$AAB"
 if ! (cd android && ./gradlew --no-daemon --quiet -Dorg.gradle.jvmargs=-Xmx4g \
-  -PappRevision="$REVISION" bundleRelease) > "$S/release-gradle.log" 2>&1; then
+  -PappRevision="$REVISION" bundlePlayRelease) > "$S/release-gradle.log" 2>&1; then
   tail -30 "$S/release-gradle.log" >&2
   echo "Construction en échec (journal : $S/release-gradle.log)" >&2
   exit 1

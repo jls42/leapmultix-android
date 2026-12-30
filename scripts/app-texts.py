@@ -23,11 +23,17 @@ pour télécharger la voix d'une autre langue quand le joueur l'accepte). Dans w
   partent : elles répétaient les réponses du site.
 Chaque remplacement doit trouver son texte exactement une fois, sinon le script échoue.
 
-Usage : app-texts.py <www> <confidentialite-android.html> [<langue à voix enregistrée>…]
+Usage : app-texts.py [--fdroid] <www> <confidentialite-android.html> [<langue à voix enregistrée>…]
 
 Les langues données en plus sont celles dont l'appli embarque la voix (scripts/voice-languages.sh) :
 chacune doit décrire sa voix enregistrée (écrite ici, ou « phone_voice » dans son fichier), et
 aucune autre ne doit la promettre. Sans elles (appli sans voix), ce contrôle n'a pas lieu.
+
+--fdroid : la variante F-Droid, sans Google Play ni voix enregistrée. Ses textes (scripts/fdroid/
+texts.json, dans chaque langue) passent après ceux de l'appli, sa politique de confidentialité et
+sa note des mentions légales viennent de scripts/fdroid/policy.json, les liens vers la fiche
+Google Play et leurs badges partent, et le script échoue si un texte montré au joueur nomme encore
+Google Play.
 """
 import json
 import re
@@ -234,6 +240,11 @@ WRITTEN_HERE = frozenset(TEXTS)
 # PHONE_VOICE) ; sans voix enregistrée, ses textes disent que le jeu y lit avec la voix du
 # téléphone, et elle n'a pas de « phone_voice ».
 OTHER_LANGUAGES = Path(__file__).resolve().parent / "app-texts"
+FDROID = Path(__file__).resolve().parent / "fdroid"
+GOOGLE_PLAY = re.compile(r"google play|play store|play\.google|policies\.google", re.I)
+# Textes du jeu que la variante F-Droid ne montre jamais : le lien vers la fiche Google Play
+# (retiré de la page) et le téléchargement d'une voix (le plugin répond qu'il n'y en a aucune)
+FDROID_UNSEEN = re.compile(r"android_app_|voice_download_|recorded_voice_")
 
 LEGAL_NOTE = """<div class="legal-section">
                 <h2 class="section-title">Appli Android</h2>
@@ -338,6 +349,53 @@ def section(page, slide):
     return start, page.index("</section>", start)
 
 
+def reworded(text, changes, what):
+    """Applique des remplacements écrits sur une ligne à un texte qui, lui, va à la ligne."""
+    for change in changes:
+        pattern = r"\s+".join(re.escape(word) for word in change["from"].split())
+        text, count = re.subn(pattern, lambda _, new=change["to"]: new, text)
+        if count != change.get("times", 1):
+            sys.exit(f"app-texts : {what} : passage trouvé {count} fois : {change['from'][:80]}")
+    return text
+
+
+def fdroid_variant(policy):
+    """Textes de la variante F-Droid, à la place de ceux de l'appli ; rend sa politique de
+    confidentialité et sa note des mentions légales."""
+    texts = json.loads(read(FDROID / "texts.json"))
+    if set(texts) != set(TEXTS):
+        sys.exit("app-texts : fdroid/texts.json n'a pas les langues de l'appli "
+                 f"({', '.join(sorted(set(texts) ^ set(TEXTS)))})")
+    for lang, changed in texts.items():
+        if set(changed) != set(texts["fr"]) or not set(changed) <= set(TEXTS[lang]):
+            sys.exit(f"app-texts : fdroid/texts.json : clés inattendues ({lang})")
+        TEXTS[lang].update(changed)
+        PHONE_VOICE[lang] = {}
+    wording = json.loads(read(FDROID / "policy.json"))
+    note = reworded(LEGAL_NOTE, [wording["legal_note"]], "note des mentions légales")
+    policy = reworded(policy, wording["policy"], "politique de confidentialité")
+    if GOOGLE_PLAY.search(article(policy, "fr") + article(policy, "en") + note):
+        sys.exit("app-texts : un texte juridique de la variante F-Droid nomme encore Google Play")
+    return policy, note
+
+
+def drop_play_links(page):
+    """Retire les liens vers la fiche Google Play (masqués dans l'appli) et leurs badges."""
+    page, count = re.subn(
+        r'\s*<div [^>]*data-android-app-link[^>]*>(?:(?!</div>).)*</a>(?:\s*<div [^>]*></div>)?\s*</div>', "",
+        page, flags=re.S)
+    if count < 1 or "play.google.com" in page or "data-android-app-link" in page:
+        sys.exit("app-texts : lien vers la fiche Google Play introuvable ou encore dans la page")
+    return page
+
+
+def check_fdroid_wording(texts, lang):
+    left = [key for key in keys_matching(texts, GOOGLE_PLAY)
+            if not FDROID_UNSEEN.match(key)]
+    if left:
+        sys.exit(f"app-texts : {lang}.json nomme encore Google Play ({', '.join(left)})")
+
+
 def privacy_screen(page, policy):
     start, end = section(page, "slide10")
     screen = page[start:end]
@@ -354,10 +412,10 @@ def privacy_screen(page, policy):
     return page[:start] + screen + page[end:]
 
 
-def legal_screen(page):
+def legal_screen(page, note):
     start, end = section(page, "slide9")
     screen = once(r'(?<=<div class="legal-body" lang="fr">\n)\s*(?=<div class="legal-section">)',
-                  "              " + LEGAL_NOTE, page[start:end], "début des mentions légales")
+                  "              " + note, page[start:end], "début des mentions légales")
     return page[:start] + screen + page[end:]
 
 
@@ -428,7 +486,7 @@ def check_wording(texts, lang, phone_voice):
                  f"({', '.join(left)})")
 
 
-def translated_texts(www, phone_voice):
+def translated_texts(www, phone_voice, fdroid):
     translations = www / "assets" / "translations"
     missing = sorted({path.stem for path in translations.glob("*.json")} - set(TEXTS))
     if missing:
@@ -440,6 +498,8 @@ def translated_texts(www, phone_voice):
         replace_texts(texts, lang, phone_voice)
         voice_off_hints(texts, lang, phone_voice)
         check_wording(texts, lang, phone_voice)
+        if fdroid:
+            check_fdroid_wording(texts, lang)
         write(path, json.dumps(texts, ensure_ascii=False, indent=2) + "\n")
 
 
@@ -488,14 +548,23 @@ def check_voiced(voiced):
 
 
 def main():
-    www, policy_path = Path(sys.argv[1]), Path(sys.argv[2])
+    args = sys.argv[1:]
+    fdroid = args[:1] == ["--fdroid"]
+    www, policy_path, *voiced = args[1:] if fdroid else args
+    www = Path(www)
     load_other_languages()
-    check_voiced(sys.argv[3:])
-    policy = read(policy_path)
+    check_voiced(voiced)
+    policy, legal_note = read(Path(policy_path)), LEGAL_NOTE
+    if fdroid:
+        if voiced:
+            sys.exit("app-texts : la variante F-Droid n'a pas de voix enregistrée")
+        policy, legal_note = fdroid_variant(policy)
     index = www / "index.html"
     page = read(index)
     page = privacy_screen(page, policy)
-    page = legal_screen(page)
+    page = legal_screen(page, legal_note)
+    if fdroid:
+        page = drop_play_links(page)
     # Un site qui sait demander la voix du téléphone à l'appli : ses textes sur la voix restent
     phone_voice = "LeapMultixSpeech" in read(www / "js/speech.js")
     page = texts_in_page(page, phone_voice)
@@ -516,7 +585,7 @@ def main():
     if DEVICE_VOICE.search(page) and not phone_voice:
         sys.exit("app-texts : la page de l'appli promet encore la voix de l'appareil")
     write(index, page)
-    translated_texts(www, phone_voice)
+    translated_texts(www, phone_voice, fdroid)
 
 
 if __name__ == "__main__":

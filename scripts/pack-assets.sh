@@ -3,7 +3,9 @@
 # vers leur pack de ressources (Play Asset Delivery, install-time), au même chemin sous public/,
 # et range la voix de chaque langue dans une ressource de cette langue (res/raw-<langue>/,
 # scripts/pack-voice.py) : Google Play ne livre à un téléphone que la voix de ses langues.
-# Le module de base garde le reste (pages, code, sons, polices). Puis : ./gradlew bundleRelease.
+# Le module de base garde le reste (pages, code, sons, polices). Puis : ./gradlew bundlePlayRelease.
+# La variante F-Droid (scripts/build-fdroid.sh) prend les mêmes dossiers : son APK lit le pack
+# d'images comme un dossier de ressources ordinaire (sourceSets d'app/build.gradle).
 # SANS_VOIX=1 : pas de voix enregistrée (scripts/bundle-www.sh), aucune ressource de voix par langue.
 set -euo pipefail
 ANDROID=$(cd "$(dirname "$0")/../android" && pwd)

@@ -28,7 +28,7 @@ DEVICE=<id> scripts/build-aab.sh   # un autre téléphone que le premier de « a
    cette langue (`res/raw-<langue>/`, `scripts/pack-voice.py`) : Google Play ne livre à un
    téléphone que la voix de ses langues, et l'appli sert chaque clip au jeu depuis cette
    ressource (`VoiceClips.java`).
-4. `./gradlew --no-daemon bundleDebug` : l'AAB de débogage.
+4. `./gradlew --no-daemon bundlePlayDebug` : l'AAB de débogage.
 5. bundletool 1.18.3 : les APK du téléphone tirés de l'AAB, comme le ferait le Play Store,
    signés par la clé de débogage standard (`~/.config/.android/debug.keystore`), leur taille,
    puis leur installation par-dessus l'appli en place. **Jamais de désinstallation** : elle
@@ -117,10 +117,44 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
   lu, code compilé compris. Un build de débogage garde les chemins de ses ressources :
   `--debug` les tolère, et lui seul.
 - **Envoi** : Play Console, Test fermé, nouvelle version, l'AAB de
-  `android/app/build/outputs/bundle/release/`. Google re-signe l'appli avec sa propre clé.
+  `android/app/build/outputs/bundle/playRelease/`. Google re-signe l'appli avec sa propre clé.
 - **Un téléphone qui porte l'appli de débogage** ne peut pas recevoir celle du Play Store
   par-dessus : elle est signée par une autre clé, et la désinstallation effacerait les profils.
   Y tester depuis le Play Store suppose d'accepter cette perte ; sinon, un autre téléphone.
+
+## Construire la variante F-Droid
+
+```bash
+scripts/build-fdroid.sh main              # APK de publication, non signé, contrôlé
+TYPE=debug scripts/build-fdroid.sh main   # APK d'essai, signé par la clé de débogage
+REVISION=1 scripts/build-fdroid.sh main   # correction de l'appli, avec le même jeu
+```
+
+F-Droid n'accepte que des bibliothèques libres et construit lui-même l'appli depuis les sources.
+Le dépôt a donc deux variantes (`productFlavors` d'`android/app/build.gradle`) : `src/main` est
+commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classes.
+
+| | Google Play (`play`) | F-Droid (`fdroid`) |
+| --- | --- | --- |
+| Identifiant | `org.jls42.leapmultix` | `org.jls42.leapmultix.fdroid` |
+| Fichier | AAB et son pack d'images | un seul APK, images comprises |
+| Mises à jour (`UpdatePrompt`) | écran de Google Play au lancement | par l'appli F-Droid |
+| Voix d'une autre langue (`VoiceLanguages`) | téléchargée par Google Play | rien à télécharger |
+| Ressources livrées après coup (`SplitResources`) | `SplitCompat` | aucune |
+| Fêtes | celle en cours et les proches | aucune (`SANS_FETES=1`) |
+
+- **Deux applis pour Android** : elles s'installent côte à côte, chacune avec ses joueurs. La
+  « Sauvegarde des joueurs » du jeu les passe de l'une à l'autre.
+- **Sans la voix enregistrée** pour l'instant (`SANS_VOIX=1`) : le jeu lit avec la voix de l'appareil.
+- **Sans les images de fêtes** : elles dépendraient du jour de la construction, or la même version
+  doit donner la même appli chez F-Droid. `SANS_FETES=0 FETES_ABSENTES=` les embarque toutes.
+- **Ses textes** (`scripts/fdroid/`, posés par `scripts/app-texts.py --fdroid`) : questions fréquentes
+  et « À propos » dans chaque langue du jeu, politique de confidentialité et note des mentions
+  légales, sans Google Play ni voix enregistrée. Les liens vers la fiche Google Play et leurs badges
+  partent. Le script échoue si un passage remplacé de la politique a changé, si une réponse ne donne
+  plus les mêmes nombres que le jeu, ou si un texte montré au joueur nomme encore Google Play.
+- `scripts/check-fdroid.sh <fichier .apk>`, lancé par le script et par la CI, refuse un APK qui
+  contiendrait du code de Google Play.
 
 ## Outils
 
