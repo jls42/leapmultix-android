@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Contrôle les voix enregistrées d'un APK F-Droid : celles de voices.json, et rien d'autre.
 
-    check-fdroid-voices.py <fichier.apk> <scripts/fdroid/voices.json> <www/voice>
+    check-fdroid-voices.py <fichier.apk>
 
+Il compare l'APK à scripts/fdroid/voices.json et au site préparé (www/voice/) de ce dépôt.
 Les clips d'une langue sont mis bout à bout dans une ressource (pack-voice.py) : l'APK doit avoir une
 ressource par langue de voices.json, plus celle sans langue (res/raw/), qui n'a aucun clip : un seul
 octet nul. Chaque ressource doit être, octet pour octet, la suite des clips du site préparé, dans
@@ -16,6 +17,9 @@ import sys
 import zipfile
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+VOICES = ROOT / "scripts" / "fdroid" / "voices.json"
+SITE = ROOT / "www" / "voice"
 # res/raw/voix.ogg, suivi par git : ce que lit une langue sans voix enregistrée
 NO_VOICE = b"\0"
 
@@ -24,17 +28,16 @@ def packed(folder):
     """Empreinte des clips d'un dossier, mis bout à bout comme le fait pack-voice.py."""
     digest = hashlib.sha256()
     for clip in sorted(folder.iterdir()):
-        digest.update(clip.read_bytes())  # NOSONAR : dossier du poste de construction
+        digest.update(clip.read_bytes())
     return digest.hexdigest()
 
 
 def main() -> int:
-    apk, voices, site = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     wanted = {lang: voice["version"]
-              for lang, voice in json.loads(voices.read_text(encoding="utf-8"))["languages"].items()}
-    expected = {packed(site / lang / version): f"{lang} ({version})" for lang, version in wanted.items()}
+              for lang, voice in json.loads(VOICES.read_text(encoding="utf-8"))["languages"].items()}
+    expected = {packed(SITE / lang / version): f"{lang} ({version})" for lang, version in wanted.items()}
     expected[hashlib.sha256(NO_VOICE).hexdigest()] = "sans langue (aucun clip)"
-    with zipfile.ZipFile(apk) as archive:
+    with zipfile.ZipFile(sys.argv[1]) as archive:
         sounds = [info for info in archive.infolist() if info.filename.endswith(".ogg")]
         found = [hashlib.sha256(archive.read(info)).hexdigest() for info in sounds]
         index = json.loads(archive.read("assets/public/voice/index.json"))

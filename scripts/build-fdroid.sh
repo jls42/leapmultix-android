@@ -64,7 +64,7 @@ if grep '/google-play/' "$T/files" >&2; then
 fi
 # Les voix : celles de scripts/fdroid/voices.json, et elles seules (une voix qui n'est pas libre ne
 # doit jamais partir chez F-Droid)
-python3 -I scripts/check-fdroid-voices.py "$APK" scripts/fdroid/voices.json www/voice
+python3 -I scripts/check-fdroid-voices.py "$APK"
 if [[ "$TYPE" = debug ]]; then
   bash scripts/check-bundle.sh "$APK" --debug
 else
