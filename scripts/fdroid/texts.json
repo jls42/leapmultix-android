@@ -1,92 +1,92 @@
 {
   "fr": {
-    "faq_a3": "Oui : tout le jeu est dans l'appli. Les 6 modes, les 7 jeux d'arcade, les bruitages et les vidéos fonctionnent sans Internet. Le jeu lit avec la voix de l'appareil. La progression est sauvegardée sur l'appareil.",
+    "faq_a3": "Oui : tout le jeu est dans l'appli. Les 6 modes, les 7 jeux d'arcade, les bruitages et les vidéos fonctionnent sans Internet. Le jeu lit avec une voix enregistrée en français et en anglais, et avec la voix de l'appareil dans les autres langues. La progression est sauvegardée sur l'appareil.",
     "faq_a6": "Oui. La progression de votre enfant reste sur votre appareil, sans compte ni adresse e-mail : l'appli ne la transmet ni à l'éditeur ni à un tiers. Elle ne mesure aucune audience, n'affiche aucune publicité et ne se connecte à aucun serveur. Les mises à jour passent par F-Droid.",
-    "faq_a8": "La voix de l'appareil : la synthèse vocale choisie dans les réglages d'Android. Elle est coupée au départ : touchez le bouton « Voix » du menu pour l'activer. La version F-Droid de l'appli n'a pas de voix enregistrée.",
-    "about_features_voice": "Lecture à voix haute avec la voix de l'appareil"
+    "faq_a8": "En français et en anglais, une voix de synthèse enregistrée, livrée avec l'appli : Marie pour le français (créée avec Mistral AI) et Sulafat pour l'anglais (créée avec Google). Dans les autres langues, la voix de l'appareil : la synthèse vocale choisie dans les réglages d'Android. Pour l'entendre aussi en français et en anglais, décochez « Voix enregistrée » dans Personnalisation. Le bouton « Voix » du menu coupe la lecture.",
+    "about_features_voice": "Lecture à voix haute : voix enregistrées (Marie pour le français, Sulafat pour l'anglais) ou voix de l'appareil"
   },
   "en": {
-    "faq_a3": "Yes: the whole game is inside the app. The 6 modes, the 7 arcade games, the sound effects and the videos work without the internet. The game reads aloud with the device's voice. Progress is saved on the device.",
+    "faq_a3": "Yes: the whole game is inside the app. The 6 modes, the 7 arcade games, the sound effects and the videos work without the internet. The game reads aloud with a recorded voice in English and French, and with the device's voice in the other languages. Progress is saved on the device.",
     "faq_a6": "Yes. Your child's progress stays on your device, with no account or email address: the app sends it neither to the publisher nor to any third party. It measures no audience, shows no ads and connects to no server. Updates come through F-Droid.",
-    "faq_a8": "The device's voice: the text-to-speech chosen in the Android settings. It is off at first: tap the “Voice” button in the menu to turn it on. The F-Droid version of the app has no recorded voice.",
-    "about_features_voice": "Read-aloud with the device's voice"
+    "faq_a8": "In English and French, a recorded synthetic voice, delivered with the app: Sulafat for English (made with Google) and Marie for French (made with Mistral AI). In the other languages, the device's voice: the text-to-speech chosen in the Android settings. To hear it in English and French too, uncheck “Recorded voice” in Personalization. The “Voice” button in the menu turns reading off.",
+    "about_features_voice": "Read-aloud with recorded voices (Sulafat for English, Marie for French) or the device's voice"
   },
   "es": {
-    "faq_a3": "Sí: todo el juego está en la aplicación. Los 6 modos, los 7 juegos de arcade, los efectos de sonido y los vídeos funcionan sin internet. El juego lee con la voz del dispositivo. El progreso se guarda en el dispositivo.",
+    "faq_a3": "Sí: todo el juego está en la aplicación. Los 6 modos, los 7 juegos de arcade, los efectos de sonido y los vídeos funcionan sin internet. El juego lee con una voz grabada en francés y en inglés, y con la voz del dispositivo en los demás idiomas. El progreso se guarda en el dispositivo.",
     "faq_a6": "Sí. Los progresos se quedan en tu dispositivo, sin cuenta ni correo electrónico: la aplicación no los envía ni al editor ni a terceros. No mide ninguna audiencia, no muestra publicidad y no se conecta a ningún servidor. Las actualizaciones llegan a través de F-Droid.",
-    "faq_a8": "La voz del dispositivo: la síntesis de voz elegida en los ajustes de Android. Al principio está desactivada: toca el botón «Voz» del menú para activarla. La versión de F-Droid de la aplicación no tiene voz grabada.",
-    "about_features_voice": "Lectura en voz alta con la voz del dispositivo"
+    "faq_a8": "En español, la voz del dispositivo: la síntesis de voz elegida en los ajustes de Android. En francés y en inglés, una voz sintética grabada, incluida en la aplicación: Marie para el francés (creada con Mistral AI) y Sulafat para el inglés (creada con Google). El botón «Voz» del menú desactiva la lectura.",
+    "about_features_voice": "Lectura en voz alta: voz del dispositivo, o voces grabadas en francés (Marie) y en inglés (Sulafat)"
   },
   "pt": {
-    "faq_a3": "Sim: o jogo inteiro está no aplicativo. Os 6 modos, os 7 jogos de arcade, os efeitos sonoros e os vídeos funcionam sem internet. O jogo lê com a voz do aparelho. O progresso fica salvo no aparelho.",
+    "faq_a3": "Sim: o jogo inteiro está no aplicativo. Os 6 modos, os 7 jogos de arcade, os efeitos sonoros e os vídeos funcionam sem internet. O jogo lê com uma voz gravada em francês e em inglês, e com a voz do aparelho nos outros idiomas. O progresso fica salvo no aparelho.",
     "faq_a6": "Sim. O progresso da criança fica no seu aparelho, sem conta nem endereço de e-mail: o aplicativo não o envia nem ao desenvolvedor nem a terceiros. Ele não mede nenhuma audiência, não mostra nenhum anúncio e não se conecta a nenhum servidor. As atualizações chegam pelo F-Droid.",
-    "faq_a8": "A voz do aparelho: a síntese de voz escolhida nas configurações do Android. No início ela fica desativada: toque no botão “Voz” do menu para ativá-la. A versão do aplicativo no F-Droid não tem voz gravada.",
-    "about_features_voice": "Leitura em voz alta com a voz do aparelho"
+    "faq_a8": "Em português, a voz do aparelho: a síntese de voz escolhida nas configurações do Android. Em francês e em inglês, uma voz sintética gravada, incluída no aplicativo: Marie para o francês (criada com a Mistral AI) e Sulafat para o inglês (criada com o Google). O botão “Voz” do menu desativa a leitura.",
+    "about_features_voice": "Leitura em voz alta: voz do aparelho, ou vozes gravadas em francês (Marie) e em inglês (Sulafat)"
   },
   "de": {
-    "faq_a3": "Ja: Das ganze Spiel steckt in der App. Die 6 Modi, die 7 Arcade-Spiele, die Geräusche und die Videos funktionieren ohne Internet. Das Spiel liest mit der Stimme des Geräts vor. Der Fortschritt wird auf dem Gerät gespeichert.",
+    "faq_a3": "Ja: Das ganze Spiel steckt in der App. Die 6 Modi, die 7 Arcade-Spiele, die Geräusche und die Videos funktionieren ohne Internet. Das Spiel liest auf Französisch und Englisch mit einer aufgenommenen Stimme vor, in den anderen Sprachen mit der Stimme des Geräts. Der Fortschritt wird auf dem Gerät gespeichert.",
     "faq_a6": "Ja. Der Fortschritt Ihres Kindes bleibt auf Ihrem Gerät, ohne Konto und ohne E-Mail-Adresse: Die App übermittelt ihn weder an den Anbieter noch an Dritte. Sie misst keine Reichweite, zeigt keine Werbung und verbindet sich mit keinem Server. Aktualisierungen kommen über F-Droid.",
-    "faq_a8": "Die Stimme des Geräts: die Sprachausgabe, die in den Android-Einstellungen ausgewählt ist. Sie ist zu Beginn aus: Tippen Sie im Menü auf „Stimme“, um sie einzuschalten. Die F-Droid-Version der App hat keine aufgenommene Stimme.",
-    "about_features_voice": "Vorlesen mit der Stimme des Geräts"
+    "faq_a8": "Auf Deutsch die Stimme des Geräts: die Sprachausgabe, die in den Android-Einstellungen ausgewählt ist. Auf Französisch und Englisch eine aufgenommene synthetische Stimme, die in der App enthalten ist: Marie für Französisch (mit Mistral AI erstellt) und Sulafat für Englisch (mit Google erstellt). Mit „Stimme“ im Menü schalten Sie das Vorlesen aus.",
+    "about_features_voice": "Vorlesen mit der Stimme des Geräts oder mit aufgenommenen Stimmen auf Französisch (Marie) und Englisch (Sulafat)"
   },
   "it": {
-    "faq_a3": "Sì: tutto il gioco è nell’app. Le 6 modalità, i 7 giochi arcade, gli effetti sonori e i video funzionano senza Internet. Il gioco legge con la voce del dispositivo. I progressi vengono salvati sul dispositivo.",
+    "faq_a3": "Sì: tutto il gioco è nell’app. Le 6 modalità, i 7 giochi arcade, gli effetti sonori e i video funzionano senza Internet. Il gioco legge con una voce registrata in francese e in inglese, e con la voce del dispositivo nelle altre lingue. I progressi vengono salvati sul dispositivo.",
     "faq_a6": "Sì. I progressi dei vostri figli restano sul vostro dispositivo, senza account né indirizzo e-mail: l’app non li trasmette né allo sviluppatore né a terzi. Non raccoglie statistiche di visita, non mostra pubblicità e non si collega a nessun server. Gli aggiornamenti arrivano tramite F-Droid.",
-    "faq_a8": "La voce del dispositivo: la sintesi vocale scelta nelle impostazioni di Android. All’inizio è disattivata: toccate il pulsante «Voce» del menu per attivarla. La versione F-Droid dell’app non ha una voce registrata.",
-    "about_features_voice": "Lettura ad alta voce con la voce del dispositivo"
+    "faq_a8": "In italiano, la voce del dispositivo: la sintesi vocale scelta nelle impostazioni di Android. In francese e in inglese, una voce sintetica registrata, inclusa nell’app: Marie per il francese (creata con Mistral AI) e Sulafat per l’inglese (creata con Google). Il pulsante «Voce» del menu disattiva la lettura.",
+    "about_features_voice": "Lettura ad alta voce: voce del dispositivo, o voci registrate in francese (Marie) e in inglese (Sulafat)"
   },
   "nl": {
-    "faq_a3": "Ja: het hele spel zit in de app. De 6 modi, de 7 arcadespellen, de geluidseffecten en de video’s werken zonder internet. Het spel leest voor met de stem van je apparaat. De voortgang wordt op het apparaat bewaard.",
+    "faq_a3": "Ja: het hele spel zit in de app. De 6 modi, de 7 arcadespellen, de geluidseffecten en de video’s werken zonder internet. Het spel leest in het Frans en het Engels voor met een opgenomen stem, en in de andere talen met de stem van je apparaat. De voortgang wordt op het apparaat bewaard.",
     "faq_a6": "Ja. De voortgang van je kind blijft op je apparaat, zonder account of e-mailadres: de app stuurt die niet door naar de uitgever en ook niet naar derden. De app doet geen bezoekersmeting, toont geen advertenties en maakt met geen enkele server verbinding. Updates komen via F-Droid.",
-    "faq_a8": "De stem van je apparaat: de spraakweergave die in de Android-instellingen is gekozen. Die staat eerst uit: tik in het menu op ‘Stem’ om hem aan te zetten. De F-Droid-versie van de app heeft geen opgenomen stem.",
-    "about_features_voice": "Voorlezen met de stem van het apparaat"
+    "faq_a8": "In het Nederlands de stem van je apparaat: de spraakweergave die in de Android-instellingen is gekozen. In het Frans en het Engels een opgenomen synthetische stem die bij de app zit: Marie voor het Frans (gemaakt met Mistral AI) en Sulafat voor het Engels (gemaakt met Google). Met de knop ‘Stem’ in het menu zet je het voorlezen uit.",
+    "about_features_voice": "Voorlezen met de stem van het apparaat, of met opgenomen stemmen in het Frans (Marie) en het Engels (Sulafat)"
   },
   "sv": {
-    "faq_a3": "Ja: hela spelet finns i appen. De 6 lägena, de 7 arkadspelen, ljudeffekterna och videorna fungerar utan internet. Spelet läser med din enhets röst. Framstegen sparas på enheten.",
+    "faq_a3": "Ja: hela spelet finns i appen. De 6 lägena, de 7 arkadspelen, ljudeffekterna och videorna fungerar utan internet. Spelet läser med en inspelad röst på franska och engelska, och med enhetens röst på de andra språken. Framstegen sparas på enheten.",
     "faq_a6": "Ja. Ditt barns framsteg stannar på din enhet, utan konto eller e-postadress: appen skickar dem varken till utgivaren eller till någon annan. Den mäter ingen besöksstatistik, visar ingen reklam och ansluter inte till någon server. Uppdateringar kommer via F-Droid.",
-    "faq_a8": "Enhetens röst: talsyntesen som är vald i Androids inställningar. Den är av från början: tryck på knappen ”Röst” i menyn för att slå på den. F-Droid-versionen av appen har ingen inspelad röst.",
-    "about_features_voice": "Uppläsning med enhetens röst"
+    "faq_a8": "På svenska enhetens röst: talsyntesen som är vald i Androids inställningar. På franska och engelska en inspelad syntetisk röst som följer med appen: Marie för franska (skapad med Mistral AI) och Sulafat för engelska (skapad med Google). Knappen ”Röst” i menyn stänger av uppläsningen.",
+    "about_features_voice": "Uppläsning med enhetens röst, eller med inspelade röster på franska (Marie) och engelska (Sulafat)"
   },
   "pl": {
-    "faq_a3": "Tak: cała gra jest w aplikacji. 6 trybów, 7 minigier, efekty dźwiękowe i filmy działają bez internetu. Gra czyta głosem urządzenia. Postępy są zapisywane na urządzeniu.",
+    "faq_a3": "Tak: cała gra jest w aplikacji. 6 trybów, 7 minigier, efekty dźwiękowe i filmy działają bez internetu. Gra czyta nagranym głosem po francusku i po angielsku, a w innych językach głosem urządzenia. Postępy są zapisywane na urządzeniu.",
     "faq_a6": "Tak. Postępy dziecka zostają na urządzeniu, bez konta i bez adresu e-mail: aplikacja nie przekazuje ich ani wydawcy, ani osobom trzecim. Nie prowadzi pomiaru odwiedzin, nie wyświetla żadnych reklam i nie łączy się z żadnym serwerem. Aktualizacje są dostępne przez F-Droid.",
-    "faq_a8": "Głos urządzenia: synteza mowy wybrana w ustawieniach Androida. Na początku jest wyłączony: dotknij przycisku „Głos” w menu, aby go włączyć. Wersja aplikacji z F-Droid nie ma nagranego głosu.",
-    "about_features_voice": "Odczytywanie głosem urządzenia"
+    "faq_a8": "Po polsku głos urządzenia: synteza mowy wybrana w ustawieniach Androida. Po francusku i po angielsku nagrany głos syntetyczny, dołączony do aplikacji: Marie dla francuskiego (utworzony z Mistral AI) i Sulafat dla angielskiego (utworzony z Google). Przycisk „Głos” w menu wyłącza czytanie.",
+    "about_features_voice": "Odczytywanie głosem urządzenia lub nagranymi głosami po francusku (Marie) i po angielsku (Sulafat)"
   },
   "ro": {
-    "faq_a3": "Da: tot jocul este în aplicație. Cele 6 moduri, cele 7 jocuri arcade, efectele sonore și videoclipurile funcționează fără internet. Jocul citește cu vocea dispozitivului dumneavoastră. Progresul este salvat pe dispozitiv.",
+    "faq_a3": "Da: tot jocul este în aplicație. Cele 6 moduri, cele 7 jocuri arcade, efectele sonore și videoclipurile funcționează fără internet. Jocul citește cu o voce înregistrată în franceză și în engleză și cu vocea dispozitivului în celelalte limbi. Progresul este salvat pe dispozitiv.",
     "faq_a6": "Da. Progresul copilului dumneavoastră rămâne pe dispozitivul dumneavoastră, fără cont și fără adresă de e-mail: aplicația nu îl transmite nici editorului, nici unui terț. Nu măsoară nicio audiență, nu afișează nicio reclamă și nu se conectează la niciun server. Actualizările vin prin F-Droid.",
-    "faq_a8": "Vocea dispozitivului: sinteza vocală aleasă în setările Android. La început este oprită: atingeți butonul „Voce” din meniu pentru a o porni. Versiunea F-Droid a aplicației nu are voce înregistrată.",
-    "about_features_voice": "Citire cu vocea dispozitivului"
+    "faq_a8": "În română, vocea dispozitivului: sinteza vocală aleasă în setările Android. În franceză și în engleză, o voce sintetică înregistrată, inclusă în aplicație: Marie pentru franceză (creată cu Mistral AI) și Sulafat pentru engleză (creată cu Google). Butonul „Voce” din meniu oprește citirea.",
+    "about_features_voice": "Citire cu vocea dispozitivului sau cu voci înregistrate în franceză (Marie) și în engleză (Sulafat)"
   },
   "hi": {
-    "faq_a3": "हाँ, पूरा गेम ऐप के अंदर ही है। 6 मोड, 7 आर्केड गेम, साउंड इफ़ेक्ट और वीडियो बिना इंटरनेट के चलते हैं। गेम डिवाइस की आवाज़ में पढ़कर सुनाता है। प्रगति डिवाइस पर सेव होती है।",
+    "faq_a3": "हाँ, पूरा गेम ऐप के अंदर ही है। 6 मोड, 7 आर्केड गेम, साउंड इफ़ेक्ट और वीडियो बिना इंटरनेट के चलते हैं। गेम फ़्रेंच और अंग्रेज़ी में रिकॉर्ड की हुई आवाज़ में, और बाकी भाषाओं में डिवाइस की आवाज़ में पढ़कर सुनाता है। प्रगति डिवाइस पर सेव होती है।",
     "faq_a6": "हाँ। आपके बच्चे की प्रगति आपके डिवाइस पर ही रहती है, बिना किसी खाते या ईमेल पते के: ऐप उसे न ऐप बनाने वाले को भेजता है, न किसी तीसरे पक्ष को। यह न इस्तेमाल के आँकड़े जुटाता है, न कोई विज्ञापन दिखाता है, न किसी सर्वर से जुड़ता है। अपडेट F-Droid के ज़रिए मिलते हैं।",
-    "faq_a8": "डिवाइस की आवाज़: Android की सेटिंग में चुनी गई टेक्स्ट-टू-स्पीच आवाज़। शुरुआत में यह बंद रहती है: इसे चालू करने के लिए मेनू में “आवाज़” बटन दबाएँ। ऐप के F-Droid वर्शन में रिकॉर्ड की हुई आवाज़ नहीं है।",
-    "about_features_voice": "डिवाइस की आवाज़ में पढ़कर सुनाना"
+    "faq_a8": "हिन्दी में डिवाइस की आवाज़: Android की सेटिंग में चुनी गई टेक्स्ट-टू-स्पीच आवाज़। फ़्रेंच और अंग्रेज़ी में ऐप के साथ आने वाली, पहले से रिकॉर्ड की हुई कृत्रिम आवाज़: फ़्रेंच के लिए Marie (Mistral AI से बनी) और अंग्रेज़ी के लिए Sulafat (Google से बनी)। मेनू का “आवाज़” बटन पढ़कर सुनाना बंद करता है।",
+    "about_features_voice": "पढ़कर सुनाना: डिवाइस की आवाज़, या फ़्रेंच (Marie) और अंग्रेज़ी (Sulafat) में रिकॉर्ड की हुई आवाज़ें"
   },
   "ar": {
-    "faq_a3": "نعم: اللعبة كلها موجودة في التطبيق. تعمل الأوضاع الستة وألعاب الأركيد السبع والمؤثرات الصوتية والفيديوهات بدون إنترنت. تقرأ اللعبة بصوت الجهاز. التقدم محفوظ على الجهاز.",
+    "faq_a3": "نعم: اللعبة كلها موجودة في التطبيق. تعمل الأوضاع الستة وألعاب الأركيد السبع والمؤثرات الصوتية والفيديوهات بدون إنترنت. تقرأ اللعبة بصوت مسجل بالفرنسية والإنجليزية، وبصوت الجهاز في اللغات الأخرى. التقدم محفوظ على الجهاز.",
     "faq_a6": "نعم. تقدم طفلكم يبقى على جهازكم، بلا حساب ولا عنوان بريد إلكتروني: التطبيق لا ينقله إلى الناشر ولا إلى أي طرف آخر. وهو لا يقيس الزيارات ولا يعرض أي إعلان ولا يتصل بأي خادم. تصل التحديثات عبر F-Droid.",
-    "faq_a8": "صوت الجهاز: الصوت الاصطناعي المختار في إعدادات Android. يكون متوقفًا في البداية: اضغطوا على زر «القراءة» في القائمة لتشغيله. نسخة التطبيق على F-Droid ليس فيها صوت مسجل.",
-    "about_features_voice": "القراءة بصوت الجهاز"
+    "faq_a8": "بالعربية صوت الجهاز: الصوت الاصطناعي المختار في إعدادات Android. وبالفرنسية والإنجليزية صوت اصطناعي مسجل يأتي مع التطبيق: Marie للفرنسية (أُنشئ بواسطة Mistral AI) وSulafat للإنجليزية (أُنشئ بواسطة Google). زر «القراءة» في القائمة يوقف القراءة.",
+    "about_features_voice": "القراءة بصوت الجهاز، أو بأصوات مسجلة بالفرنسية (Marie) والإنجليزية (Sulafat)"
   },
   "ja": {
-    "faq_a3": "はい。ゲームはすべてアプリに入っています。6つのモード、7つのアーケードゲーム、効果音、動画は、インターネットがなくても使えます。読み上げには端末の音声を使います。進み具合は端末に保存されます。",
+    "faq_a3": "はい。ゲームはすべてアプリに入っています。6つのモード、7つのアーケードゲーム、効果音、動画は、インターネットがなくても使えます。読み上げには、フランス語と英語では録音音声を、ほかの言語では端末の音声を使います。進み具合は端末に保存されます。",
     "faq_a6": "はい。お子さまの進み具合は、お使いの端末の中にとどまります。アカウントもメールアドレスも不要で、アプリがそれを提供元や第三者に送ることはありません。アクセス解析は行わず、広告も表示せず、どのサーバーにも接続しません。アップデートはF-Droidを通じて届きます。",
-    "faq_a8": "端末の音声です。Androidの設定で選ばれている音声合成を使います。最初はオフになっています。メニューの「声」ボタンでオンにできます。F-Droid版のアプリには録音音声はありません。",
-    "about_features_voice": "端末の音声による読み上げ"
+    "faq_a8": "日本語では端末の音声です。Androidの設定で選ばれている音声合成を使います。フランス語と英語では、アプリに入っている録音済みの合成音声を使います。フランス語はMarie（Mistral AIで作成）、英語はSulafat（Googleで作成）です。メニューの「声」ボタンで読み上げをオフにできます。",
+    "about_features_voice": "読み上げ：端末の音声、またはフランス語（Marie）と英語（Sulafat）の録音音声"
   },
   "ko": {
-    "faq_a3": "네, 게임 전체가 앱 안에 들어 있습니다. 6가지 모드, 7가지 아케이드 게임, 효과음, 영상이 인터넷 없이 작동합니다. 게임은 기기의 음성으로 읽어 줍니다. 진행 상황은 기기에 저장됩니다.",
+    "faq_a3": "네, 게임 전체가 앱 안에 들어 있습니다. 6가지 모드, 7가지 아케이드 게임, 효과음, 영상이 인터넷 없이 작동합니다. 게임은 프랑스어와 영어에서는 녹음된 음성으로, 다른 언어에서는 기기의 음성으로 읽어 줍니다. 진행 상황은 기기에 저장됩니다.",
     "faq_a6": "네. 자녀의 진행 상황은 계정이나 이메일 주소 없이 기기에만 남습니다. 앱은 이 정보를 개발자에게도, 그 밖의 누구에게도 전송하지 않습니다. 방문 통계를 수집하지 않고, 광고도 표시하지 않으며, 어떤 서버에도 연결하지 않습니다. 업데이트는 F-Droid를 통해 제공됩니다.",
-    "faq_a8": "기기의 음성입니다. Android 설정에서 선택한 음성 합성을 사용합니다. 처음에는 꺼져 있습니다. 메뉴의 ‘목소리’ 버튼을 누르면 켜집니다. F-Droid 버전 앱에는 녹음된 음성이 없습니다.",
-    "about_features_voice": "기기의 음성으로 소리 내어 읽어 주기"
+    "faq_a8": "한국어에서는 기기의 음성입니다. Android 설정에서 선택한 음성 합성을 사용합니다. 프랑스어와 영어에서는 앱에 들어 있는 녹음된 합성 음성을 사용합니다. 프랑스어는 Marie(Mistral AI로 제작), 영어는 Sulafat(Google로 제작)입니다. 메뉴의 ‘목소리’ 버튼을 누르면 읽어 주기가 꺼집니다.",
+    "about_features_voice": "소리 내어 읽어 주기: 기기의 음성, 또는 프랑스어(Marie)와 영어(Sulafat)의 녹음된 음성"
   },
   "zh": {
-    "faq_a3": "可以：整个游戏都在应用里。6 种模式、7 个街机小游戏、音效和视频都不需要网络。游戏用您设备自带的语音朗读。进度保存在设备上。",
+    "faq_a3": "可以：整个游戏都在应用里。6 种模式、7 个街机小游戏、音效和视频都不需要网络。游戏用法语和英语朗读时使用录制语音，用其他语言朗读时使用设备自带的语音。进度保存在设备上。",
     "faq_a6": "安全。您孩子的进度留在您的设备上，不需要账号，也不需要电子邮箱：应用不会把它传给开发者，也不会传给第三方。应用不做任何访问量统计，不显示任何广告，也不连接任何服务器。更新通过 F-Droid 提供。",
-    "faq_a8": "是设备自带的语音：在 Android 设置中选择的语音合成。默认关闭：点按菜单中的“语音”按钮即可开启。F-Droid 版应用没有录制语音。",
-    "about_features_voice": "用设备自带的语音朗读"
+    "faq_a8": "中文使用设备自带的语音：在 Android 设置中选择的语音合成。法语和英语使用随应用提供的录制合成语音：法语为 Marie（使用 Mistral AI 制作），英语为 Sulafat（使用 Google 制作）。点按菜单中的“语音”按钮即可关闭朗读。",
+    "about_features_voice": "朗读：设备自带的语音，或法语（Marie）和英语（Sulafat）的录制语音"
   }
 }

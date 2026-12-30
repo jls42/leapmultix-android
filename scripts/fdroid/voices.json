@@ -1,0 +1,7 @@
+{
+  "_": "Voix enregistrées embarquées dans l'appli F-Droid, une par langue (scripts/fdroid-voices.mjs). Uniquement des voix libres, publiées sous AGPL dans leapmultix-voix-libres. « manifest » : empreinte SHA-256 de opus/<langue>/<version>.json, qui donne celle de chaque clip ; tout est donc figé, F-Droid et nous construisons la même appli.",
+  "languages": {
+    "en": { "voice": "sulafat", "version": "sulafat-v1-1", "provider": "google", "manifest": "83b20af86519a0d0e4f8a034b3196c71e0ee224329c1a105f9b772e1c9baf03c" },
+    "fr": { "voice": "marie", "version": "marie-v1-3", "provider": "mistral", "manifest": "8d513877dfe156c06e2a4aad2af8e812f3545f15dfa507b1f5052a29a210d200" }
+  }
+}

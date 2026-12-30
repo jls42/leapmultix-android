@@ -11,11 +11,11 @@
     },
     {
       "from": "Le jeu ne se connecte à aucun serveur&nbsp;: ses images, ses sons et la voix enregistrée de la langue du téléphone sont dans l'appli. L'appli ne s'adresse qu'à Google Play, dans deux cas (point&nbsp;6)&nbsp;: au lancement, pour savoir s'il existe une version plus récente&nbsp;; et pour télécharger la voix d'une autre langue, si vous l'acceptez.",
-      "to": "Ni le jeu ni l'appli ne se connectent à un serveur&nbsp;: les images et les sons sont dans l'appli."
+      "to": "Ni le jeu ni l'appli ne se connectent à un serveur&nbsp;: les images, les sons et les voix enregistrées (français et anglais) sont dans l'appli."
     },
     {
       "from": "Si «&nbsp;Voix enregistrée&nbsp;» est décochée dans Personnalisation, les phrases du jeu (questions, encouragements) sont lues par la synthèse vocale du téléphone, celle choisie dans les réglages d'Android.",
-      "to": "Quand la voix est activée, les phrases du jeu (questions, encouragements) sont lues par la synthèse vocale du téléphone, celle choisie dans les réglages d'Android."
+      "to": "En français et en anglais, les phrases du jeu (questions, encouragements) sont lues par une voix enregistrée, dans l'appli. Dans les autres langues, ou si «&nbsp;Voix enregistrée&nbsp;» est décochée dans Personnalisation, elles sont lues par la synthèse vocale du téléphone, celle choisie dans les réglages d'Android."
     },
     {
       "from": "<h2>6. Google Play</h2>",
@@ -36,11 +36,11 @@
     },
     {
       "from": "The game connects to no server: its images, its sounds and the recorded voice for the phone's language are inside the app. The app only talks to Google Play, in two cases (section&nbsp;6): at launch, to ask whether a newer version exists; and to download the voice for another language, if you accept it.",
-      "to": "Neither the game nor the app connects to any server: the images and the sounds are inside the app."
+      "to": "Neither the game nor the app connects to any server: the images, the sounds and the recorded voices (French and English) are inside the app."
     },
     {
       "from": "If “Recorded voice” is unchecked in Personalization, the game's sentences (questions, encouragements) are read by the phone's text-to-speech, the one chosen in Android's settings.",
-      "to": "When the voice is on, the game's sentences (questions, encouragements) are read by the phone's text-to-speech, the one chosen in Android's settings."
+      "to": "In French and English, the game's sentences (questions, encouragements) are read by a recorded voice, inside the app. In the other languages, or if “Recorded voice” is unchecked in Personalization, they are read by the phone's text-to-speech, the one chosen in Android's settings."
     },
     {
       "from": "Installation and updates go through Google Play, which applies its own rules: <a href=\"https://policies.google.com/privacy\">Google Privacy Policy</a>. At launch, the app asks Google Play whether a newer version exists and offers to install it; you can decline. If you switch the game to a language whose voice is not on the phone, the app offers to download it from Google Play; nothing is downloaded without your consent. In both cases, Google Play processes technical information about the device and the installed app (its version, its modules), under its own rules. No game or player data is sent to it. The publisher receives no personal data from Google Play.",

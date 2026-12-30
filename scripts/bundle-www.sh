@@ -107,12 +107,13 @@ if [[ "${SANS_VOIX:-}" != 1 ]]; then
 fi
 POLICY=$(mktemp)
 git -C "$REPO" show "$BRANCH:confidentialite-android.html" > "$POLICY"
-# Variante F-Droid (scripts/build-fdroid.sh) : ni Google Play, ni voix enregistrée dans les textes ;
-# les badges de Google Play, que plus rien ne montre, partent aussi
+# Variante F-Droid (scripts/build-fdroid.sh) : des textes sans Google Play, qui décrivent ses propres
+# voix (scripts/fdroid/) ; les badges de Google Play, que plus rien ne montre, partent aussi
 FDROID_TEXTS=()
 if [[ "${VARIANTE:-play}" = fdroid ]]; then
-  [[ "${SANS_VOIX:-}" = 1 ]] || { echo "VARIANTE=fdroid se construit avec SANS_VOIX=1" >&2; exit 1; }
+  [[ "${SANS_VOIX:-}" != 1 ]] || { echo "VARIANTE=fdroid embarque ses voix : sans SANS_VOIX=1" >&2; exit 1; }
   FDROID_TEXTS=(--fdroid)
+  VOICE_LANGS=()
   rm -r "$WWW/assets/google-play"
 fi
 python3 -I "$(dirname "$0")/app-texts.py" "${FDROID_TEXTS[@]}" "$WWW" "$POLICY" "${VOICE_LANGS[@]}"
@@ -130,6 +131,13 @@ node "$(dirname "$0")/drop-seasons.mjs" "$WWW"
 # puis la voix par défaut de chaque langue, copiée depuis le dépôt des voix (le serveur des voix
 # n'est pas joignable depuis l'appli). Ce dépôt est privé : SANS_VOIX=1 construit l'appli sans
 # voix enregistrée (un choix dit, jamais deviné : un dépôt introuvable arrête la construction).
+# La variante F-Droid n'y touche jamais : ses voix viennent du dépôt public des voix libres.
+if [[ "${VARIANTE:-play}" = fdroid ]]; then
+  FREE=${LEAPMULTIX_VOIX_LIBRES:-"$REPO/../leapmultix-voix-libres"}
+  node "$(dirname "$0")/fdroid-voices.mjs" "$WWW" "$REPO" "$FREE"
+  du -sh "$WWW/voice" "$WWW"
+  exit 0
+fi
 VOICES=${LEAPMULTIX_VOICES:-"$REPO/../leapmultix-voices"}
 if [[ "${SANS_VOIX:-}" = 1 ]]; then
   echo "SANS_VOIX=1 : aucune voix enregistrée embarquée"
