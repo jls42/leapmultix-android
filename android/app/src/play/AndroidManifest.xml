@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <!-- Ressources livrées par Google Play après l'installation (la voix d'une langue) : visibles
-         dès le lancement (SplitResources) -->
-    <application android:name="com.google.android.play.core.splitcompat.SplitCompatApplication" />
-
-</manifest>

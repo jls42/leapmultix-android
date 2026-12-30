@@ -20,8 +20,10 @@
          écrit dans les deux fichiers de règles (Android 12 et suivants, puis versions
          d'avant).
          Aucun échange en clair : le jeu est servi à la WebView depuis l'appli elle-même
-         (https://localhost), et rien ne se charge en http. -->
+         (https://localhost), et rien ne se charge en http.
+         La classe de l'appli dépend de la variante (applicationClass, app/build.gradle). -->
     <application
+        android:name="${applicationClass}"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

@@ -39,6 +39,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 TEXTS = {
     "fr": {
@@ -379,13 +380,31 @@ def fdroid_variant(policy):
     return policy, note
 
 
+def block_end(page, start):
+    """Fin du bloc `<div>` qui commence à `start`, blocs imbriqués compris."""
+    depth = 0
+    for tag in re.compile(r"<div\b|</div>").finditer(page, start):
+        depth += 1 if tag.group() == "<div" else -1
+        if depth == 0:
+            return tag.end()
+    sys.exit("app-texts : bloc <div> sans fin dans index.html")
+
+
+def link_hosts(page):
+    """Sites vers lesquels la page a une adresse."""
+    return {urlsplit(address).hostname for address in re.findall(r"https?://[^\s\"'<>]+", page)}
+
+
 def drop_play_links(page):
     """Retire les liens vers la fiche Google Play (masqués dans l'appli) et leurs badges."""
-    page, count = re.subn(
-        r'\s*<div [^>]*data-android-app-link[^>]*>(?:(?!</div>).)*</a>(?:\s*<div [^>]*></div>)?\s*</div>', "",
-        page, flags=re.S)
-    if count < 1 or "play.google.com" in page or "data-android-app-link" in page:
-        sys.exit("app-texts : lien vers la fiche Google Play introuvable ou encore dans la page")
+    mark = "data-android-app-link"
+    if mark not in page:
+        sys.exit("app-texts : lien vers la fiche Google Play introuvable")
+    while mark in page:
+        start = page.rindex("<div", 0, page.index(mark))
+        page = page[:start].rstrip() + page[block_end(page, start):]
+    if any(host == "play.google.com" for host in link_hosts(page)):
+        sys.exit("app-texts : lien vers la fiche Google Play encore dans la page")
     return page
 
 

@@ -70,6 +70,9 @@ android {
         play {
             dimension = "store"
             isDefault = true
+            // Ressources livrées par Google Play après l'installation (la voix d'une langue) :
+            // visibles dès le lancement (SplitResources)
+            manifestPlaceholders = [applicationClass: 'com.google.android.play.core.splitcompat.SplitCompatApplication']
             if (uploadStore) {
                 signingConfig = signingConfigs.upload
             }
@@ -79,6 +82,7 @@ android {
             // Une autre appli pour Android : elle s'installe à côté de celle de Google Play, qui
             // a une autre signature
             applicationIdSuffix = ".fdroid"
+            manifestPlaceholders = [applicationClass: 'android.app.Application']
         }
     }
     sourceSets {
