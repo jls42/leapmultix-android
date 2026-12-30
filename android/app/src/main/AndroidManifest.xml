@@ -2,9 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permissions -->
-
-    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Aucun accès au réseau, dans aucune variante. Tout le jeu est dans l'appli ; c'est le Play
+         Store qui télécharge les mises à jour et les voix, et les liens s'ouvrent dans le
+         navigateur : chacun a sa propre autorisation. Avec celle-ci, la WebView interroge
+         d'elle-même le service de saisie automatique de Google dès qu'une page a un champ à
+         remplir (le prénom du joueur). « remove » : aucune bibliothèque ne peut la rajouter. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
     <!-- Synthèse vocale du téléphone (SpeechPlugin) : depuis Android 11, une appli ne voit les
          moteurs vocaux installés que si elle le déclare. Aucune autorisation à demander. -->

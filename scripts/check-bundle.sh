@@ -3,7 +3,8 @@
 # et rien d'autre. Refuse un fichier de travail (.env, .md, scripts, tests, cartes de sources),
 # un type de fichier inattendu dans le site embarqué, un chemin du poste de construction, une
 # clé ou un jeton, une adresse e-mail autre que celle du contact, une trace du dépôt, le traceur
-# de mesure d'audience du site, une image d'une fête que le site embarqué dit absente.
+# de mesure d'audience du site, une image d'une fête que le site embarqué dit absente, l'accès à
+# Internet.
 #   scripts/check-bundle.sh <fichier .aab ou .apk> [--debug]
 # --debug : build de débogage, jamais envoyé au Play Store. Gradle y laisse le chemin de
 # chaque ressource (table des ressources, ~/.gradle/caches) : ces chemins sont tolérés, tout
@@ -97,6 +98,15 @@ for season in $ABSENT; do
   grep -E "[_-]${season}[_.-][^/]*$" "$T/files" > "$T/season" || true
   [[ -s "$T/season" ]] && refuse "image d'une fête que le site embarqué dit absente ($season)" < "$T/season"
 done
+
+# 7. Aucun accès au réseau (src/main/AndroidManifest.xml dit pourquoi). Le manifeste est en UTF-8
+#    dans un AAB, parfois en UTF-16 dans un APK : sans ses octets nuls, il se lit de la même façon.
+find "$T/content" -name AndroidManifest.xml > "$T/manifests"
+[[ -s "$T/manifests" ]] || refuse "aucun manifeste lu, autorisations non contrôlées" <<< "$BUNDLE"
+while IFS= read -r manifest; do
+  tr -d '\000' < "$manifest" | grep -aoF 'android.permission.INTERNET' || true
+done < "$T/manifests" > "$T/internet"
+[[ -s "$T/internet" ]] && refuse "l'appli demande l'accès à Internet" < "$T/internet"
 
 [[ "$FAILED" = 0 ]] || { echo "Contenu refusé : $BUNDLE" >&2; exit 1; }
 echo "contenu contrôlé : $(wc -l < "$T/files") fichiers, $(wc -l < "$T/readable") lus, rien d'inattendu"
