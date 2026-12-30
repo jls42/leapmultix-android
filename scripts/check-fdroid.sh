@@ -1,8 +1,8 @@
 #!/bin/bash
-# Contrôle de l'APK F-Droid : la bonne appli, et aucun code propriétaire de Google (Google Play, ses
-# services et ses achats, Firebase, ML Kit, publicité). Il lit les classes de l'APK et son manifeste. Un simple texte ne compte pas : une
-# bibliothèque libre d'Android (androidx.activity) nomme le sélecteur de photos de Google sans en
-# embarquer le code.
+# Contrôle de l'APK F-Droid : la bonne appli, sans accès à Internet, et aucun code propriétaire de
+# Google (Google Play, ses services et ses achats, Firebase, ML Kit, publicité). Il lit les classes
+# de l'APK et son manifeste. Un simple texte ne compte pas : une bibliothèque libre d'Android
+# (androidx.activity) nomme le sélecteur de photos de Google sans en embarquer le code.
 #   scripts/check-fdroid.sh <fichier.apk>
 set -euo pipefail
 APK=${1:?fichier .apk attendu}
@@ -33,3 +33,11 @@ if [[ -s "$T/found" ]]; then
   exit 1
 fi
 echo "aucune bibliothèque de Google Play"
+# Sans cette autorisation, Android refuse tout accès au réseau, celui de la WebView compris : c'est
+# ce que promet la politique de confidentialité de la variante
+"$AAPT" dump permissions "$APK" > "$T/permissions"
+if grep -F "'android.permission.INTERNET'" "$T/permissions" >&2; then
+  echo "REFUSÉ : l'APK F-Droid demande l'accès à Internet" >&2
+  exit 1
+fi
+echo "aucun accès au réseau"

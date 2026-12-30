@@ -142,9 +142,14 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
 | Voix d'une autre langue (`VoiceLanguages`) | téléchargée par Google Play | rien à télécharger |
 | Ressources livrées après coup (`SplitResources`) | `SplitCompat` | aucune |
 | Fêtes | celle en cours et les proches | aucune (`SANS_FETES=1`) |
+| Accès à Internet | autorisé | refusé par Android (`src/fdroid/AndroidManifest.xml`) |
 
 - **Deux applis pour Android** : elles s'installent côte à côte, chacune avec ses joueurs. La
   « Sauvegarde des joueurs » du jeu les passe de l'une à l'autre.
+- **Sans accès à Internet** : tout est dans l'APK. Avec l'autorisation, la WebView interroge
+  d'elle-même le service de saisie automatique de Google dès qu'une page a un champ à remplir
+  (`content-autofill.googleapis.com`, constaté avec la WebView 113). Les liens s'ouvrent dans le
+  navigateur du téléphone.
 - **Sans la voix enregistrée** pour l'instant (`SANS_VOIX=1`) : le jeu lit avec la voix de l'appareil.
 - **Sans les images de fêtes** : elles dépendraient du jour de la construction, or la même version
   doit donner la même appli chez F-Droid. `SANS_FETES=0 FETES_ABSENTES=` les embarque toutes.
@@ -154,7 +159,7 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
   partent. Le script échoue si un passage remplacé de la politique a changé, si une réponse ne donne
   plus les mêmes nombres que le jeu, ou si un texte montré au joueur nomme encore Google Play.
 - `scripts/check-fdroid.sh <fichier .apk>`, lancé par le script et par la CI, refuse un APK qui
-  contiendrait du code de Google Play.
+  contiendrait du code de Google Play ou demanderait l'accès à Internet.
 
 ## Outils
 
