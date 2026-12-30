@@ -112,10 +112,10 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
   construction) : le jeu et rien d'autre. Refusés : un type de fichier inattendu dans le site
   embarqué, un fichier caché ou de travail (`.env`, `.md`, scripts, tests, cartes de sources),
   un chemin du poste de construction, une clé ou un jeton, une adresse e-mail autre que celle
-  du contact, une trace du dépôt, une image d'une fête que le site embarqué dit absente. Tout
-  ce qui n'est ni son, ni image, ni vidéo, ni police est
-  lu, code compilé compris. Un build de débogage garde les chemins de ses ressources :
-  `--debug` les tolère, et lui seul.
+  du contact, une trace du dépôt, une image d'une fête que le site embarqué dit absente, l'accès
+  à Internet. Tout ce qui n'est ni son, ni image, ni vidéo, ni police est lu, code compilé
+  compris. Un build de débogage garde les chemins de ses ressources : `--debug` les tolère, et
+  lui seul.
 - **Envoi** : Play Console, Test fermé, nouvelle version, l'AAB de
   `android/app/build/outputs/bundle/playRelease/`. Google re-signe l'appli avec sa propre clé.
 - **Un téléphone qui porte l'appli de débogage** ne peut pas recevoir celle du Play Store
@@ -142,14 +142,9 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
 | Voix d'une autre langue (`VoiceLanguages`) | téléchargée par Google Play | rien à télécharger |
 | Ressources livrées après coup (`SplitResources`) | `SplitCompat` | aucune |
 | Fêtes | celle en cours et les proches | aucune (`SANS_FETES=1`) |
-| Accès à Internet | autorisé | refusé par Android (`src/fdroid/AndroidManifest.xml`) |
 
 - **Deux applis pour Android** : elles s'installent côte à côte, chacune avec ses joueurs. La
   « Sauvegarde des joueurs » du jeu les passe de l'une à l'autre.
-- **Sans accès à Internet** : tout est dans l'APK. Avec l'autorisation, la WebView interroge
-  d'elle-même le service de saisie automatique de Google dès qu'une page a un champ à remplir
-  (`content-autofill.googleapis.com`, constaté avec la WebView 113). Les liens s'ouvrent dans le
-  navigateur du téléphone.
 - **Sans la voix enregistrée** pour l'instant (`SANS_VOIX=1`) : le jeu lit avec la voix de l'appareil.
 - **Sans les images de fêtes** : elles dépendraient du jour de la construction, or la même version
   doit donner la même appli chez F-Droid. `SANS_FETES=0 FETES_ABSENTES=` les embarque toutes.
@@ -189,6 +184,12 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
 - **Portrait et paysage** : aucune orientation imposée (`AndroidManifest.xml`) ; le site a une
   mise en page pour le téléphone tourné, et une rotation ne recharge pas la partie
   (`configChanges`). L'appli reste déclarée « jeu ».
+- **Sans accès à Internet**, dans les deux variantes : `src/main/AndroidManifest.xml` retire
+  l'autorisation, et `check-bundle.sh` refuse un AAB ou un APK qui la demanderait. Avec elle, la
+  WebView interroge d'elle-même le service de saisie automatique de Google dès qu'une page a un
+  champ à remplir (`content-autofill.googleapis.com`, constaté avec les WebView 113 et 159). Le jeu
+  est dans l'appli ; c'est le Play Store qui télécharge les mises à jour et les voix, et les liens
+  s'ouvrent dans le navigateur du téléphone.
 - **Mise à jour par l'écran de Google Play** (`UpdatePrompt`) : au lancement, une fois le jeu
   affiché, l'appli demande au Play Store du téléphone si une version plus récente existe
   (bibliothèque de Google Play `app-update`, mise à jour immédiate). Google Play affiche alors son
