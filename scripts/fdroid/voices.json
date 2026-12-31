@@ -1,7 +1,21 @@
 {
-  "_": "Voix enregistrées embarquées dans l'appli F-Droid, une par langue (scripts/fdroid-voices.mjs). Uniquement des voix libres, publiées sous AGPL dans leapmultix-voix-libres. « manifest » : empreinte SHA-256 de opus/<langue>/<version>.json, qui donne celle de chaque clip ; tout est donc figé, F-Droid et nous construisons la même appli.",
+  "_": "Voix enregistrées embarquées dans l'appli F-Droid, une par langue (scripts/fdroid-voices.mjs). Uniquement des voix libres, publiées sous AGPL dans leapmultix-voix-libres. « manifest » : empreinte SHA-256 de opus/<langue>/<version>.json, qui donne celle de chaque clip. « archive » : où la télécharger (scripts/fetch-fdroid-voices.py), avec son empreinte ; tout est donc figé, F-Droid et nous construisons la même appli.",
   "languages": {
-    "en": { "voice": "sulafat", "version": "sulafat-v1-1", "provider": "google", "manifest": "83b20af86519a0d0e4f8a034b3196c71e0ee224329c1a105f9b772e1c9baf03c" },
-    "fr": { "voice": "marie", "version": "marie-v1-3", "provider": "mistral", "manifest": "8d513877dfe156c06e2a4aad2af8e812f3545f15dfa507b1f5052a29a210d200" }
+    "en": {
+      "voice": "sulafat",
+      "version": "sulafat-v1-1",
+      "provider": "google",
+      "manifest": "83b20af86519a0d0e4f8a034b3196c71e0ee224329c1a105f9b772e1c9baf03c",
+      "archive": "https://github.com/jls42/leapmultix-voix-libres/releases/download/v1.1.0/leapmultix-voix-en-sulafat-v1-1-opus.zip",
+      "archiveSha256": "0b0b1fc150a4bc8f031e9b224f294d7f73662cbc821576bac0b5c1523e0a90c8"
+    },
+    "fr": {
+      "voice": "marie",
+      "version": "marie-v1-3",
+      "provider": "mistral",
+      "manifest": "8d513877dfe156c06e2a4aad2af8e812f3545f15dfa507b1f5052a29a210d200",
+      "archive": "https://github.com/jls42/leapmultix-voix-libres/releases/download/v1.1.0/leapmultix-voix-fr-marie-v1-3-opus.zip",
+      "archiveSha256": "b324dd083400f65c40d9f7c7844d7b91614b57ce8df0c81ca6e6f5662071010a"
+    }
   }
 }

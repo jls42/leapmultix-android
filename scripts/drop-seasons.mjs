@@ -101,7 +101,7 @@ function parseToday(text) {
 }
 
 /** Le module des fêtes du site embarqué, chargé depuis une copie (.mjs) hors du site */
-async function loadSeasons(www) {
+export async function loadSeasons(www) {
   const source = path.join(www, 'js', 'core', 'seasons.js');
   if (!fs.existsSync(source)) throw new Stop(`introuvable : ${source}`);
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'leapmultix-fetes-'));
@@ -154,7 +154,7 @@ function listFiles(root) {
 
 /** Le fichier porte-t-il la marque de cette fête (« _halloween_ », « -halloween. »…) ? */
 const markOf = id => new RegExp(`[_-]${id}[_.-]`);
-const isOf = (id, file) => markOf(id).test(path.basename(file));
+export const isOf = (id, file) => markOf(id).test(path.basename(file));
 
 function writeFile(file, text) {
   const part = `${file}.part`;

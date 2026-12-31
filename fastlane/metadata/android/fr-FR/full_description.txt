@@ -1,0 +1,34 @@
+LeapMultix aide les enfants de 6 à 12 ans à maîtriser les quatre opérations : multiplication, addition, soustraction et division. L'opération se choisit sur l'écran d'accueil, puis chacun apprend à sa façon.
+
+SIX MODES DE JEU
+• Découverte : chaque table se montre en points, en bonds ou en comptage, avec son astuce.
+• Quiz : des questions à choix, et l'explication du calcul après chaque erreur.
+• Défi : une course contre la montre.
+• Aventure : dix niveaux à ouvrir l'un après l'autre, contre des étoiles.
+• Chrono : dix bonnes réponses le plus vite possible ; les calculs ratés vont dans une liste à revoir.
+• Arcade : sept mini-jeux.
+
+SEPT MINI-JEUX D'ARCADE
+MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal et MultiTurbo. La question est la même, affichée en haut de l'écran ; le geste change à chaque jeu : viser, parcourir un labyrinthe, retrouver une paire, guider un serpent, taper au bon endroit, tirer au but, conduire dans la bonne voie.
+
+DIX LANGUES
+Français, anglais, espagnol, portugais, allemand, italien, hindi, arabe, japonais et coréen. Le jeu lit à voix haute : avec une voix enregistrée en français et en anglais, comprise dans l'appli, et avec la voix de l'appareil dans les autres langues.
+
+POUR LES ENFANTS
+• Cinq personnages à incarner : le renard, le panda, la licorne, le dragon et l'astronaute, dont certains à débloquer avec les pièces gagnées en jouant.
+• Des thèmes de couleur clairs et sombres.
+• Les calculs qui posent problème reviennent plus souvent.
+
+POUR LES PARENTS ET LES ENSEIGNANTS
+• Un profil par enfant sur le même appareil.
+• Un tableau de bord : parties jouées, records, tables à revoir.
+• Taille du texte et contraste élevé réglables.
+• Le jeu se joue en portrait comme en paysage.
+
+SANS PUBLICITÉ, SANS COMPTE, SANS CONNEXION
+• Aucune publicité, aucun achat, aucun compte, aucun pistage.
+• L'appli ne demande même pas l'accès à Internet : les profils et les scores restent sur l'appareil.
+• Tout le jeu est dans l'appli, c'est pourquoi elle est lourde.
+
+FAIT AVEC L'IA, ET ON LE DIT
+Un père a créé ce jeu pour sa fille, en s'aidant de l'IA pour le code, les images, les vidéos et les voix. Tout se vérifie dans le code source.

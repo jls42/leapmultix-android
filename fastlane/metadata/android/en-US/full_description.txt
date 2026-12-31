@@ -1,0 +1,34 @@
+LeapMultix helps children aged 6 to 12 master the four operations: multiplication, addition, subtraction and division. Pick the operation on the home screen, then learn your own way.
+
+SIX GAME MODES
+• Discovery: each table shown as dots, jumps or counting, with its trick.
+• Quiz: multiple-choice questions, with the calculation explained after each mistake.
+• Challenge: a race against the clock.
+• Adventure: ten levels to open one after the other, earning stars.
+• Chrono: ten right answers as fast as you can; missed calculations go to a review list.
+• Arcade: seven mini-games.
+
+SEVEN ARCADE MINI-GAMES
+MultiInvaders, MultiMiam, MultiMemory, MultiSnake, MultiPop, MultiGoal and MultiTurbo. The question is the same, shown at the top of the screen; the move changes with each game: aim, run through a maze, find a pair, steer a snake, tap the right spot, shoot at the goal, drive in the right lane.
+
+TEN LANGUAGES
+English, French, Spanish, Portuguese, German, Italian, Hindi, Arabic, Japanese and Korean. The game reads aloud: with a recorded voice in English and French, included in the app, and with your device's text-to-speech in the other languages.
+
+FOR CHILDREN
+• Five characters to play: the fox, the panda, the unicorn, the dragon and the astronaut, some of them unlocked with coins earned by playing.
+• Light and dark color themes.
+• Calculations that cause trouble come back more often.
+
+FOR PARENTS AND TEACHERS
+• One profile per child on the same device.
+• A dashboard: games played, records, tables to review.
+• Adjustable text size and high contrast.
+• Plays in portrait and in landscape.
+
+NO ADS, NO ACCOUNT, NO CONNECTION
+• No ads, no purchases, no account, no tracking.
+• The app does not even ask for Internet access: profiles and scores stay on the device.
+• The whole game is in the app, which is why it is large.
+
+MADE WITH AI, OPENLY
+A father made this game for his daughter, with the help of AI tools for the code, the pictures, the videos and the voices. Everything can be checked in the source code.

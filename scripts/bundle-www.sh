@@ -39,8 +39,14 @@ for big in "$VIDEOS"/*.mp4; do
 done
 # Images générées : toutes les variantes WebP (pas de perte de qualité) des images que la branche
 # a encore, et leur carte. Le dossier de travail garde les variantes d'images retirées du jeu.
-git -C "$REPO" ls-tree -r --name-only "$BRANCH" -- assets/images > "$LIST"
-python3 -I "$(dirname "$0")/copy-images.py" "$REPO/assets/generated-images" "$LIST" "$WWW/assets/generated-images"
+# LEAPMULTIX_IMAGES : un autre dossier que celui du jeu, avec sa propre liste d'originaux
+# (scripts/fdroid-images.mjs, qui ne refait que les images de l'appli F-Droid).
+if [[ -n "${LEAPMULTIX_IMAGES:-}" ]]; then
+  cp "$LEAPMULTIX_IMAGES/sources.txt" "$LIST"
+else
+  git -C "$REPO" ls-tree -r --name-only "$BRANCH" -- assets/images > "$LIST"
+fi
+python3 -I "$(dirname "$0")/copy-images.py" "${LEAPMULTIX_IMAGES:-$REPO/assets/generated-images}" "$LIST" "$WWW/assets/generated-images"
 # Tout ce que la liste hors ligne nomme (pris dans l'arbre de la branche), sauf les PNG d'origine
 # dont les variantes WebP sont embarquées et que le code ne nomme pas : le jeu et son service
 # worker ne demandent que les variantes (38 Mo de moins ; scripts/unused-pngs.py)

@@ -6,6 +6,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # sharp refait les images de la variante F-Droid : sa version est celle du jeu (jeu/), une autre
+    # donnerait d'autres octets. Les correctifs de sécurité arrivent quand même.
+    ignore:
+      - dependency-name: sharp
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
     groups:
       # Les paquets de Capacitor vont ensemble (même version pour core, cli et android)
       capacitor:

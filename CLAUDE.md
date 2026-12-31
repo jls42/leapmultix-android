@@ -17,6 +17,8 @@ emplacement) :
   version à monter, phrases parlées, pages juridiques) s'appliquent là-bas, pas celles d'ici.
   Ses règles par dossier (`.claude/rules/`) et ses skills ne se chargent pas depuis ce dépôt :
   pour un vrai changement du jeu, ouvrir la session dans le dépôt du jeu.
+- `jeu/` : le même jeu, en sous-module figé à un commit, pour la seule variante F-Droid. Rien ne s'y
+  modifie.
 - `../leapmultix-voices` : les clips de la voix enregistrée (privé). Son fichier `.env` ne se lit
   jamais, ni par un outil ni par `cat`.
 - `docs/`, `notes/` et `CLAUDE.local.md` sont ignorés par git : les notes privées y vivent,
@@ -29,7 +31,7 @@ scripts/build-aab.sh main                 # appli d'essai : site de la branche, 
 SKIP_SITE=1 scripts/build-aab.sh          # sans refaire www/ ni les packs
 SANS_VOIX=1 scripts/build-aab.sh main     # sans le dépôt des voix (jamais pour une publication)
 scripts/build-release.sh main             # AAB de publication, signé et contrôlé
-scripts/build-fdroid.sh main              # APK de la variante F-Droid, non signé et contrôlé
+scripts/build-fdroid.sh                   # variante F-Droid : APK (le fichier d'une appli Android), non signé et contrôlé
 scripts/check-bundle.sh <fichier.aab>     # contenu de l'AAB : le jeu et rien d'autre
 shellcheck scripts/*.sh                   # comme la CI
 # comme la CI
@@ -54,7 +56,11 @@ shellcheck scripts/*.sh                   # comme la CI
   `org.jls42.leapmultix.fdroid`). Rien de Google Play n'entre dans `src/main` : une bibliothèque de
   Google se déclare en `playImplementation`, et son code va dans `src/play`.
 - **Le numéro de version** se tire du site embarqué (v102 donne 10200) ; il ne s'écrit pas à la
-  main. Google Play refuse un numéro déjà envoyé, même d'une version retirée.
+  main. Google Play refuse un numéro déjà envoyé, même d'une version retirée. Seule exception :
+  `scripts/fdroid/version.txt`, que F-Droid lit sans rien lancer ; la construction s'arrête s'il
+  contredit le jeu embarqué.
+- **L'APK F-Droid doit rester identique octet pour octet** à celui que F-Droid construit : ni date, ni
+  chemin du poste, ni ordre de fichiers dans ce qui y entre (`DEVELOPPEMENT.md`).
 - **Une appli publiée embarque la voix enregistrée** : `build-release.sh` refuse `SANS_VOIX=1`.
 
 ## Dépôt public : rien de privé n'y entre
