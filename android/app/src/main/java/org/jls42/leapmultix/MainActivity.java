@@ -1,6 +1,7 @@
 package org.jls42.leapmultix;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -242,6 +243,16 @@ public class MainActivity extends BridgeActivity {
 
         FullscreenChromeClient(Bridge bridge) {
             super(bridge);
+        }
+
+        /**
+         * Image d'attente d'une vidéo, avant sa première image. Sans elle, Android pose un grand
+         * bouton gris de lecture, que l'enfant voyait à chaque accueil d'un personnage : un point
+         * transparent laisse le fond du jeu.
+         */
+        @Override
+        public Bitmap getDefaultVideoPoster() {
+            return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
         }
 
         @Override
