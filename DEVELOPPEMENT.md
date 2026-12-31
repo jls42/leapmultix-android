@@ -127,7 +127,7 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
 ```bash
 git submodule update --init jeu                       # le jeu à son commit exact (près de 2 Go)
 npm ci --ignore-scripts
-python3 -I scripts/fetch-fdroid-voices.py voix-libres # les deux voix, comparées à leur empreinte
+python3 -I scripts/fetch-fdroid-voices.py             # les deux voix, comparées à leur empreinte
 scripts/build-fdroid.sh                               # APK de publication, non signé, contrôlé
 TYPE=debug scripts/build-fdroid.sh                    # APK d'essai, signé par la clé de débogage
 LEAPMULTIX_REPO=../leapmultix scripts/build-fdroid.sh ma-branche   # essai avec un autre jeu
