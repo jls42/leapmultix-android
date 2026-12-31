@@ -1,1 +1,1 @@
-New in MultiPop: in Beginner, monsters stay out longer, and if nobody is bopped in time, the same monsters pop up again with the same numbers, a little slower. In Medium, they come back too, but in different holes. In Hard, every round stays brand new.
+Five new welcome videos: the fox, the panda, the unicorn, the dragon and the astronaut each get their own little scene. New sound effects in the games. And on slightly older phones, the background now shows up.
