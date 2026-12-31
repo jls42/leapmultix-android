@@ -23,10 +23,25 @@ SOURCE = "https://github.com/jls42/leapmultix-voix-libres/releases/download/"
 MEMBER = re.compile(r"^opus/[a-z]{2}/[a-z]+-v\d+-\d+(\.json|/[0-9a-z]+\.ogg)$")
 
 
+def https_only() -> urllib.request.OpenerDirector:
+    """Ouvre des adresses https et rien d'autre, redirections de GitHub comprises : ni fichier du
+    poste, ni http, ni ftp."""
+    opener = urllib.request.OpenerDirector()
+    for handler in (
+        urllib.request.HTTPSHandler,
+        urllib.request.HTTPRedirectHandler,
+        urllib.request.HTTPDefaultErrorHandler,
+        urllib.request.HTTPErrorProcessor,
+        urllib.request.UnknownHandler,
+    ):
+        opener.add_handler(handler())
+    return opener
+
+
 def download(url: str, digest: str) -> bytes:
     if not url.startswith(SOURCE):
         sys.exit(f"adresse inattendue : {url}")
-    with urllib.request.urlopen(url, timeout=120) as answer:  # noqa: S310 (adresse vérifiée ci-dessus)
+    with https_only().open(url, timeout=120) as answer:
         data = answer.read()
     found = hashlib.sha256(data).hexdigest()
     if found != digest:

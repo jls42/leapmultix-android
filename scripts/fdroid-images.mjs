@@ -14,14 +14,13 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { isOf } from './drop-seasons.mjs';
+import { isOf, loadSeasons } from './drop-seasons.mjs';
 
 const OUTPUT = path.join('dist', 'assets', 'images');
 
 /** Les fêtes dont l'appli n'embarque pas les images */
 async function absentSeasons(game, only) {
-  const { SEASONS } = await import(pathToFileURL(path.join(game, 'js', 'core', 'seasons.js')).href);
+  const { SEASONS } = await loadSeasons(game);
   const kept = only.split(',').map(id => id.trim()).filter(Boolean);
   const known = SEASONS.map(({ id }) => id);
   const unknown = kept.filter(id => !known.includes(id));

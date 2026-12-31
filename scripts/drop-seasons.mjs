@@ -101,7 +101,7 @@ function parseToday(text) {
 }
 
 /** Le module des fêtes du site embarqué, chargé depuis une copie (.mjs) hors du site */
-async function loadSeasons(www) {
+export async function loadSeasons(www) {
   const source = path.join(www, 'js', 'core', 'seasons.js');
   if (!fs.existsSync(source)) throw new Stop(`introuvable : ${source}`);
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'leapmultix-fetes-'));

@@ -31,7 +31,7 @@ scripts/build-aab.sh main                 # appli d'essai : site de la branche, 
 SKIP_SITE=1 scripts/build-aab.sh          # sans refaire www/ ni les packs
 SANS_VOIX=1 scripts/build-aab.sh main     # sans le dépôt des voix (jamais pour une publication)
 scripts/build-release.sh main             # AAB de publication, signé et contrôlé
-scripts/build-fdroid.sh                   # APK de la variante F-Droid, non signé et contrôlé
+scripts/build-fdroid.sh                   # variante F-Droid : APK (le fichier d'une appli Android), non signé et contrôlé
 scripts/check-bundle.sh <fichier.aab>     # contenu de l'AAB : le jeu et rien d'autre
 shellcheck scripts/*.sh                   # comme la CI
 # comme la CI
