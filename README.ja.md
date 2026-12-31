@@ -107,4 +107,4 @@ SANS_VOIX=1 scripts/build-aab.sh main
 
 ## ライセンス
 
-このリポジトリのコード、テキスト、画像は、ゲームのものと同じく [AGPL-3.0-or-later](LICENSE) です。ゲームの音声 Marie、Jane、Sulafat は、別のリポジトリ [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres) で同じライセンスの下で公開されています。アプリには、ゲームのフランス語の音声 Lucie、効果音、キャラクターの紹介動画も含まれますが、これらはこのライセンスの対象外です。
+このリポジトリのコード、テキスト、画像は、ゲームのもの（効果音と動画を含む）と同じく [AGPL-3.0-or-later](LICENSE) です。ゲームの音声 Marie、Jane、Sulafat は、別のリポジトリ [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres) で同じライセンスの下で公開されています。Google Play 版のアプリにはフランス語の音声 Lucie も含まれますが、これはこのライセンスの対象外です。F-Droid 版には自由な音声だけが含まれます。

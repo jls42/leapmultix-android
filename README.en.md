@@ -115,4 +115,4 @@ much. Thank you!
 
 ## License
 
-The code, text and images in this repository are licensed under [AGPL-3.0-or-later](LICENSE), like those of the game. The game's Marie, Jane and Sulafat voices are published under the same license in a separate repository: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). The app also includes the game's French voice Lucie, sound effects and character intro videos: this license does not cover them.
+The code, text and images in this repository are licensed under [AGPL-3.0-or-later](LICENSE), like those of the game, its sound effects and its videos. The game's Marie, Jane and Sulafat voices are published under the same license in a separate repository: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). The Google Play app also includes the game's French voice Lucie: this license does not cover it. The F-Droid variant contains only free voices.

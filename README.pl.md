@@ -113,4 +113,4 @@ Kwotę wybieracie sami, nawet najmniejszą. A opowiadanie o grze innym pomaga mi
 
 ## Licencja
 
-Kod, teksty i obrazy w tym repozytorium są objęte licencją [AGPL-3.0-or-later](LICENSE), tak jak te z gry. Głosy Marie, Jane i Sulafat z gry są opublikowane na tej samej licencji w osobnym repozytorium: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). Aplikacja zawiera także francuski głos Lucie, efekty dźwiękowe i filmy wprowadzające postacie z gry: ta licencja ich nie obejmuje.
+Kod, teksty i obrazy w tym repozytorium są objęte licencją [AGPL-3.0-or-later](LICENSE), tak jak te z gry, jej efekty dźwiękowe i filmy. Głosy Marie, Jane i Sulafat z gry są opublikowane na tej samej licencji w osobnym repozytorium: [leapmultix-voix-libres](https://github.com/jls42/leapmultix-voix-libres). Aplikacja z Google Play zawiera także francuski głos Lucie: ta licencja go nie obejmuje. Wariant F-Droid zawiera tylko wolne głosy.
