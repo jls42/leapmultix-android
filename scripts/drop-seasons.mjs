@@ -154,7 +154,7 @@ function listFiles(root) {
 
 /** Le fichier porte-t-il la marque de cette fête (« _halloween_ », « -halloween. »…) ? */
 const markOf = id => new RegExp(`[_-]${id}[_.-]`);
-const isOf = (id, file) => markOf(id).test(path.basename(file));
+export const isOf = (id, file) => markOf(id).test(path.basename(file));
 
 function writeFile(file, text) {
   const part = `${file}.part`;

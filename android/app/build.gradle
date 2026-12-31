@@ -13,6 +13,11 @@ def appRevision = (project.findProperty('appRevision') ?: '0').toString().toInte
 if (appRevision < 0 || appRevision > 99) {
     throw new GradleException("appRevision entre 0 et 99, pas ${appRevision}")
 }
+// Variante F-Droid : son numéro est écrit en toutes lettres dans scripts/fdroid/version.txt. F-Droid
+// le lit là, dans le dépôt, sans lancer Gradle, pour voir qu'une version est sortie.
+// scripts/prepare-fdroid.sh vérifie qu'il est bien celui du jeu embarqué.
+def fdroidVersion = new Properties()
+rootProject.file('../scripts/fdroid/version.txt').withInputStream { fdroidVersion.load(it) }
 // Clé d'envoi du Play Store : quatre propriétés Gradle que le propriétaire pose lui-même hors du
 // dépôt (~/.gradle/gradle.properties). Sans elles, l'AAB de publication sort non signé. Elle ne
 // signe que la variante de Google Play.
@@ -82,6 +87,8 @@ android {
             // Une autre appli pour Android : elle s'installe à côté de celle de Google Play, qui
             // a une autre signature
             applicationIdSuffix = ".fdroid"
+            versionCode = fdroidVersion.getProperty('versionCode').toInteger()
+            versionName = fdroidVersion.getProperty('versionName')
             manifestPlaceholders = [applicationClass: 'android.app.Application']
         }
     }

@@ -1,0 +1,3 @@
+[submodule "jeu"]
+	path = jeu
+	url = https://github.com/jls42/leapmultix.git

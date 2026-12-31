@@ -69,8 +69,9 @@ def copy_variants(kept, generated, destination):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(generated / path, target)
             copied += 1
+    # Triée : l'ordre des fichiers sur le disque change d'un poste à l'autre, pas l'appli
     (destination / "image-map.json").write_text(
-        json.dumps(kept, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(kept, indent=2, ensure_ascii=False, sort_keys=True), encoding="utf-8"
     )
     return copied
 

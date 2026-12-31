@@ -4,16 +4,15 @@
 # de celle de Google Play. Deux voix enregistrées, libres (scripts/fdroid/voices.json) : français et
 # anglais ; ailleurs, le jeu lit avec la voix de l'appareil. Une liste fixe de fêtes, pour que la
 # même version donne la même appli quel que soit le jour de la construction.
-#   scripts/build-fdroid.sh [branche]            APK de publication, non signé : F-Droid le signe
-#   TYPE=debug scripts/build-fdroid.sh [branche] APK d'essai, signé par la clé de débogage
-#   REVISION=1                                   correction de l'appli, avec le même jeu
-#   FETES_SEULES=newyear                         d'autres fêtes que celle de FETES ci-dessous
-#   SKIP_SITE=1                                  sans refaire www/ ni les images
+#   scripts/build-fdroid.sh            APK de publication, non signé : F-Droid compare le sien au nôtre
+#   TYPE=debug scripts/build-fdroid.sh APK d'essai, signé par la clé de débogage
+#   LEAPMULTIX_REPO=../leapmultix scripts/build-fdroid.sh <branche>   essai avec un autre jeu
+#   SKIP_SITE=1                        sans refaire www/ ni les images
+# Ce qui précède Gradle est dans scripts/prepare-fdroid.sh, que lance aussi F-Droid ; le numéro de
+# version, dans scripts/fdroid/version.txt.
 # Rien n'est installé sur un téléphone.
 set -euo pipefail
-BRANCH=${1:-main}
 TYPE=${TYPE:-release}
-REVISION=${REVISION:-0}
 # Gradle nomme lui-même « unsigned » un APK sans signature : c'est celui que F-Droid attend
 case "$TYPE" in
   release) FILE=app-fdroid-release-unsigned.apk ;;
@@ -23,32 +22,25 @@ esac
 APP=$(cd "$(dirname "$0")/.." && pwd)
 export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
-export VARIANTE=fdroid
-# La fête qui arrive après la sortie de cette version : à changer d'une version à l'autre
-FETES=lunarnewyear
-export FETES_SEULES=${FETES_SEULES-$FETES}
 cd "$APP"
 if [[ "${SKIP_SITE:-}" != 1 ]]; then
-  echo "=== site ($BRANCH) $(date +%H:%M:%S)"
-  bash scripts/bundle-www.sh "$BRANCH" | tail -8
-  echo "=== cap sync et images $(date +%H:%M:%S)"
-  node_modules/.bin/cap sync android 2>&1 | tail -3
-  bash scripts/pack-assets.sh
+  bash scripts/prepare-fdroid.sh "$@"
 fi
 bash scripts/check-site.sh fdroid
 echo "=== APK F-Droid ($TYPE) $(date +%H:%M:%S)"
 APK=$APP/android/app/build/outputs/apk/fdroid/$TYPE/$FILE
 rm -f "$APK"
 (cd android && ./gradlew --no-daemon --quiet -Dorg.gradle.jvmargs=-Xmx4g \
-  -PappRevision="$REVISION" ":app:assembleFdroid${TYPE^}")
+  ":app:assembleFdroid${TYPE^}")
 ls -l "$APK"
 
 echo "=== contrôles $(date +%H:%M:%S)"
 INFO=$(bash scripts/check-fdroid.sh "$APK")
 echo "$INFO"
-SITE=$(grep -oE "const VERSION = 'v[0-9]+'" www/sw.js | grep -oE '[0-9]+')
-grep -qF "versionCode='$((SITE * 100 + REVISION))' versionName='v$SITE" <<< "$INFO" \
-  || { echo "version inattendue (site v$SITE, révision $REVISION)" >&2; exit 1; }
+CODE=$(sed -n 's/^versionCode=//p' scripts/fdroid/version.txt)
+NAME=$(sed -n 's/^versionName=//p' scripts/fdroid/version.txt)
+grep -qF "versionCode='$CODE' versionName='$NAME'" <<< "$INFO" \
+  || { echo "version inattendue (attendue : $NAME, $CODE)" >&2; exit 1; }
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 unzip -Z1 "$APK" > "$T/files"

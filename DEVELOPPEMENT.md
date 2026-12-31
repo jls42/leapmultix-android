@@ -125,9 +125,12 @@ REVISION=1 scripts/build-release.sh main # seconde publication d'un même site
 ## Construire la variante F-Droid
 
 ```bash
-scripts/build-fdroid.sh main              # APK de publication, non signé, contrôlé
-TYPE=debug scripts/build-fdroid.sh main   # APK d'essai, signé par la clé de débogage
-REVISION=1 scripts/build-fdroid.sh main   # correction de l'appli, avec le même jeu
+git submodule update --init jeu                       # le jeu à son commit exact (près de 2 Go)
+npm ci --ignore-scripts
+python3 -I scripts/fetch-fdroid-voices.py voix-libres # les deux voix, comparées à leur empreinte
+scripts/build-fdroid.sh                               # APK de publication, non signé, contrôlé
+TYPE=debug scripts/build-fdroid.sh                    # APK d'essai, signé par la clé de débogage
+LEAPMULTIX_REPO=../leapmultix scripts/build-fdroid.sh ma-branche   # essai avec un autre jeu
 ```
 
 F-Droid n'accepte que des bibliothèques libres et construit lui-même l'appli depuis les sources.
@@ -141,7 +144,9 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
 | Mises à jour (`UpdatePrompt`) | écran de Google Play au lancement | par l'appli F-Droid |
 | Voix enregistrée | une par langue ouverte ; les autres langues du téléphone se téléchargent (`VoiceLanguages`) | français et anglais, dans l'APK ; ailleurs, la voix de l'appareil, allumée d'office |
 | Ressources livrées après coup (`SplitResources`) | `SplitCompat` | aucune |
-| Fêtes | celle en cours et les proches | une liste fixe (`FETES` de `build-fdroid.sh`) |
+| Fêtes | celle en cours et les proches | une liste fixe (`FETES` de `prepare-fdroid.sh`) |
+| Le jeu | le dépôt voisin, à la branche donnée | le sous-module `jeu/`, à son commit exact |
+| Numéro de version | tiré du site embarqué | écrit dans `scripts/fdroid/version.txt`, comparé au site |
 | Accès à Internet | autorisé | refusé par Android (`src/fdroid/AndroidManifest.xml`) |
 
 - **Deux applis pour Android** : elles s'installent côte à côte, chacune avec ses joueurs. La
@@ -152,12 +157,13 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
   navigateur du téléphone.
 - **Deux voix libres** : Marie (Mistral AI) en français, Sulafat (Google) en anglais, nommées avec leur
   empreinte dans `scripts/fdroid/voices.json`. Lucie (ElevenLabs) n'est pas libre et n'y entre jamais.
-  Les clips en Opus sont lus dans `../leapmultix-voix-libres/opus/` (ou `LEAPMULTIX_VOIX_LIBRES`) :
+  Les clips en Opus sont lus dans `voix-libres/`, que remplit `fetch-fdroid-voices.py` (ou dans
+  `LEAPMULTIX_VOIX_LIBRES`) :
   ils sont déjà encodés, car un autre encodeur donnerait d'autres octets. `fdroid-voices.mjs` les pose
   dans le site, `check-fdroid-voices.py` vérifie que l'APK a ces deux voix et aucune autre.
 - **Voix de l'appareil allumée d'office** dans les autres langues : balise `leapmultix-device-voice`.
 - **Une liste fixe de fêtes** (`FETES_SEULES`) : la même version doit donner la même appli chez F-Droid,
-  quel que soit le jour. À chaque version, mettre dans `FETES` (`build-fdroid.sh`) la fête qui arrive.
+  quel que soit le jour. À chaque version, mettre dans `FETES` (`prepare-fdroid.sh`) la fête qui arrive.
 - **Ses textes** (`scripts/fdroid/`, posés par `scripts/app-texts.py --fdroid`) : questions fréquentes
   et « À propos » dans chaque langue du jeu, politique de confidentialité et note des mentions
   légales, sans Google Play et avec ces deux voix. Les liens vers la fiche Google Play et leurs badges
@@ -165,6 +171,29 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
   plus les mêmes nombres que le jeu, ou si un texte montré au joueur nomme encore Google Play.
 - `scripts/check-fdroid.sh <fichier .apk>`, lancé par le script et par la CI, refuse un APK qui
   contiendrait du code de Google Play ou demanderait l'accès à Internet.
+- **`scripts/prepare-fdroid.sh`** fait tout ce qui précède Gradle, sans SDK ni réseau : F-Droid lance
+  ce même script. Rien de propre à une version n'est dans sa recette ; tout est ici, au commit de
+  l'étiquette git : le commit du jeu, les empreintes des voix, la fête, le numéro.
+- **Images refaites depuis les originaux** (`scripts/fdroid-images.mjs`), avec le générateur du jeu :
+  mêmes octets que celles du site. `sharp` est donc fixé à une version exacte, celle du jeu ; en
+  changer change les images.
+
+### Publier une version sur F-Droid
+
+F-Droid reconstruit l'appli depuis l'étiquette git et compare son APK au nôtre : s'ils sont
+identiques, il publie le nôtre, avec la signature du propriétaire.
+
+1. Avancer le jeu : `git -C jeu fetch && git -C jeu checkout <commit>`, puis `git add jeu`.
+2. Écrire le numéro dans `scripts/fdroid/version.txt` : v140 donne `versionCode=14000`. Une
+   correction de l'appli avec le même jeu donne 14001 et `v140.1`.
+3. Vérifier `FETES` dans `scripts/prepare-fdroid.sh`, et écrire les nouveautés dans
+   `fastlane/metadata/android/<langue>/changelogs/14000.txt` (500 caractères au plus).
+4. `scripts/build-fdroid.sh`, puis fusionner.
+5. Le propriétaire signe l'APK dans son terminal, avec sa clé, la même à chaque version ; elle ne
+   quitte jamais son poste : `scripts/sign-fdroid.sh <clé .jks>`. Ne pas signer autrement : le
+   réglage habituel d'`apksigner` 35 et plus donne un APK que F-Droid refuse.
+6. Étiqueter le commit (`v140`), et joindre l'APK signé à la version GitHub du même nom, sous le nom
+   `leapmultix-fdroid-v140.apk`. F-Droid voit l'étiquette et fait le reste.
 
 ## Outils
 
