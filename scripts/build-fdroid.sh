@@ -1,12 +1,13 @@
 #!/bin/bash
 # APK de la variante F-Droid : le site de la branche donnée, toutes les images dans l'APK, aucune
 # bibliothèque de Google, et une appli à part (org.jls42.leapmultix.fdroid), qui s'installe à côté
-# de celle de Google Play. Sans la voix enregistrée (Lucie n'est pas libre) : le jeu lit avec la
-# voix de l'appareil. Sans les images de fêtes, pour que la même version donne la même appli quel
-# que soit le jour de la construction (FETES_ABSENTES= SANS_FETES=0 les embarque toutes).
+# de celle de Google Play. Deux voix enregistrées, libres (scripts/fdroid/voices.json) : français et
+# anglais ; ailleurs, le jeu lit avec la voix de l'appareil. Une liste fixe de fêtes, pour que la
+# même version donne la même appli quel que soit le jour de la construction.
 #   scripts/build-fdroid.sh [branche]            APK de publication, non signé : F-Droid le signe
 #   TYPE=debug scripts/build-fdroid.sh [branche] APK d'essai, signé par la clé de débogage
 #   REVISION=1                                   correction de l'appli, avec le même jeu
+#   FETES_SEULES=newyear                         d'autres fêtes que celle de FETES ci-dessous
 #   SKIP_SITE=1                                  sans refaire www/ ni les images
 # Rien n'est installé sur un téléphone.
 set -euo pipefail
@@ -23,8 +24,9 @@ APP=$(cd "$(dirname "$0")/.." && pwd)
 export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
 export VARIANTE=fdroid
-export SANS_VOIX=1
-export SANS_FETES=${SANS_FETES:-1}
+# La fête qui arrive après la sortie de cette version : à changer d'une version à l'autre
+FETES=lunarnewyear
+export FETES_SEULES=${FETES_SEULES-$FETES}
 cd "$APP"
 if [[ "${SKIP_SITE:-}" != 1 ]]; then
   echo "=== site ($BRANCH) $(date +%H:%M:%S)"
@@ -56,13 +58,13 @@ grep '^assets/public/assets/generated-images/.*\.webp$' "$T/files" | sed 's#^ass
 [[ -s "$T/images" ]] || { echo "aucune image du jeu dans l'APK" >&2; exit 1; }
 diff "$T/expected" "$T/images" >&2 || { echo "images de l'APK différentes de celles du site" >&2; exit 1; }
 echo "$(wc -l < "$T/images") images du jeu dans l'APK"
-if grep -E '/google-play/|^assets/public/voice/' "$T/files" >&2; then
-  echo "badge de Google Play ou voix enregistrée dans l'APK" >&2
+if grep '/google-play/' "$T/files" >&2; then
+  echo "badge de Google Play dans l'APK" >&2
   exit 1
 fi
-# Un seul fichier .ogg : la ressource de voix sans langue (res/raw/), vide ; une voix de plus serait
-# celle d'une langue
-[[ "$(grep -c '\.ogg$' "$T/files")" = 1 ]] || { echo "voix enregistrée dans l'APK" >&2; exit 1; }
+# Les voix : celles de scripts/fdroid/voices.json, et elles seules (une voix qui n'est pas libre ne
+# doit jamais partir chez F-Droid)
+python3 -I scripts/check-fdroid-voices.py "$APK"
 if [[ "$TYPE" = debug ]]; then
   bash scripts/check-bundle.sh "$APK" --debug
 else

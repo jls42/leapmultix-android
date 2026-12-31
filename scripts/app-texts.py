@@ -29,11 +29,11 @@ Les langues données en plus sont celles dont l'appli embarque la voix (scripts/
 chacune doit décrire sa voix enregistrée (écrite ici, ou « phone_voice » dans son fichier), et
 aucune autre ne doit la promettre. Sans elles (appli sans voix), ce contrôle n'a pas lieu.
 
---fdroid : la variante F-Droid, sans Google Play ni voix enregistrée. Ses textes (scripts/fdroid/
-texts.json, dans chaque langue) passent après ceux de l'appli, sa politique de confidentialité et
-sa note des mentions légales viennent de scripts/fdroid/policy.json, les liens vers la fiche
-Google Play et leurs badges partent, et le script échoue si un texte montré au joueur nomme encore
-Google Play.
+--fdroid : la variante F-Droid, sans Google Play et avec ses propres voix enregistrées. Ses textes
+(scripts/fdroid/texts.json, dans chaque langue) passent après ceux de l'appli, sa politique de
+confidentialité et sa note des mentions légales viennent de scripts/fdroid/policy.json, les liens
+vers la fiche Google Play et leurs badges partent, et le script échoue si un texte montré au joueur
+nomme encore Google Play.
 """
 import json
 import re
@@ -245,7 +245,7 @@ FDROID = Path(__file__).resolve().parent / "fdroid"
 GOOGLE_PLAY = re.compile(r"google play|play store|play\.google|policies\.google", re.I)
 # Textes du jeu que la variante F-Droid ne montre jamais : le lien vers la fiche Google Play
 # (retiré de la page) et le téléchargement d'une voix (le plugin répond qu'il n'y en a aucune)
-FDROID_UNSEEN = re.compile(r"android_app_|voice_download_|recorded_voice_")
+FDROID_UNSEEN = re.compile(r"android_app_|voice_download_")
 
 LEGAL_NOTE = """<div class="legal-section">
                 <h2 class="section-title">Appli Android</h2>
@@ -576,7 +576,7 @@ def main():
     policy, legal_note = read(Path(policy_path)), LEGAL_NOTE
     if fdroid:
         if voiced:
-            sys.exit("app-texts : la variante F-Droid n'a pas de voix enregistrée")
+            sys.exit("app-texts : les voix de la variante F-Droid sont décrites par fdroid/texts.json")
         policy, legal_note = fdroid_variant(policy)
     index = www / "index.html"
     page = read(index)

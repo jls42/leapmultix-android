@@ -10,8 +10,9 @@
 // - Fêtes à ne pas embarquer hors de ce délai : --absent, sinon la variable FETES_ABSENTES,
 //   sinon toutes. Une liste vide (FETES_ABSENTES=) embarque tout. Un identifiant inconnu du
 //   jeu arrête tout.
-// - SANS_FETES=1 : aucune fête, même en cours. Le résultat ne dépend plus du jour de la
-//   construction (variante F-Droid, reconstruite par d'autres à une autre date).
+// - FETES_SEULES=lunarnewyear,… : exactement ces fêtes, quel que soit le jour ; vide, aucune. Le
+//   résultat ne dépend plus de la date de la construction (variante F-Droid, reconstruite par
+//   d'autres un autre jour).
 // - Le jeu apprend quelles fêtes manquent par la balise « leapmultix-seasons-absent »
 //   d'index.html : il ne demande alors aucune de leurs images.
 // Dates et marques des fichiers viennent du site embarqué lui-même (www/js/core/seasons.js).
@@ -59,7 +60,7 @@ function parseArgs(argv, env) {
     absent: env.FETES_ABSENTES ?? EVERY_SEASON,
     within: env.FETES_PROCHES_JOURS ?? String(KEEP_WITHIN_DAYS),
     today: null,
-    none: env.SANS_FETES === '1',
+    only: env.FETES_SEULES ?? null,
   };
   const rest = [...argv];
   while (rest.length) {
@@ -235,13 +236,20 @@ function assertKnownSeasons(files, { SEASONS, isSeasonalImage }) {
   stopOn(strays.length ? [['image de fête sans fête unique', strays]] : []);
 }
 
+/** Identifiants d'une liste écrite avec des virgules, sans doublon ; un inconnu arrête tout */
+function parseSeasons(text, { SEASONS }) {
+  const known = SEASONS.map(({ id }) => id);
+  const asked = [...new Set(text.split(',').map(id => id.trim()).filter(Boolean))];
+  const unknown = asked.filter(id => !known.includes(id));
+  if (unknown.length) {
+    throw new Stop(`fête inconnue du jeu : ${unknown.join(', ')} (${known.join(', ')})`);
+  }
+  return asked;
+}
+
 /** Répartit les fêtes listées : absentes pour de bon, ou embarquées (en cours ou proches) */
 function sortSeasons(asked, seasons, { today, within }, log) {
   const known = new Map(seasons.SEASONS.map(season => [season.id, season]));
-  const unknown = asked.filter(id => !known.has(id));
-  if (unknown.length) {
-    throw new Stop(`fête inconnue du jeu : ${unknown.join(', ')} (${[...known.keys()].join(', ')})`);
-  }
   const absent = [];
   for (const id of asked) {
     const next = nextEdition(known.get(id), today, seasons.seasonDays);
@@ -276,9 +284,11 @@ export async function main(argv, { env = process.env, log = console.log } = {}) 
   const asked =
     options.absent === EVERY_SEASON
       ? seasons.SEASONS.map(({ id }) => id)
-      : [...new Set(options.absent.split(',').map(id => id.trim()).filter(Boolean))];
-  const absent = options.none
-    ? seasons.SEASONS.map(({ id }) => ({ id }))
+      : parseSeasons(options.absent, seasons);
+  // Liste exacte (FETES_SEULES) : la date du jour ne compte plus
+  const only = options.only === null ? null : parseSeasons(options.only, seasons);
+  const absent = only
+    ? seasons.SEASONS.filter(({ id }) => !only.includes(id))
     : sortSeasons(asked, seasons, { today, within }, log);
   const absentIds = absent.map(({ id }) => id);
 
@@ -305,8 +315,8 @@ export async function main(argv, { env = process.env, log = console.log } = {}) 
   const summary =
     `retiré : ${removed.count} fichiers, ${(removed.bytes / 2 ** 20).toFixed(1)} Mo, ` +
     `${entries} images de la carte`;
-  if (options.none) {
-    log(`fêtes absentes : toutes (SANS_FETES=1)\n${summary}`);
+  if (only) {
+    log(`fêtes absentes (liste fixe, FETES_SEULES) : ${absentIds.map(label).join(', ')}\n${summary}`);
     return;
   }
   for (const { id, start, back } of absent) {

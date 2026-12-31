@@ -139,9 +139,9 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
 | Identifiant | `org.jls42.leapmultix` | `org.jls42.leapmultix.fdroid` |
 | Fichier | AAB et son pack d'images | un seul APK, images comprises |
 | Mises à jour (`UpdatePrompt`) | écran de Google Play au lancement | par l'appli F-Droid |
-| Voix d'une autre langue (`VoiceLanguages`) | téléchargée par Google Play | rien à télécharger |
+| Voix enregistrée | une par langue ouverte ; les autres langues du téléphone se téléchargent (`VoiceLanguages`) | français et anglais, dans l'APK ; ailleurs, la voix de l'appareil, allumée d'office |
 | Ressources livrées après coup (`SplitResources`) | `SplitCompat` | aucune |
-| Fêtes | celle en cours et les proches | aucune (`SANS_FETES=1`) |
+| Fêtes | celle en cours et les proches | une liste fixe (`FETES` de `build-fdroid.sh`) |
 | Accès à Internet | autorisé | refusé par Android (`src/fdroid/AndroidManifest.xml`) |
 
 - **Deux applis pour Android** : elles s'installent côte à côte, chacune avec ses joueurs. La
@@ -150,12 +150,17 @@ commun, `src/play` et `src/fdroid` donnent chacun leur version des mêmes classe
   d'elle-même le service de saisie automatique de Google dès qu'une page a un champ à remplir
   (`content-autofill.googleapis.com`, constaté avec la WebView 113). Les liens s'ouvrent dans le
   navigateur du téléphone.
-- **Sans la voix enregistrée** pour l'instant (`SANS_VOIX=1`) : le jeu lit avec la voix de l'appareil.
-- **Sans les images de fêtes** : elles dépendraient du jour de la construction, or la même version
-  doit donner la même appli chez F-Droid. `SANS_FETES=0 FETES_ABSENTES=` les embarque toutes.
+- **Deux voix libres** : Marie (Mistral AI) en français, Sulafat (Google) en anglais, nommées avec leur
+  empreinte dans `scripts/fdroid/voices.json`. Lucie (ElevenLabs) n'est pas libre et n'y entre jamais.
+  Les clips en Opus sont lus dans `../leapmultix-voix-libres/opus/` (ou `LEAPMULTIX_VOIX_LIBRES`) :
+  ils sont déjà encodés, car un autre encodeur donnerait d'autres octets. `fdroid-voices.mjs` les pose
+  dans le site, `check-fdroid-voices.py` vérifie que l'APK a ces deux voix et aucune autre.
+- **Voix de l'appareil allumée d'office** dans les autres langues : balise `leapmultix-device-voice`.
+- **Une liste fixe de fêtes** (`FETES_SEULES`) : la même version doit donner la même appli chez F-Droid,
+  quel que soit le jour. À chaque version, mettre dans `FETES` (`build-fdroid.sh`) la fête qui arrive.
 - **Ses textes** (`scripts/fdroid/`, posés par `scripts/app-texts.py --fdroid`) : questions fréquentes
   et « À propos » dans chaque langue du jeu, politique de confidentialité et note des mentions
-  légales, sans Google Play ni voix enregistrée. Les liens vers la fiche Google Play et leurs badges
+  légales, sans Google Play et avec ces deux voix. Les liens vers la fiche Google Play et leurs badges
   partent. Le script échoue si un passage remplacé de la politique a changé, si une réponse ne donne
   plus les mêmes nombres que le jeu, ou si un texte montré au joueur nomme encore Google Play.
 - `scripts/check-fdroid.sh <fichier .apk>`, lancé par le script et par la CI, refuse un APK qui
