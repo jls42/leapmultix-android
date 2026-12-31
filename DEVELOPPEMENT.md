@@ -188,12 +188,20 @@ identiques, il publie le nôtre, avec la signature du propriétaire.
    correction de l'appli avec le même jeu donne 14001 et `v140.1`.
 3. Vérifier `FETES` dans `scripts/prepare-fdroid.sh`, et écrire les nouveautés dans
    `fastlane/metadata/android/<langue>/changelogs/14000.txt` (500 caractères au plus).
-4. `scripts/build-fdroid.sh`, puis fusionner.
+4. `scripts/build-fdroid.sh`, essai dans l'appli, puis fusionner.
 5. Le propriétaire signe l'APK dans son terminal, avec sa clé, la même à chaque version ; elle ne
    quitte jamais son poste : `scripts/sign-fdroid.sh <clé .jks>`. Ne pas signer autrement : le
    réglage habituel d'`apksigner` 35 et plus donne un APK que F-Droid refuse.
 6. Étiqueter le commit (`v140`), et joindre l'APK signé à la version GitHub du même nom, sous le nom
    `leapmultix-fdroid-v140.apk`. F-Droid voit l'étiquette et fait le reste.
+
+La liste à cocher est dans le skill `publishing-on-fdroid`.
+
+**Rejouer la construction de F-Droid** (à faire quand la préparation, les dépendances ou Gradle changent) :
+dans son image `registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie`, avec `fdroidserver`, suivre les
+étapes « fdroid build » de [`.gitlab-ci.yml`](https://gitlab.com/fdroid/fdroiddata/-/blob/master/.gitlab-ci.yml)
+sur la recette `metadata/org.jls42.leapmultix.fdroid.yml`. Compter 2 Go de téléchargement et 7 minutes.
+L'APK obtenu doit avoir le même `sha256sum` que celui de `build-fdroid.sh`.
 
 ## Outils
 
